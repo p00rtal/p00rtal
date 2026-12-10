@@ -1,0 +1,26 @@
+{
+  "faucet_id": "p00rtal-demo-1",
+  "listen": "127.0.0.1:8611",
+  "state_dir": "/data/state",
+  "invites": "/data/state/invites.json",
+  "tree_cap": 10000,
+  "roles": {
+    "user": {"at_redeem": true, "evm": {"ETH": "100000000000000", "tzZEC": "10000000"}}
+  },
+  "relay_codes": {"file": "/data/relay/codes.txt"},
+  "limits": {"http_threads": 8, "verify_threads": 1, "verify_queue": 4, "max_pending": 32, "burst": 3, "per_hour": 4},
+  "evm": {
+    "backend": "rpc",
+    "rpc": "http://127.0.0.1:8545",
+    "chain_id": 84532,
+    "eth_wei": "100000000000000",
+    "eth_daily_cap_wei": "20000000000000000",
+    "fee_reserve_wei": "20000000000000",
+    "per_key_per_day": 1,
+    "max_fee_gwei": 2,
+    "confirm_secs": 60,
+    "tokens": [
+      {"symbol": "tzZEC", "address": "0x0000000000000000000000000000000000000001", "amount": "10000000", "daily_cap": "2000000000"}
+    ]
+  }
+}

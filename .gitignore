@@ -1,0 +1,24 @@
+# Rust
+target/
+target-*/
+**/pkg/
+**/pkg-*/
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/foundry.lock
+
+# Secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+keystore/
+secrets/
+
+# Python and tool caches
+__pycache__/
+.dep-age-cache.json
+node_modules/

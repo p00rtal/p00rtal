@@ -1,0 +1,36 @@
+p00rtal brand fonts: what we ship, where it came from, and its hashes.
+web/brand/build.py --check verifies the SHA-256 lines below against the files in this folder.
+
+Both families are under the SIL Open Font License 1.1 and neither declares a Reserved Font Name,
+so the subset files below may keep their names. (IBM Plex Mono was considered and dropped: its
+OFL reserves the name "Plex", and third-party subsets of it are modified versions.)
+
+The files are the "latin" subsets built by Fontsource from the Google Fonts copies of each
+upstream project, taken unmodified from the npm package tarballs. Package versions were checked
+against the 7-day rule (an internal record) and against the registry's sha512 integrity
+before extraction. Fetched 2026-11-23.
+
+JetBrains Mono
+  upstream:   https://github.com/JetBrains/JetBrainsMono (first release 2020-01; OFL-1.1)
+  copyright:  Copyright 2020 The JetBrains Mono Project Authors
+  via:        https://github.com/google/fonts/tree/main/ofl/jetbrainsmono (Google Fonts v24, modified 2025-09-11)
+  package:    https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.3.0.tgz
+              published 2026-07-19, integrity sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==
+              tarball sha256 1bbea47d1387406da5b6ccc4184cc61eae6851cc0db5c1d9bbd088ea9daa0b4a
+  license:    OFL-jetbrains-mono.txt (package/LICENSE)
+
+Courier Prime
+  upstream:   https://github.com/quoteunquoteapps/CourierPrime (Quote-Unquote Apps, first release 2013; OFL-1.1)
+  copyright:  Copyright 2015 The Courier Prime Project Authors
+  via:        https://github.com/google/fonts/tree/main/ofl/courierprime (Google Fonts v11, modified 2025-09-11)
+  package:    https://registry.npmjs.org/@fontsource/courier-prime/-/courier-prime-5.3.0.tgz
+              published 2026-07-19, integrity sha512-KIi1k4VG1Wv+/CGpb1AUpLkUuOAQA6zmvthqxOZGN0AV8BEgQgbK7qAtquv14zsBJAY1bb5BHIEbWVFLgENh0w==
+              tarball sha256 fd204a077d81426e1425baed6d471ad78a8eccca931091e661637bb10b5f2724
+  license:    OFL-courier-prime.txt (package/LICENSE)
+
+SHA-256 (path in the package -> file here)
+14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb  jetbrains-mono-latin-400-normal.woff2  (files/jetbrains-mono-latin-400-normal.woff2)
+d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8  jetbrains-mono-latin-700-normal.woff2  (files/jetbrains-mono-latin-700-normal.woff2)
+f09844e1f4fe9e67df2cc77474519e68756d559b4648278b9dd4f03c8ac9c31f  courier-prime-latin-400-normal.woff2  (files/courier-prime-latin-400-normal.woff2)
+403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b  OFL-jetbrains-mono.txt  (LICENSE)
+195bfcfb42f32343efc8475e902c3c4936cda7a9c435c39634e03c1e85fa862b  OFL-courier-prime.txt  (LICENSE)

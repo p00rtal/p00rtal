@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>p00r-zweb spike</title>
+<pre id="out">running</pre>
+<script type="module">
+// Spike W1 in a browser tab, single thread, in a Web Worker (as the app will run it).
+// Posts each run's JSON (without the raw transaction, except run 0's) to /result.
+const runs = Number(new URLSearchParams(location.search).get('runs') || 3);
+const w = new Worker('./worker.js', { type: 'module' });
+w.onmessage = async (e) => {
+  document.getElementById('out').textContent += '\n' + e.data;
+  await fetch('/result', { method: 'POST', body: e.data });
+};
+w.postMessage(runs);
+</script>

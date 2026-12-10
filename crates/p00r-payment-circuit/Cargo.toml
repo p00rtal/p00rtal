@@ -1,0 +1,37 @@
+[package]
+name = "p00r-payment-circuit"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal Lane P: private Halo2 proof that an Ironwood note to an order-bound receiver exists in the note commitment tree"
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists.
+[workspace]
+
+[features]
+default = ["multicore"]
+# Off for wasm32 / single-thread phone builds.
+multicore = ["orchard/multicore", "halo2_proofs/multicore"]
+
+[dependencies]
+# `unstable-voting-circuits` exposes Orchard's NoteCommit gadget, fixed bases and note
+# internals (psi, rcm_v3, g_d) so we reuse the audited Orchard gadgets instead of copying.
+orchard = { version = "=0.16.0", default-features = false, features = ["circuit", "std", "unstable-voting-circuits"] }
+halo2_proofs = { version = "0.4", default-features = false, features = ["batch"] }
+halo2_gadgets = { version = "0.6", default-features = false }
+pasta_curves = "0.6"
+ff = "0.14"
+group = "0.14"
+rand = { version = "0.10", features = ["std", "std_rng", "sys_rng"] }
+# The memo rule (fill binding in the Zcash memo, checked in disputes), re-exported as `memo`.
+p00r-memo = { path = "../p00r-memo" }
+
+[profile.release]
+debug = false
+lto = "thin"
+codegen-units = 1
+
+# Optimized dependencies keep `cargo test` (MockProver + one real proof) fast in debug builds.
+[profile.dev.package."*"]
+opt-level = 3

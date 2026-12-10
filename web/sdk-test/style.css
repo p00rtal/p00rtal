@@ -1,0 +1,10 @@
+:root { --bg: #fbfaf6; --fg: #1d1d1b; --muted: #5b5a55; --line: #d9d6cc; --ok: #1f6b3a; --bad: #9b1c1c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161614; --fg: #ecebe6; --muted: #a8a69e; --line: #3a3934; --ok: #6fcf8f; --bad: #f08a8a; } }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; margin: 0; }
+main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+section { border-top: 1px solid var(--line); padding: 0.5rem 0 1rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+button { font: inherit; padding: 0.4rem 0.8rem; margin: 0.2rem 0.4rem 0.2rem 0; }
+pre.out { white-space: pre-wrap; word-break: break-all; font-size: 0.8rem; }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }

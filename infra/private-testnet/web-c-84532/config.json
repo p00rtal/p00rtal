@@ -1,0 +1,98 @@
+{
+  "chainId": 84532,
+  "network": "the Base test network",
+  "stage": "private testnet",
+  "transport": "http",
+  "escrow": "0x33fde0e5cca61171d6c84a02f7b9990a51900604",
+  "zzec": "0x6965e34ec9dcb5773213c99c280f7a7c36879315",
+  "lightClient": "0xb7d852a9262e771bd7e31ba411858022811ffed8",
+  "fromBlock": 68236296,
+  "tokenName": "Test zZEC (unbacked testnet)",
+  "house": {
+    "h1-poster": "0xBb4024cD37f65EA5A546D894d9C68628315E98dB",
+    "h1-watcher": "0x011717b1c0B5Fc16484210CF60E75F95e7B118C7",
+    "h2-poster": "0x981b5bB0012DfB1845C3515Cd9a74b6885924A2F",
+    "h2-watcher": "0x59Cc16049c84165aA47fF7729Cb0979fbAaBd94D",
+    "h3-fronter": "0xf84c1c9a8E4585ddFba9e0Dd57288D9446700dAA",
+    "h3-lp": "0x923a9211F31e1004E47F188C21C409Bdf2C361eB",
+    "h3-user": "0xC17B5d0efa852D8F9722b4E0cce2D0A30A9186A0",
+    "h4-lp": "0xdD7f6f62eD116C78C6A8579Cd80716a59A2c03c4",
+    "h4-user": "0xf707E2727e5fa283907da486D36D2e0CDa40E30d",
+    "executor": "0x90B8943F99B447E433bC09B5Fb510aAcFAef10a9"
+  },
+  "pool": {
+    "address": "0x801df9e68aba0eae1c4d1ce432961aa209d73096",
+    "depositRelay": "0x2fda96f5b27dd3ec006b61050fc0ba0d4c16bfbb",
+    "verifier": "0x6a591040dfaa2b8367e0aac3d4265be79129c87c",
+    "relayer": "0xa39da7b2723F8b3DbAC32f97a3A235689614e521",
+    "fromBlock": 68520384,
+    "logChunk": 5000,
+    "roots": "eager",
+    "proofs": "stark",
+    "transport": "http",
+    "feeAsset": 1,
+    "relay": {
+      "pricePerEth": {
+        "tzZEC": "10000000000",
+        "pUSD": "1666666667",
+        "pBTC": "1666667",
+        "pETH": "1000000000000000000"
+      },
+      "marginBps": 2000,
+      "tipWei": "2000000",
+      "headroomBps": 2500,
+      "gas": {
+        "deposit": 1050000,
+        "transfer": 15200000,
+        "withdrawal": 15250000
+      }
+    },
+    "assets": [
+      {
+        "id": 1,
+        "name": "Test zZEC (unbacked testnet)",
+        "symbol": "tzZEC",
+        "decimals": 8,
+        "token": "0x6965e34ec9dcb5773213c99c280f7a7c36879315",
+        "try": "100000000"
+      },
+      {
+        "id": 2,
+        "name": "p00rtal test USD (no value)",
+        "symbol": "pUSD",
+        "decimals": 6,
+        "token": "0xd30b58dfe983e65bedabd45ccd4471990200e1a5",
+        "try": "100000000"
+      },
+      {
+        "id": 3,
+        "name": "p00rtal test BTC (no value)",
+        "symbol": "pBTC",
+        "decimals": 8,
+        "token": "0xa73babd56aeb014326eb77cdf667d1c7a0ed4c95",
+        "try": "1000000"
+      },
+      {
+        "id": 4,
+        "name": "p00rtal test ETH (no value)",
+        "symbol": "pETH",
+        "decimals": 18,
+        "token": "0x56a5fb172403de08c986bd719e366462585aa24a",
+        "try": "500000000000000000"
+      }
+    ],
+    "split": true,
+    "params": "p2",
+    "previousApp": "/app/v1/app/#pools",
+    "previousAddress": "0xdef6418b3cd63b1cd529c55c6e0ce3890b8d5bef"
+  },
+  "zc": true,
+  "zcPoll": 10,
+  "receivers": true,
+  "sealKey": "016fb290c4a33d230a7dcbccbae1c3fc2a0bb26a31597c2723e4acb31d09daee0703748019fa705acb365b3838dda951fdf53aebb42420921b9c30173c0a0422b43c6f6868b247c74dfaafc33c63d2c458ddf1c7fd93a72a4ba6b7cb2524e7ca54ac9ca93c1408e8638630b3080c78169565c1370dad1cb538f5214c38bcb9b388d7893d5445bffe66639fc34ab2490314aa6e3ba5a82e0578fad288f2f4426394439566a8afb90f8c26a7fa325b10b6b2e4373831394f0455703df1b353b4074b1065b1b9c48f4a9fe52b2146765eee4b6f31f6a901698c2a5a9c00ec77a2ac39d6e370d7097c153134fcd64f73a401990b0a5509ca7665878a50aa84d4a23a621dd88a5b3a5649e49a694f0398febc8d2a937b6b323dd0d82bf2bb5c66b751540b196dd65c8e9683ab1c4577c006dd744c817b6f56e4842935376a27114eb64a730cb7aceb26a7d0669355340b5951179188cf88122b17b7631cce82e50a57b6ade760857087c723d649327763c51a9156379df2c9720dfb660baa7b77426004eb3b7e90145b707b03c08b3bb4983ae9b51e266c0a15917d02918fea1a46158609f085b060b3908a41faa60b37f9bdd4b0ce651748b5a02903c372888182bb9254c1395cfd153dad068b0afca08704891bb925bbc03df9640e77e5cbe2495880f9584c46344da37b8cf701530889c8f910ae205b7e80624ac8af91b426f6aa4e7f513eb6e563015690b2a986cd2a7f17209cfcea7fd4e02b6123a1f8967c08b9ae882c0903d999d0c4add0e052a1f0a9f8a44e6d35c7f7159864c762dafc786fd383a2168633663c400390184a0308b043dd409a1ed29dbd59a374c801b5717b46793383aa07ea17b6a3e54821179440933f1292c747c998b6c5b6d241236bb149f0c9c6b213c0f69c5747d22c1148b91a85255c820bb8d99e7262c7e7ca30afa77791b6306acc01ec6577ed544771206d14362974a267c454474ccb8111d0260ae97cb738b8c73c584d5a7e8bca6851a1c0da1c481cb52b8de608f9c323e567be7ed8054f9652508c1146d93486bbcbe8026bfa1a50ce123df1f48beef78ebf693e8c1a4f9aca66da3291c70387ceb3bf554189c40b67a1b34f65b224930384a9181f7794badda8b80cbc7eaae865f62953fda92bfef09e83ac94609b6edd82cb196b518ec9c582729e2d456293454bcf83662fa8198b08518627310033abceab2716843a31a990ff94cc600720186a9a5d6c7fb3636c74c34aa50528e2c07571844319da6c4caa3ec1c29cf77916a32685cc04a7e11284529b2a362291df559e2d0a6456b0a926a7b2b54a434c8b55df824d554a525bc73a9e233291305d10e487f334a05b4051ea026f56e32576114ce97979a1425201275ee0a996d6832fd2e18db8a3745b9a1b10a5ba73991455e796b3319c80b4ab6e99aa2dac2ad1c23f5be3124eb6cef8f8a7a8e82ab6666cbad0b7d24737474a7d66c98510a725c7e16791345d371794d3c4b64658cc6bc42c97e134f18c6dc543451153cc67586790d80e9260b238ba80df6c415d307b5f752b944b1df9c5bf566a03e6367fbf77564d411e4efc3393e49efb2239d1275aebe99a26db066940b041bb2e1b3b9f59f167e4e175d000c69616c8f343a505aa07d45968c29c4ea46137d17c59f3000acb2ea0d072d19c6970ce7648c53b807b42f342f9e8dc880e467576ab253c1243",
+  "logChunk": 5000,
+  "badge": "0x32327ab49a7f7223de1bbb8d22e1ee85935a9834",
+  "entryKeep": {
+    "refillMin": 3
+  }
+}

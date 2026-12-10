@@ -1,0 +1,21 @@
+[package]
+name = "p00r-pairvec"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The test vectors of the pair v2 spec (an internal record §5, gate PQ-G10), computed before any pairing code exists. A generator, not the pair module. Local testing, unaudited."
+publish = false
+
+# Standalone. No new third-party crate: p00r-hybrid-kem's set (x25519-dalek 3.0.0,
+# libcrux-ml-kem 0.0.10, chacha20poly1305 0.11.0) plus blake2s_simd 1.0.5, the version and
+# checksum already locked in crates/p00r-worker/Cargo.lock. Noise (rev 34) is written out here
+# in about 150 lines over those primitives, because `snow` is in no lockfile.
+[workspace]
+
+[dependencies]
+p00r-hybrid-kem = { path = "../../crates/p00r-hybrid-kem" }
+chacha20poly1305 = { version = "=0.11.0", default-features = false }
+blake2s_simd = { version = "=1.0.5", default-features = false }
+
+[profile.dev.package."*"]
+opt-level = 3

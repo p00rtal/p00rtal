@@ -1,0 +1,22 @@
+[package]
+name = "p00r-nym"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal worker's on-demand Nym mixnet SOCKS5 client (sidecar started by p00r-worker for sends)."
+
+# Its own workspace and lockfile: nym-sdk can't share p00r-worker's (sqlx pins libsqlite3-sys
+# 0.30, Arti's rusqlite needs >= 0.35; both `links = "sqlite3"`).
+[workspace]
+
+[dependencies]
+# The version zingolib v8 ships (2026-09-04). Not 3.x: 3.0.0 was released 2026-11-20.
+nym-sdk = "=1.21.6"
+tokio = { version = "=1.54.1", default-features = false, features = ["rt-multi-thread", "macros", "net", "io-std", "io-util", "time", "signal"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

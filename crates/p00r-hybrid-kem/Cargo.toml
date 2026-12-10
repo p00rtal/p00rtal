@@ -1,0 +1,25 @@
+[package]
+name = "p00r-hybrid-kem"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal's hybrid KEM, X25519 + ML-KEM-768 with an X-Wing-style combiner (local testing, unaudited): the core of note encryption v2 (PQ1) and the sealed box for claim kits and dispute openings in transit (PQ4). no_std, no RNG: the caller passes every random byte."
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists. Every crate in Cargo.lock is at a version
+# and checksum already locked in crates/p00r-pool-notes (the PQ1 set, an internal record
+# §7): no new third-party crate.
+[workspace]
+
+[dependencies]
+# Key agreement: X25519 (RFC 7748), the byte function `x25519` only.
+x25519-dalek = { version = "=3.0.0", default-features = false }
+# KEM: ML-KEM-768 (FIPS 203), libcrux's formally verified implementation (hax). No `rand`, no `std`.
+libcrux-ml-kem = { version = "=0.0.10", default-features = false, features = ["mlkem768"] }
+# The sealed box's AEAD.
+chacha20poly1305 = { version = "=0.11.0", default-features = false }
+# The combiner and the key derivations: personalised BLAKE2b, as in the pool.
+blake2b_simd = { version = "=1.0.5", default-features = false }
+
+[profile.dev.package."*"]
+opt-level = 3

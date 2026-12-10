@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Refuse commits that would leak key material. Enable once per clone:
+#   git config core.hooksPath scripts/git-hooks
+set -euo pipefail
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+bad=0
+while IFS= read -r f; do
+  case "$f" in
+    secrets/*|*.key|*.pem|.env|.env.*|*keystore*) echo "pre-commit: refusing secret-looking path: $f" >&2; bad=1 ;;
+  esac
+done <<< "$staged"
+# Content scan: EVM keystore JSON, raw 32-byte private keys, BIP39 phrases, Zcash spending keys.
+if git diff --cached -U0 -- $staged ':(exclude)scripts/git-hooks/pre-commit' | grep -E '^\+' | grep -qiE '"crypto"[[:space:]]*:[[:space:]]*\{|"ciphertext"[[:space:]]*:|private[_ -]?key[^a-z].{0,8}0x[0-9a-f]{64}|secret-extended-key|(secret|spending)[_-]?key.{0,4}[:=].{0,4}[0-9a-z]{40,}|\b(abandon|zoo)( [a-z]{3,8}){11,23}\b'; then
+  echo "pre-commit: staged content looks like key material; commit refused" >&2
+  bad=1
+fi
+# No service records IP addresses (an internal record): staged code or configs that
+# read peer addresses or forwarded-for headers, keep zebrad's peer cache, or turn access logs on.
+if [ -f scripts/check-no-ip-logging.py ] && ! ipout=$(python3 -I scripts/check-no-ip-logging.py --staged 2>&1); then
+  echo "$ipout" >&2
+  echo "pre-commit: staged code or config would record IP addresses; commit refused" >&2
+  bad=1
+fi
+# A note, never a refusal: a staged Markdown change with a stale web/docs (the sidebar, search and
+# prev/next are generated, so they go stale only if nobody rebuilds).
+if grep -qE '\.md$' <<< "$staged" && [ -f web/docs/build.py ] \
+    && ! python3 -I web/docs/build.py --check >/dev/null 2>&1; then
+  echo "pre-commit: note: web/docs is stale; run python3 -I web/docs/build.py and stage web/docs" >&2
+fi
+exit $bad

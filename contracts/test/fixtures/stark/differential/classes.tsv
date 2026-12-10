@@ -1,0 +1,44 @@
+0	valid proof (no mutation)
+1	degree byte (header), every other value
+2	trace commitment root
+3	quotient commitment root
+4	OOD trace values at zeta
+5	OOD trace values at zeta*g
+6	OOD masked quotient chunks
+7	OOD randomizer columns
+8	FRI layer roots
+9	FRI final value
+10	grinding nonce (pow witness)
+11	query: trace row value
+12	query: trace leaf salt
+13	trace multi-proof node
+14	query: quotient row value
+15	query: quotient leaf salt
+16	quotient multi-proof node
+17	FRI sibling value
+18	FRI multi-proof node
+19	random bit flips anywhere
+20	truncated calldata
+21	extended calldata
+22	rows swapped, copied, or in the transcript's order
+23	one public value changed (+1 mod p)
+24	public values: non-canonical or wrong count
+25	replay: all public values of another proof
+26	replay: one field group of another proof
+27	zero / identity sections
+28	splice: header of one proof, queries of another
+29	transcript change + fresh valid grinding nonce
+30	replay: one field group of another proof + fresh grinding nonce
+31	multi-proof: a node dropped
+32	multi-proof: an extra node
+33	multi-proof: two nodes swapped
+34	multi-proof: a node moved to another query's path
+35	duplicated query index: a row pair sent twice
+36	multi-proof: a node computable from the opened leaves sent or substituted
+37	multi-proof: the path of a different index
+38	FRI: a sibling value another query computes sent, or a needed one dropped
+39	zeta*g: a value of a column the constraints do not read there, sent
+40	zeta*g: a value the constraints read, dropped
+41	out-of-domain trace values reordered
+42	prover-built: row and salt words committed as v + p in the prover's own trees (valid: both accept)
+43	prover-built v + p word reduced to v by a third party (the root no longer matches)

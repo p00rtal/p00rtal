@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The app's policy (DESIGN-web-app §6.1) as a meta tag; the web box also sends it as a header, with frame-ancestors. -->
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>p00rtal demo app</title>
+<link rel="icon" href="../brand/p00rtal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css" integrity="{{CSS_SRI}}">
+</head>
+<body>
+<a class="skip" href="#main">skip to the app</a>
+<header class="top">
+<a class="home" href="../site/index.html"><img src="../brand/p00rtal-icon.svg" alt="" width="28" height="28">p00rtal</a>
+<div class="g-head" id="g-head" hidden><span class="badge" id="g-net" title="the chain this page is on"></span><button id="g-connect" class="pill" type="button" aria-controls="g-panel" aria-expanded="false">connect wallet</button></div>
+<nav aria-label="views"><span id="nav-views"><a href="#trip" data-v="trip">round trip</a> · <a href="#pools" data-v="pools">p00ls</a> · <span id="nav-names"><a href="#names" data-v="names">names</a> · </span><span id="nav-chains" hidden><a href="#chains" data-v="chains">chains</a> · </span><a href="#explorer" data-v="explorer">explorer</a> · </span><button id="b-mode" class="quiet" type="button" role="switch" aria-checked="false" aria-label="advanced: every control">advanced</button> · <button id="b-theme" class="quiet" type="button" aria-label="switch to the night page">night</button></nav>
+</header>
+<p class="status" id="status-line">proof-of-concept demo on test networks · no real funds · run by the project · unaudited · stage: <b>{{STAGE}}</b></p>
+<main id="main">
+<p id="boot" class="wait">Loading the SDK into this tab and checking its SHA-256…</p>
+<p id="fatal" class="err" hidden></p>
+<!-- W4's bench (?auto=bench), shown on the page so a phone's numbers can be read or screenshotted (gate N-07) -->
+<section id="bench" hidden aria-labelledby="h-bench">
+<h1 id="h-bench">proving in this browser</h1>
+<p class="note">Both proving keys and one proof of each kind, one thread, in this tab's wallet worker. Nothing is sent to a chain. Keep the screen on until the numbers show.</p>
+<pre id="bench-out" class="out" aria-live="polite"></pre>
+</section>
+
+<!-- ============================================================ guided mode (DESIGN-web-app-v0.3): the dapp card, one main button -->
+<section id="v-guided" hidden aria-labelledby="h-guided" data-dir="out">
+<h1 id="h-guided" class="sr-only">a bridge to shielded ZEC</h1>
+<p class="g-lede">A bridge to shielded ZEC. Test coins, no value. Keys stay in this tab's memory; closing it forgets them.</p>
+
+<!-- The card grid: one column on a phone, two on a wide screen. Each cell is one card (or the
+     bridge with its panel and tracker); a new card is one more `.g-cell` with its own data-card and
+     its draw function registered with gcard() in app.js: no empty slot waits for it here. -->
+<div class="g-grid" id="g-grid">
+<div class="g-cell" data-card="bridge">
+<!-- connect wallet: in place of the bridge card while it is open -->
+<div class="card" id="g-panel" role="region" aria-labelledby="h-panel" hidden>
+<div class="card-head"><h2 id="h-panel" tabindex="-1">connect wallet</h2><button id="g-panel-x" class="quiet" type="button">back to the bridge</button></div>
+<p class="g-who" id="g-who" hidden></p>
+<div class="opt" id="g-opt-wallet">
+<h3>a browser wallet</h3>
+<p>Your own wallet holds its key and signs; the page sees only the address. Your shielded side on our Zcash test chain still comes from 24 words made in this tab.</p>
+<div id="g-wallet-slot"></div>
+</div>
+<div class="opt" id="g-opt-tab">
+<h3>make keys in this tab</h3>
+<p>24 words made here, from your browser's random numbers. They are your one backup, for both sides of the trip; nobody, the project included, can give them back. Write them on paper.</p>
+<button id="g-keys" type="button">make my 24 words</button>
+<button id="g-restore-open" type="button">restore my words</button>
+<div id="g-restore-slot"></div>
+<div id="g1-slot"></div>
+</div>
+</div>
+
+<!-- the bridge card -->
+<div class="card" id="g-card" role="region" aria-labelledby="h-card">
+<div class="card-head"><h2 id="h-card" tabindex="-1">bridge</h2>
+<div class="seg" role="group" aria-label="direction"><button id="g-dir-out" type="button" aria-pressed="true">out</button><button id="g-dir-back" type="button" aria-pressed="false">back</button></div>
+</div>
+<div class="leg" id="g-from">
+<div class="leg-top"><span><label for="i-exit" id="l-from-out">you send</label><label for="i-entry" id="l-from-back" hidden>you send</label></span><span class="chain" id="g-from-chain"></span></div>
+<div class="leg-row"><span class="leg-amt" id="g-from-slot"></span><span class="asset"><img id="g-from-coin" src="../brand/coin-zzec.svg" alt="" width="24" height="24"><span id="g-from-asset">test zZEC</span></span></div>
+<p class="leg-sub" id="g-from-sub"></p>
+</div>
+<button class="g-arrow" id="g-flip" type="button" aria-label="switch direction: out or back">&#8595;</button>
+<div class="leg" id="g-to">
+<div class="leg-top"><span id="l-to">you receive</span><span class="chain" id="g-to-chain"></span></div>
+<div class="leg-row"><output class="leg-amt" id="g-to-amt" aria-labelledby="l-to">0.10000000</output><span class="asset"><img id="g-to-coin" src="../brand/coin-zec.svg" alt="" width="24" height="24"><span id="g-to-asset">shielded test ZEC</span></span></div>
+<p class="leg-sub" id="g-to-sub"></p>
+</div>
+<p class="g-fee" id="g-fee"></p>
+<p class="g-share" id="g-share" role="status" hidden></p>
+<div id="g-code-slot"></div>
+<div class="g-act" id="g-act">
+<button id="g-wallet" type="button">connect wallet</button>
+<button id="g-coins" type="button" hidden>get test coins</button>
+<button id="g-out" type="button" hidden>bridge to shielded ZEC</button>
+<button id="g-back" type="button" hidden>bridge back</button>
+<button id="g-see" type="button" hidden>see it in the explorer</button>
+</div>
+<p class="g-why" id="g-why"></p>
+<div class="g-status" id="g-status-slot"></div>
+<div id="g-run-slot"></div>
+</div>
+
+<!-- where the coins are: the step tracker under the card -->
+<div class="g-trackbox">
+<ol class="track" id="g-track" aria-label="where your coins are"></ol>
+<div id="g-trips"></div>
+</div>
+<p class="g-said" id="g-said" role="status" hidden></p>
+</div>
+
+<!-- the p00ls card: deposit, send and withdraw with the advanced page's own fields, lines and
+     buttons moved in (SLOTS in app.js), so both modes share the inputs, the progress and the
+     proving; its one button calls the same pools.js actions as the advanced steps -->
+<div class="card g-cell" data-card="p00ls" id="g-pcard" role="region" aria-labelledby="h-pcard" data-tab="deposit" hidden>
+<div class="card-head"><h2 id="h-pcard" tabindex="-1">p00ls</h2>
+<div class="seg" role="group" aria-label="p00l action"><button id="g-pt-deposit" type="button" aria-pressed="true">deposit</button><button id="g-pt-send" type="button" aria-pressed="false">send</button><button id="g-pt-withdraw" type="button" aria-pressed="false">withdraw</button><button id="g-pt-swap" type="button" aria-pressed="false" hidden>swap</button></div>
+</div>
+<p class="g-why" id="g-pswapwhy" role="status" hidden></p>
+<p class="g-plede" id="g-plede"></p>
+<div class="leg" id="g-pleg">
+<div class="leg-top"><label for="i-pamount" id="l-pamount">you deposit</label><span class="chain" id="g-pchain"></span></div>
+<div class="leg-row"><span class="leg-amt" id="g-pamt-slot"></span><span class="asset"><label class="sr-only" for="i-passet">asset</label><span id="g-passet-slot"></span></span></div>
+<p class="leg-sub" id="g-pdep" hidden><span id="g-pdep-t"></span> <button id="g-pdmax" type="button" hidden>max</button></p>
+<div class="leg-sub" id="g-pmax-slot"></div>
+</div>
+<div id="g-pget-box">
+<button class="g-arrow" id="g-pflip" type="button" aria-label="flip the pair: pay with the asset you would get">&#8595;</button>
+<div class="leg" id="g-pleg2">
+<div class="leg-top"><span id="l-pget">you get, from the house</span><span class="chain">swap desk · demo</span></div>
+<div class="leg-row"><output class="leg-amt" id="g-pget" aria-labelledby="l-pget">≈ ?</output><span class="asset"><label class="sr-only" for="i-pswapto">asset you get</label><span id="g-pswapto-slot"></span></span></div>
+<p class="leg-sub" id="g-pquote" role="status"></p>
+</div>
+</div>
+<div id="g-pto-slot"></div>
+<div id="g-pcode-slot"></div>
+<div class="g-act" id="g-pact"><button id="g-pgo" type="button">open my p00l wallet</button></div>
+<p class="g-why" id="g-pwhy" hidden></p>
+<button class="g-fix" id="g-pfix" type="button" hidden></button>
+<div id="g-ppublic-slot"></div>
+<p class="g-pline" id="g-pline" role="status" hidden></p>
+<div id="g-ptrip-slot"></div>
+<p id="g-prun" class="err" hidden></p>
+<h3 id="g-pshort-h" hidden>your short p00l address</h3>
+<div id="g-pshort-slot"></div>
+<details class="more" id="g-pmore"><summary>a 0x address for p00ls, and each step as this tab logged it</summary><div id="g-pmore-slot"></div></details>
+</div>
+
+<!-- the names card: claim a name with an invite code, look one up and pay it in the p00ls card,
+     read and renew your own; the advanced names view's own fields, table and log moved in (SLOTS),
+     its one button calling the same names.js actions -->
+<div class="card g-cell" data-card="names" id="g-ncard" role="region" aria-labelledby="h-ncard" data-tab="claim" hidden>
+<div class="card-head"><h2 id="h-ncard" tabindex="-1">names</h2>
+<div class="seg" role="group" aria-label="name action"><button id="g-nt-claim" type="button" aria-pressed="true">claim</button><button id="g-nt-pay" type="button" aria-pressed="false">pay</button><button id="g-nt-mine" type="button" aria-pressed="false">mine</button></div>
+</div>
+<p class="g-plede" id="g-nlede"></p>
+<div class="leg" id="g-nleg">
+<div class="leg-top"><label for="i-nlabel" id="l-nname">the name you want</label><span class="chain" id="g-nchain"></span></div>
+<div class="leg-row"><span class="leg-amt" id="g-nname-slot"></span><span class="asset" id="g-nend">.p00r</span></div>
+</div>
+<div id="g-ncode-slot"></div>
+<div class="g-act" id="g-nact"><button id="g-ngo" type="button">sign and claim</button><button id="g-npay" type="button" hidden>send to it in the p00ls card</button></div>
+<p class="g-why" id="g-nwhy" hidden></p>
+<div id="g-npub-slot"></div>
+<p id="g-nrun" class="err" hidden></p>
+<div id="g-nmine-slot"></div>
+<div id="g-nout-slot"></div>
+</div>
+
+<!-- moving between chains (mc.js; DESIGN-multichain-visitor-p00ls-v0.1): from one chain's p00l to the
+     other's in fixed denominations; a deposit and an exit here, the house carries the root, a claim there -->
+<div class="card g-cell" data-card="mc" id="g-mcard" role="region" aria-labelledby="h-mcard" hidden>
+<div class="card-head"><h2 id="h-mcard" tabindex="-1">between chains</h2><span class="leg-sub" id="g-mstage"></span></div>
+<p class="g-plede" id="g-mlede">Move test dollars, bitcoin or ether from one chain's p00l to the other's, in fixed amounts. Both proofs, the exit here and the claim there, are made in this tab. On this build your own 0x deposits on one side and receives on the other, so the two ends share that address. Gas is your own ETH on each chain.</p>
+<p class="g-why" id="g-mcli" hidden>moving between chains is in the CLI only on this build</p>
+<div id="g-mform">
+<div class="leg"><div class="leg-top"><label for="i-mfrom">from</label><span class="chain">to <span id="g-mto"></span></span></div>
+<div class="leg-row"><select id="i-mfrom"></select></div></div>
+<div class="leg"><div class="leg-top"><label for="i-mamount">amount</label><span class="chain" id="g-mhave"></span></div>
+<div class="leg-row"><select id="i-mamount"><option value="">open to read the amounts</option></select><span class="asset"><label class="sr-only" for="i-masset">asset</label><select id="i-masset"><option value="0">mUSD</option><option value="1">mBTC</option><option value="2">mETH</option></select></span></div></div>
+<p class="leg-sub" id="g-meth"></p>
+</div>
+<div class="g-act" id="g-mact"><button id="g-mgo" type="button">read the chains</button><button id="g-mclaim" type="button" hidden>claim</button></div>
+<p class="g-why" id="g-mwhy" hidden></p>
+<p class="g-pline" id="g-mline" role="status" hidden></p>
+<p id="g-mrun" class="err" hidden></p>
+<details class="more" id="g-mmore"><summary>your journeys, and the waits</summary><ul class="acts" id="g-mlist"><li class="empty">Nothing yet.</li></ul><p class="note" id="g-mwaits"></p></details>
+</div>
+</div>
+<div id="g-holds-slot"></div>
+
+<!-- your activity: your orders and fills, read from the chain in this tab -->
+<div class="card" id="g-activity" role="region" aria-labelledby="h-act">
+<div class="card-head"><h2 id="h-act">your activity</h2><span class="leg-sub" id="g-bal"></span></div>
+<ul class="acts" id="g-acts"><li class="empty">Nothing yet.</li></ul>
+<details class="more" id="g-zc-more"><summary>your shielded test ZEC</summary><div id="g-zc-slot"></div></details>
+</div>
+<p class="next">More controls in <a href="#advanced">advanced</a>. Nothing here is lost when you switch.</p>
+</section>
+
+<!-- ============================================================ the round trip: keys, then the bridge, on one page -->
+<section id="v-keys" hidden aria-labelledby="h-keys">
+<h1 id="h-trip">a round trip with test coins</h1>
+<details id="tour" open>
+<summary>first time here? the whole trip in five lines</summary>
+<div class="tour">
+{{TOUR_ART}}
+<ol>
+<li>Make your 24 words in this tab and write them on paper. Nobody can give them back.</li>
+<li>Pick your EVM side: your own browser wallet, or a key made from the same words.</li>
+<li>Get test coins: test zZEC on the Base test network. They have no value.</li>
+<li>Bridge out: send, for example, 0.01 test zZEC and receive shielded test ZEC on our Zcash test chain.</li>
+<li>Bridge back: pay, for example, 0.008 of it to a provider from this tab, and test zZEC comes back to you.</li>
+</ol>
+<p class="note">Each step below opens when the one before it is done. Every coin here is a test coin, and nothing is promised.</p>
+<button id="b-tour-skip" class="quiet" type="button">got it, hide this</button>
+</div>
+</details>
+<h2 id="h-keys">your keys</h2>
+<p class="note">Everything here lives in this tab's memory. Nothing is stored in the browser, and no key or seed word is sent anywhere, the project's servers included. Closing or reloading the tab forgets it all.</p>
+
+<ol class="steps">
+<li id="k-words">
+<span class="st" data-s="now">now</span><span class="step-title">1. your 24 words</span>
+<p>The words are made here, from your browser's random numbers, by the SDK compiled to WebAssembly. They are your one backup: the shielded side on our Zcash test chain and, if you use the key in this tab, the EVM side too.</p>
+<button id="b-make" class="primary" type="button">make my 24 words</button>
+<button id="b-restore-open" type="button">I have my words from this demo</button>
+<div id="restore" hidden>
+<p class="lead">Only words this demo made.</p>
+<p>Never type a seed from any other wallet here, or anywhere you did not make it. The words are checked in this tab and not sent.</p>
+<label class="k" for="i-restore">your 24 words</label>
+<textarea id="i-restore" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<label class="k" for="i-birthday">birthday height (the one shown when you made your words, written under them; blank scans our chain from its start, which is slower)</label>
+<input id="i-birthday" inputmode="numeric" autocomplete="off">
+<button id="b-restore" type="button">restore</button>
+<p id="restore-out" class="err" hidden></p>
+</div>
+</li>
+
+<li id="k-evm">
+<span class="st" data-s="todo">not yet</span><span class="step-title">2. your EVM side</span>
+<p>Your own browser wallet holds its key and signs; the page sees only the address. Or use a key made from your words, held in this tab: the first account a standard EVM wallet derives from the same words (BIP-44, <code>m/44'/60'/0'/0/0</code>).</p>
+<div id="wallets"></div>
+<button id="b-tabkey" type="button" disabled>use a key from my words, in this tab</button>
+<p class="why" id="why-tabkey">Make or restore your words first.</p>
+<p class="note">A browser wallet sends its transactions through its own connection to the chain, which this page does not control.</p>
+<p id="who" class="out"></p>
+</li>
+
+<li id="k-save">
+<span class="st" data-s="todo">not yet</span><span class="step-title">3. save your keys</span>
+<div id="save-show" hidden>
+<p class="lead">Save your keys, first.</p>
+<p>Write the words on paper, in order. Nobody can give them back: the project never sees them. Without them, this trip's test coins can't be recovered.</p>
+<ol class="words" id="words"></ol>
+<p class="mono note" id="birthday"></p>
+<div id="vk-box" class="vk" hidden>
+<p class="lead">Your viewing key</p>
+<p>It lets whoever holds it see this wallet's incoming and outgoing shielded activity on our Zcash test chain, but not spend. Paste it into the explorer to check your balance there. Anyone you give it to sees that history, forever. Only your words can spend.</p>
+<p class="addr mono" id="vk-text"></p>
+<p class="mono note" id="vk-kind"></p>
+<div class="vk-qr" id="vk-qr" role="img" aria-label="the viewing key as a QR code"></div>
+<div><button id="b-vk-copy" type="button">copy</button><button id="b-vk-save" type="button">save as text file</button><button id="b-vk-kind" type="button">show only what I received</button></div>
+<p class="note">Made in this tab from your words; the QR is drawn here. The key is never sent anywhere.</p>
+<p id="vk-out" class="out" role="status"></p>
+</div>
+<p class="note" id="vk-none" hidden></p>
+<button id="b-written" type="button">I wrote them down</button>
+</div>
+<div id="save-check" hidden>
+<p>The words are hidden now. Type two of them back. Nothing is stored to check this, not even a flag: it is a check of your attention, not a lock.</p>
+<label class="k" for="i-w1" id="l-w1">word</label><input id="i-w1" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label class="k" for="i-w2" id="l-w2">word</label><input id="i-w2" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div><button id="b-check" type="button">check</button><button id="b-show-again" type="button">show the words again</button></div>
+<p id="check-out" class="err" hidden></p>
+</div>
+<p id="save-done" hidden>Saved. The bridge is open. The words stay in this tab's memory until you close it.</p>
+</li>
+
+<li id="k-zc">
+<span class="st" data-s="todo">not yet</span><span class="step-title">4. your shielded address on our Zcash test chain</span>
+<p>Derived from your words in this tab (ZIP 32 account 0). Payments to it are shielded: only your words can find them. Your wallet in this tab scans our chain for them, from the birthday on.</p>
+<p class="addr" id="zc-addr"></p>
+<p class="mono note" id="zc-bday"></p>
+<button id="b-vk-show" type="button" hidden>show my viewing key</button>
+<div id="vk-here"></div>
+</li>
+</ol>
+
+<!-- what these words hold: one element, read in this tab; guided mode moves it under the card (SLOTS in app.js), so both modes show the same rows -->
+<section id="holds" class="holds" aria-labelledby="h-holds" hidden>
+<h2 id="h-holds">what these words hold</h2>
+<p class="note">Read in this tab from the chains, each row as its read finishes. A greyed action says why it waits. Test coins, no value.</p>
+<ul class="holds-list" id="holds-list"></ul>
+</section>
+
+<details class="more"><summary>what the chain sees</summary>
+<table class="stack" id="targets">
+<thead><tr><th>target</th><th>yours</th><th>what anyone else sees</th></tr></thead>
+<tbody></tbody>
+</table>
+</details>
+</section>
+
+<!-- ============================================================ the bridge (same page as the keys) -->
+<section id="v-bridge" hidden aria-labelledby="h-bridge">
+<h2 id="h-bridge">the bridge</h2>
+<p>A bridge to shielded ZEC: test zZEC on the Base test network one side, shielded test ZEC on our own Zcash test chain the other. You sign; the house sends your signed orders and pays the gas.</p>
+<p class="note" id="bridge-words">Two words you will meet: <b>zZEC</b> is the token on the Base test network that stands for ZEC (here a test coin, with no value), and <b>Lane P</b> is the proof, made in this tab, that your payment on our Zcash chain happened.</p>
+<p id="bridge-locked" class="err">The bridge opens once your keys are saved (step 3). The explorer is open meanwhile.</p>
+<p id="net" class="out"></p>
+<div id="zc-box">
+<h2>your shielded test ZEC</h2>
+<p class="note" id="zc-how"></p>
+<div class="tot" id="zc-tot"></div>
+<p class="wait" id="zc-news"></p>
+<table class="stack" id="zc-notes"><thead><tr><th>height</th><th>what</th><th class="n">test ZEC</th><th>state</th></tr></thead><tbody></tbody></table>
+</div>
+<ol class="steps" id="bridge-steps">
+<li id="s-coins">
+<span class="st" data-s="todo">not yet</span><span class="step-title">5. get test coins</span>
+<p id="coins-why"></p>
+<p id="coins-code" hidden><label class="k" for="i-code">your code</label><input id="i-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p00r-… or the link it came in"></p>
+<button id="b-coins" type="button" disabled>ask the faucet</button>
+<p class="out" id="coins-out"></p>
+</li>
+<li id="s-exit">
+<span class="st" data-s="todo">not yet</span><span class="step-title">6. bridge out: test zZEC to shielded test ZEC</span>
+<p>You sign twice: a permit and the exit order. The house sends both, so you need no ETH. A provider (an LP) then pays shielded test ZEC to you on our Zcash chain and takes your test zZEC.</p>
+<label class="k" for="i-exit">amount, test zZEC</label><input id="i-exit" inputmode="decimal" value="0.1">
+<p class="note" id="exit-c3" hidden></p>
+<div><button id="b-exit" type="button" disabled>sign the exit</button></div>
+<div class="trip" id="trip-exit" data-k="exit" data-at="0" hidden>
+<p class="trip-art" aria-hidden="true"><span class="trip-end">zZEC </span><span class="trip-track"><span>|......|.</span><span class="trip-portal"></span><span>..|......|</span><span class="coin">¤</span></span><span class="trip-end"> ZEC</span></p>
+<p class="trip-words" role="status"></p>
+<p class="trip-time"></p>
+</div>
+<p class="out" id="exit-out"></p>
+<p class="wait" id="exit-zec"></p>
+</li>
+<li id="s-entry">
+<span class="st" data-s="todo">not yet</span><span class="step-title">7. bridge back: shielded test ZEC to test zZEC</span>
+<p>You sign to reserve test zZEC from a provider (an LP); the house puts down the deposit that holds it for you. Then this tab pays the provider shielded test ZEC, and the test zZEC comes to you.</p>
+<label class="k" for="i-entry">amount, test zZEC</label><input id="i-entry" inputmode="decimal" value="0.03">
+<div><button id="b-entry" type="button" disabled>sign the reserve</button></div>
+<div class="trip" id="trip-entry" data-k="entry" data-at="0" hidden>
+<p class="trip-art" aria-hidden="true"><span class="trip-end">ZEC </span><span class="trip-track"><span>|......|......|.</span><span class="trip-portal"></span><span>..|......|</span><span class="coin">¤</span></span><span class="trip-end"> zZEC</span></p>
+<p class="trip-words" role="status"></p>
+<p class="trip-time"></p>
+<p class="wait" id="entry-wait" aria-live="polite" hidden></p>
+<button id="b-entry-stop" type="button" hidden>stop waiting</button>
+</div>
+<p class="out" id="entry-out"></p>
+<div id="pay">
+<h3>pay the LP from this tab</h3>
+<p id="pay-what"></p>
+<button id="b-zweb" type="button" disabled>build and prove a practice payment</button>
+<p class="wait" id="zweb-out"></p>
+<div id="zcpay" hidden>
+<p id="zcpay-what"></p>
+<button id="b-zcpay" type="button" disabled>pay the house LP from my note</button>
+<p class="wait" id="zcpay-out"></p>
+</div>
+</div>
+</li>
+<li id="s-cancel">
+<span class="st" data-s="todo">not yet</span><span class="step-title">if an exit is not filled: cancel and withdraw</span>
+<p>An unfilled exit can be cancelled; its zZEC becomes a credit in the escrow, which you withdraw by signing (no ETH).</p>
+<button id="b-cancel" type="button" disabled>cancel my exit</button>
+<button id="b-withdraw" type="button" disabled>withdraw my credit</button>
+<p class="why" id="cancel-why"></p>
+<p class="out" id="cancel-out"></p>
+</li>
+</ol>
+<details class="more"><summary>your orders and fills</summary>
+<p class="note">Read from the escrow's events and state, decoded by the SDK in this tab.</p>
+<table class="stack" id="mine"><thead><tr><th>what</th><th>id</th><th class="n">amount</th><th>state</th></tr></thead><tbody></tbody></table>
+</details>
+<p class="next">Done with the trip? <a href="#pools">try the p00ls</a>, or <a href="#explorer">see it in the explorer</a>.</p>
+</section>
+
+<!-- ============================================================ pools -->
+<section id="v-pools" hidden aria-labelledby="h-pools">
+<h1 id="h-pools">p00ls</h1>
+<p>A shielded pool on the Base test network for test zZEC and three mock assets with no value: pUSD, pBTC and pETH. Inside the pool, amounts and who pays whom are hidden; a deposit and a withdrawal are public. Your pool wallet is made from your 24 words in this tab: it finds your notes in the pool's logs, and every proof is made here.</p>
+<p class="err" id="pool-setup">Development setup: the pool's proofs are hash-based (STARKs, no trusted setup and no proving key), but the pool, its generated verifier and the proofs' privacy are not audited yet. That is why it holds only test assets with no value.</p>
+<p id="pools-locked" class="err">The p00ls open once your keys are saved (round trip, step 3).</p>
+<p id="pool-net" class="out"></p>
+<div id="pools-bridge" hidden>
+<p class="note">Your bridge back is still on its way. It goes on while you use the p00ls.</p>
+</div>
+<h2>your pool wallet</h2>
+<p class="note" id="pool-fee-note">Keep a little test zZEC in the pool: every relayer fee is paid from a test zZEC note, the same for everyone, so a transfer names no other asset on chain (a deposit and a withdrawal still show theirs).</p>
+<p class="addr" id="pool-addr"></p>
+<p class="mono note" id="pool-load"></p>
+<div class="tot" id="pool-tot"></div>
+<table class="stack" id="pool-assets"><thead><tr><th>asset</th><th class="n">in the pool</th><th class="n">spendable now</th><th class="n">your EVM address</th></tr></thead><tbody></tbody></table>
+<div id="pool-short-box">
+<h2>your short p00l address</h2>
+<p class="note">The short address (version 5) carries your classical keys and a 32-byte hash of your ML-KEM-768 key. A sender gets the key itself from the key registry or from your payment link, and checks it against that hash: note encryption stays hybrid post-quantum (ML-KEM-768 + X25519).</p>
+<div id="pool-short-core">
+<p class="addr" id="pool-short"></p>
+<p class="mono note" id="pool-short-len"></p>
+<div><button id="b-pshort-copy" type="button" disabled>copy the short address</button><button id="b-plink-copy" type="button" disabled>copy a payment link (carries the key)</button></div>
+</div>
+<div id="pool-reg-box">
+<h2>a 0x address for p00ls</h2>
+<p>So that someone can pay you in the p00ls by a plain 0x address, register one: a fresh 0x from your words (not your trip key), <span class="addr" id="pool-reg-to"></span>. You sign, the house sends it, so you need no ETH.</p>
+<p class="note">Registering publicly marks that 0x as a p00l user; payments to it stay private.</p>
+<button id="b-preg" type="button" disabled>register this 0x for p00ls</button>
+</div>
+<p class="out" id="preg-out"></p>
+</div>
+<ol class="steps">
+<li id="p-what">
+<span class="st" data-s="now">now</span><span class="step-title">choose an asset and an amount</span>
+<label class="k" for="i-passet">asset</label><select id="i-passet"></select>
+<label class="k" for="i-pamount">amount</label><input id="i-pamount" inputmode="decimal" value="1">
+<p class="note" id="pmax-line"><span id="pool-max" role="status"></span> <button id="b-pmax" type="button" hidden>max</button> <button id="b-pmerge" type="button" hidden>merge my notes</button> <button id="b-pfeenote" type="button" hidden>add 0.2 tzZEC for fees</button></p>
+<div id="pcode-box"><label class="k" for="i-pcode">your invite code (the one from your invitation; the pool relayer checks it)</label><input id="i-pcode" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" placeholder="p00r-… or the link it came in"></div>
+</li>
+<li id="p-coins">
+<span class="st" data-s="todo">test assets</span><span class="step-title">1. get the test asset</span>
+<p id="p-coins-say">In this local test a dev stand-in pays ten times the amount to your EVM address. On the demo, pUSD comes once per code after a round trip on the bridge.</p>
+<button id="b-pfaucet" type="button" disabled>get the test asset</button>
+</li>
+<li id="p-deposit">
+<span class="st" data-s="todo">deposit</span><span class="step-title">2. deposit into the pool</span>
+<p>You sign twice: a permit and the deposit. The house sends them, so you need no ETH. Your coin becomes a note in the pool that only your pool address can open, sealed here in this tab.</p>
+<button id="b-pdeposit" type="button" disabled>sign the deposit</button>
+</li>
+<li id="p-transfer">
+<span class="st" data-s="todo">send</span><span class="step-title">3. send inside the pool</span>
+<div id="pto-box"><label class="k" for="i-pto">to a p00l address (p00rpool1…, short or full), a payment link, a 0x address, or a name (name.p00r)</label><input id="i-pto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="alice.p00r or p00rpool1…"></div>
+<p>This tab makes a proof that the coins are yours without showing which ones (a hash-based STARK proof, about 100 KB, with random blinding), and the house sends it. The chain sees two old notes spent and two new ones, not the amount or the recipient.</p>
+<button id="b-ptransfer" type="button" disabled>prove and send</button>
+<p class="note">A 0x address receives in the p00ls only if it registered a p00l address; otherwise it can only receive a public withdrawal, offered here.</p>
+<button id="b-ppublic" type="button" hidden>withdraw publicly to that 0x</button>
+</li>
+<li id="p-withdraw">
+<span class="st" data-s="todo">withdraw</span><span class="step-title">4. withdraw to your EVM address</span>
+<p>Proven here, like a send; on the way out the amount and your EVM address are public.</p>
+<button id="b-pwithdraw" type="button" disabled>prove and withdraw</button>
+</li>
+<li id="p-swap" hidden>
+<span class="st" data-s="todo">swap</span><span class="step-title">5. swap with the house (demo)</span>
+<label class="k" for="i-pswapto">for</label><select id="i-pswapto"></select>
+<p>A demo swap of test assets with no value. The house quotes from its price feeds and refuses when a price is stale or missing. First get its quote: the price, its spread, its sources' age and how long it holds, counted down. Then "swap at this price" pays that quote while it holds; once it expires, get a new one. You send the asset above to the house's pool address by a private transfer, and the house sends the other back the same way: two transfers, so you trust the house for the second one. Spread 0.5%, 1% with test zZEC; 1 to 1,000 USD of value a swap, 2,000 and ten swaps a day. Every swap is listed in the explorer as a demo swap.</p>
+<p class="note" id="pswap-stage"></p>
+<p class="note" id="pswap-quote" role="status"></p>
+<button id="b-pquote" type="button" disabled>get a quote</button>
+<button id="b-pswap" type="button" disabled>swap at this price</button>
+</li>
+</ol>
+<div class="trip" id="pool-trip" data-k="pool" data-at="0" hidden>
+<p class="trip-art" aria-hidden="true"><span class="trip-end">you </span><span class="trip-track"><span>|.....</span><span class="trip-portal"></span><span>.....|</span><span class="coin">¤</span><span class="coin b">¤</span></span><span class="trip-end r"></span></p>
+<p class="trip-words" role="status"></p>
+<p class="trip-time"></p>
+</div>
+<p class="note" id="pool-wait" role="status" hidden></p>
+<p class="out" id="pool-out"></p>
+</section>
+
+<!-- ============================================================ names (RUNBOOK-p00rnames-84532 §8) -->
+<section id="v-names" hidden aria-labelledby="h-names">
+<h1 id="h-names">names</h1>
+<p>A name such as <span class="mono">alice.p00r</span> points at your short p00l address, so someone can pay you in the p00ls by name. It is signed by your name key, a key of your 24 words (index 2: not your trip key, not your 0x for p00ls), and the house executor sends it, so you need no ETH. One name per invite code; a name lasts a year and can be renewed.</p>
+<p class="note">A name is public: anyone can read which short p00l address it points at. Payments to it stay private inside the p00ls.</p>
+<p id="names-locked" class="err">Names open once your keys are saved (round trip, step 3).</p>
+<p id="names-net" class="out"></p>
+<h2>your names</h2>
+<button id="b-nmine" type="button" disabled>read my names</button>
+<table class="stack" id="names-mine" hidden><thead><tr><th>name</th><th>state</th><th class="n">until</th><th class="n">nonce</th><th class="n">generation</th><th>renew, update, transfer or release</th></tr></thead><tbody></tbody></table>
+<div id="names-edit" hidden>
+<p class="k" id="ne-title"></p>
+<div id="ne-update">
+<label class="k" for="i-nefield">what to change</label>
+<select id="i-nefield"><option value="p00l">the p00l address it points at</option><option value="zcash">a shielded Zcash address</option><option value="zcash-transparent">a transparent Zcash address (public)</option><option value="evm">a public 0x address (public)</option><option value="resolver">the resolver's URL</option></select>
+<label class="k" for="i-nevalue">the new value (none: remove it)</label>
+<input id="i-nevalue" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="mine">
+</div>
+<div id="ne-transfer" hidden>
+<label class="k" for="i-neto">the new owner's name key (0x…: shown under "mine" in their names card, or by p00r name key)</label>
+<input id="i-neto" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="0x…">
+</div>
+<p class="note" id="ne-now"></p>
+<span class="ne-act"><button id="b-nesend" type="button" disabled>sign and send</button><button id="b-necancel" type="button" disabled>cancel</button></span>
+</div>
+<h2>look up a name</h2>
+<label class="k" for="i-nlook">a name (name.p00r) or a label</label>
+<span class="look-row"><input id="i-nlook" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="alice.p00r"><button id="b-nlook" type="button" disabled>look up</button></span>
+<ol class="steps">
+<li id="n-claim">
+<span class="st" data-s="now">claim</span><span class="step-title">claim a name</span>
+<label class="k" for="i-nlabel">the name you want (letters, digits, hyphens)</label><input id="i-nlabel" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="alice">
+<div id="ncode-box"><label class="k" for="i-ncode">your invite code (the one from your invitation; the house executor checks it and keeps only a keyed tag of it)</label><input id="i-ncode" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" placeholder="p00r-… or the link it came in"></div>
+<p>A name points at a published short p00l address. If your p00l key is not published in the key registry yet, the page offers to publish it first (free, signed by your 0x for p00ls).</p>
+<button id="b-nclaim" type="button" disabled>sign and claim</button>
+<button id="b-npub" type="button" hidden disabled>publish my p00l key, then claim</button>
+</li>
+<li id="n-sunrise">
+<span class="st" data-s="todo">sunrise</span><span class="step-title">claim the name of your .eth (sunrise)</span>
+<p>For a while after launch, a label whose .eth name is held is kept for its holder. The holder signs, in their own wallet, which name key may claim it; you send that with your own signature and an invite code. On the test network a stand-in plays the ENS registry and holds one label: <span class="mono">demo</span>.</p>
+<label class="k" for="i-slabel">the label (as in label.eth)</label><input id="i-slabel" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="demo">
+<button id="b-sprep" type="button" disabled>prepare the holder's signature</button>
+<div id="s-typed-box" hidden>
+<p class="note">The typed data for the holder's wallet (eth_signTypedData_v4). It names your name key and this claim's nonce, and expires in an hour.</p>
+<pre class="mono note" id="s-typed"></pre>
+<button id="b-scopy" type="button" disabled>copy the typed data</button>
+<label class="k" for="i-ssig">the holder's signature (0x…, 65 bytes)</label><input id="i-ssig" autocomplete="off" spellcheck="false" autocapitalize="off">
+<button id="b-ssend" type="button" disabled>send the sunrise claim</button>
+</div>
+</li>
+</ol>
+<p class="out" id="names-out"></p>
+</section>
+
+<!-- ============================================================ between chains (DESIGN-multichain-visitor-p00ls-v0.1) -->
+<section id="v-chains" hidden aria-labelledby="h-chains">
+<h1 id="h-chains">between chains</h1>
+<p>A journey moves one fixed denomination of a test asset from one chain's p00l to the other's: a deposit to a one-time p00l key of the journey, an exit proven in this tab, the route's root carried by the rollup to the hub on Ethereum Sepolia and on to the other chain, then a claim proven in this tab and paid to your 0x there. Each journey's key comes from your 24 words and its number, so a tab opened later with the same words finds it again and can claim it.</p>
+<p class="note">The house pushes, forwards and finalizes for every journey. You can do the steps yourself where this tab can: push the root on the chain you left, forward it on the hub toward Base Sepolia, finalize a Base Sepolia withdrawal once it is proven and mature. Executing an Arbitrum message is in the CLI (p00r mc execute).</p>
+<p id="chains-locked" class="err">Opens once your keys are saved (round trip, step 3).</p>
+<p id="chains-net" class="out"></p>
+<button id="b-mfind" type="button" disabled>find my journeys</button>
+<table class="stack" id="chains-list" hidden><thead><tr><th>journey</th><th>route</th><th class="n">amount</th><th>phase</th><th>next</th><th>earliest</th><th>do it myself</th></tr></thead><tbody></tbody></table>
+<details class="more"><summary>the raw status, as the SDK read it</summary><pre class="mono note" id="chains-raw"></pre></details>
+<p class="out" id="chains-out"></p>
+</section>
+
+<!-- ============================================================ explorer -->
+<section id="v-explorer" hidden aria-labelledby="h-explorer">
+<h1 id="h-explorer">explorer</h1>
+<p>Read-only, no keys. Orders and fills on the EVM side, from the escrow's events. The house's own activity is <span class="sim">simulated</span>: it is shown as its own series and never added into the visitors' totals. On our Zcash chain amounts and addresses are shielded, and that is the point.</p>
+<p class="note" id="ex-src"></p>
+<form id="ex-look" class="look" role="search">
+<label class="k" for="i-look">look up an address, a transaction, or a viewing key</label>
+<span class="look-row"><input id="i-look" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="0x… or uviewtest1…"><button id="b-look" type="submit">look up</button></span>
+</form>
+<div id="ex-res" class="look-res" hidden>
+<p id="ex-res-head" role="status"></p>
+<div class="tot" id="ex-res-tot"></div>
+<table class="stack" id="ex-res-t" hidden><thead><tr><th>block</th><th>event</th><th>id</th><th>role</th><th class="n">zZEC</th></tr></thead><tbody></tbody></table>
+<p class="note" id="ex-res-note"></p>
+</div>
+<p class="note">A viewing key is checked in this tab only, by scanning our Zcash test chain through this site's light-server bridge; it is never sent to any server and never written into the page's address. It shows that wallet's whole history to whoever holds it.</p>
+<div class="tot" id="ex-tot"></div>
+<h2>stats</h2>
+<p class="note">Recomputed in this tab from the escrow's events (and a few reads) through this site's /rpc. Amounts in test zZEC, a test coin with no value. The house's own activity is <span class="sim">simulated</span>: it has its own column and is never added into the visitors'. A fill is the house's when its beneficiary is a house address, as in the lists below.</p>
+<table class="stack" id="ex-stats"><thead><tr><th>stat</th><th class="n">visitors</th><th class="n">house <span class="sim">simulated</span></th></tr></thead><tbody></tbody></table>
+<div class="tot" id="ex-stats-all"></div>
+<p class="note" id="ex-stats-note"></p>
+<button id="b-refresh" type="button">refresh</button>
+<label class="k" for="i-find">find an order or fill in this list</label><input id="i-find" autocomplete="off" spellcheck="false" placeholder="0x… or a fill number">
+<h2>visitors</h2>
+<table class="stack" id="ex-vis"><thead><tr><th>block</th><th>event</th><th>id</th><th>who</th><th class="n">zZEC</th></tr></thead><tbody></tbody></table>
+<details id="ex-sim-box"><summary>house activity <span class="sim">simulated</span></summary>
+<table class="stack" id="ex-sim"><thead><tr><th>block</th><th>event</th><th>id</th><th>who</th><th class="n">zZEC</th></tr></thead><tbody></tbody></table>
+</details>
+<div id="ex-swaps-box" hidden>
+<h2>demo swaps <span class="sim">demo</span></h2>
+<p class="note">The house's swap desk in the p00ls: test assets with no value. Each swap is two private transfers; the desk lists the pair, the amounts, the spread and its own payment's transaction, never your code or your address.</p>
+<table class="stack" id="ex-swaps"><thead><tr><th>time</th><th>pair</th><th class="n">in</th><th class="n">out</th><th class="n">spread</th><th>house payment</th></tr></thead><tbody></tbody></table>
+</div>
+<h2>our Zcash test chain</h2>
+<p id="ex-zc">Its block page (height, time, work, transaction count; no amounts, no addresses) reads the light-server bridge, and is a next step (W2).</p>
+</section>
+<p id="run" class="out"></p>
+<!-- ============================================================ the tester badge (optional; the founder's decision of 2026-12-07) -->
+<section id="badge" class="card" hidden aria-labelledby="h-badge">
+<h2 id="h-badge">get a tester badge (optional)</h2>
+<p>After a trip, you can get a tester badge: a token that says this key tried p00rtal's private testnet. It is free. <b>It can't be sold or moved and has no value</b>, and nothing is promised with it. Skipping it is fine; the demo works the same.</p>
+<details class="more"><summary>what is public, what stays with the house</summary>
+<p><b>Public</b>, on the Base test network, in the project's TesterBadge contract: the badge, the address that holds it, the key that signed your trip and asks for it, <span class="addr" id="badge-key"></span>, and, if you leave feedback, its 32-byte hash. The house's executor sends it for you (you need no ETH), once it has checked on chain that this key made a trip.</p>
+<p><b>Also public: who invited whom.</b> If you name the badge whose holder invited you, the contract records it with your badge and adds one to that badge's count. It is a count of who invited whom, one level, for the project's tracking; it earns nothing by itself and nothing is promised.</p>
+<p><b>With the house only:</b> your feedback text, kept as a text file named by its hash, with no time, no address and no IP. Only the hash goes on chain.</p>
+</details>
+<label class="k" for="i-badge-to">the address that holds the badge (0x…)</label>
+<input id="i-badge-to" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…">
+<p class="why">Best: a new account in your own wallet, made for this. The key that signs your trip works too, but it lives in a browser tab. Not your everyday address: the badge links it to this test activity for good. Not the zero address or one of the house's.</p>
+<label class="k" for="i-badge-ref">invited by badge # (optional)</label>
+<input id="i-badge-ref" autocomplete="off" inputmode="numeric" spellcheck="false" placeholder="from your invitation link, or empty">
+<p class="why">A count of who invited whom, one level, for the project's tracking; it earns nothing by itself and nothing is promised. Public: the chain shows which badge invited which.</p>
+<label class="k" for="i-badge-fb">feedback, if you like (at most 1,000 characters)</label>
+<textarea id="i-badge-fb" autocomplete="off" spellcheck="true" maxlength="2000"></textarea>
+<p class="note" id="badge-fb-count"></p>
+<p class="why">What worked, what didn't, what was unclear. Don't put your name, an address or anything that names you in it: the house keeps the text, and its hash is public.</p>
+<button id="b-badge" type="button">sign and get my badge</button>
+<p class="out" id="badge-out" role="status" hidden></p>
+</section>
+<div class="tab-report" id="tab-report">
+<button id="b-report" type="button">copy a report of this tab</button>
+<p class="note" id="report-why">Only when you click: a plain-text summary of this tab's steps, the build's pins, timings and the last errors, for you to paste to the project if you choose. No words, keys, viewing keys, addresses or transaction ids are in it, and nothing is sent: the site collects nothing.</p>
+<p class="out" id="report-out" role="status" hidden></p>
+<p class="out" id="report-text" hidden></p>
+</div>
+</main>
+<noscript><p>This app needs script. The landing page does not.</p></noscript>
+<script type="module" src="app.js" integrity="{{APP_SRI}}"></script>
+</body>
+</html>

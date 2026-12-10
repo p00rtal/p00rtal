@@ -1,0 +1,71 @@
+[package]
+name = "p00r-signup"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal anonymous pre-beta sign-up: a signed application in a Zcash testnet shielded memo (or an onion-service form), an IVK-only intake scanner over public light servers, and the admin review CLI that writes the faucet's invite store."
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists. Every crate below is already in
+# p00r-faucet's lockfile at the same exact version (this lockfile started as a copy of it), so
+# this crate adds no new third-party code.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "p00r-signup"
+path = "src/main.rs"
+
+[dependencies]
+# The faucet as a library: worker-key signatures (EIP-191), hex, Argon2id PoW, the invite store,
+# the state dir, UA parsing. Default features (server + zec) for `server::invite`.
+p00r-faucet = { path = "../p00r-faucet" }
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa", "std"] }
+sha2 = { version = "=0.10.9", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+ureq = { version = "=3.5.2", default-features = false, features = ["rustls", "socks-proxy"] }
+anyhow = "=1.0.104"
+tiny_http = { version = "=0.12.0", default-features = false }
+# Sealing the contact to the intake key: ECDH on secp256k1 (k256 above) + ChaCha20-Poly1305
+# (already in the lockfile through zcash_note_encryption).
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc"] }
+# PQ11: the onion and CLI channels seal with PQ4's hybrid sealed box (X25519 + ML-KEM-768), the
+# same code the worker's claim kits and dispute responses use. It adds libcrux-ml-kem 0.0.10 and
+# x25519-dalek 3.0.0 with their dependencies (50 lockfile entries, mostly build-time), each at the
+# version and checksum crates/p00r-hybrid-kem's own lockfile already holds.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+# The text form of an application (`p00r1…`, what Zingo users paste): bech32m (already in the
+# lockfile through zcash_address).
+bech32 = { version = "=0.11.1", default-features = false, features = ["alloc"] }
+# gRPC to lightwalletd servers over HTTP/2 + TLS (src/h2.rs); same versions ureq uses.
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+webpki-roots = { version = "=1.0.12", default-features = false }
+# Zcash: the faucet's exact pins.
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std", "circuits", "multicore", "transparent-inputs"] }
+zcash_transparent = { version = "=0.11.1", default-features = false, features = ["std", "transparent-inputs"] }
+zcash_protocol = { version = "=0.11.0", default-features = false, features = ["std", "local-consensus"] }
+zcash_address = { version = "=0.14.0", default-features = false, features = ["std"] }
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"] }
+orchard = { version = "=0.16.0", default-features = false, features = ["std", "circuit", "multicore"] }
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"] }
+secp256k1 = { version = "=0.33.1", default-features = false, features = ["std"] }
+zip32 = { version = "=0.3.0", default-features = false }
+sapling-crypto = { version = "=0.9.0", default-features = false, features = ["circuit"] }
+jubjub = { version = "=0.11.1", default-features = false }
+bls12_381 = { version = "=0.9.2", default-features = false }
+rand_core = { version = "=0.10.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Halo2 proving in the tests stays bearable in debug builds.
+[profile.dev.package."*"]
+opt-level = 3

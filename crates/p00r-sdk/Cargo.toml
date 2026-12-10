@@ -1,0 +1,55 @@
+[package]
+name = "p00r-sdk"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal SDK core (local testing, unaudited): EIP-712 digests and signing for the escrow, the token permit and the tester registry, signed intent envelopes, referral codes; calldata, state and event decoding, the fee rung and maxFee, Lane T receivers, typed-data JSON and the registration ticket. Pure and deterministic: no I/O, no clock, no randomness."
+publish = false
+
+[workspace]
+
+# Every crate here is one the worker already uses, at the version in its lockfile
+# (crates/p00r-worker/Cargo.lock; this crate's lockfile is a subset of it). All are built
+# without `std`, so the crate compiles for wasm32-unknown-unknown and for Android as it is.
+[dependencies]
+alloy-sol-types = { version = "1.7", default-features = false }
+alloy-primitives = { version = "1.7", default-features = false }
+# ECDSA over secp256k1 (RFC 6979, so signing needs no randomness). Its `zeroize` and `subtle`
+# re-exports wipe secrets and compare them in constant time.
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa"] }
+# The faucet's code hash (SHA-256), so a client can show or store a referral code's hash only.
+sha2 = { version = "=0.10.9", default-features = false }
+# Strict JSON for envelopes: a hand-written visitor (no derive) that refuses duplicate keys.
+serde = { version = "1", default-features = false, features = ["alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+# Feature `net` only (off by default): the transport, ureq's blocking client through a SOCKS5h
+# proxy, at the version and features p00r-faucet and p00r-cli lock. No new third-party crate.
+ureq = { version = "=3.5.2", default-features = false, features = ["socks-proxy"], optional = true }
+# Feature `tor` only (opt-in): the embedded Tor of src/net/tor.rs, the worker's `privacy` crates
+# at its exact pins and features (crates/p00r-worker/Cargo.toml; Arti's API is unstable), and
+# the OS entropy for the local bridge's credentials. All already in the worker's lockfile.
+arti-client = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls", "onion-service-client", "static-sqlite", "compression"], optional = true }
+tor-rtcompat = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls"], optional = true }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt-multi-thread", "net", "io-util", "time", "sync"], optional = true }
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"], optional = true }
+
+[features]
+# The local-testing CLI (src/bin/p00r-sdk-cli): the gate's round trip on a local chain. Off by
+# default, so the library builds alone for wasm32 and Android; it adds no dependency.
+cli = []
+# The transport (src/net): how a program reaches a p00rtal site (SOCKS5h only, or loopback for
+# local testing), the site's config and its chain relay. Needs std; the p00r command line and
+# the SDK demo (tools/sdk-demo) build with it. Off by default, so the core stays no_std.
+net = ["dep:ureq", "serde_json/std"]
+# An embedded Tor for `net` (src/net/tor.rs): a program whose user runs no Tor starts its own
+# (Arti), behind a local SOCKS5 bridge that SocksHttp uses like any proxy. Opt-in: it adds
+# about 13 MB to a release binary (p00r: 12.6 MB to 25.5 MB). The p00r command line turns it on by default.
+tor = ["net", "dep:arti-client", "dep:tor-rtcompat", "dep:tokio", "dep:getrandom"]
+
+[[bin]]
+name = "p00r-sdk-cli"
+path = "src/bin/p00r-sdk-cli/main.rs"
+required-features = ["cli"]
+
+[profile.dev.package."*"]
+opt-level = 3

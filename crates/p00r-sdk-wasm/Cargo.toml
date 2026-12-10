@@ -1,0 +1,52 @@
+[package]
+name = "p00r-sdk-wasm"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "WASM + TypeScript binding of the p00rtal SDK core (roadmap C4; local testing, unaudited): typed-data JSON and digests for every signed type, envelopes, calldata, state and event decoding, fee helpers, the ticket, the seed words and an in-memory tab key. No I/O: the page does the transport."
+publish = false
+
+# Standalone, like the other crates. Every crate in the lockfile is at a version already in
+# crates/p00r-sdk/Cargo.lock (the core) or crates/p00r-zweb/Cargo.lock (wasm-bindgen 0.2.129 and
+# js-sys, from p00r-payment-wasm). No new third-party crate.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+p00r-sdk = { path = "../p00r-sdk" }
+# The core's own versions, named here for `hex`, the address types and `SolCall`.
+alloy-primitives = { version = "1.7", default-features = false }
+alloy-sol-types = { version = "1.7", default-features = false }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+wasm-bindgen = "=0.2.129"
+# JSON.parse / JSON.stringify only: the binding takes and returns plain JS objects.
+js-sys = "0.3"
+# The seed words (roadmap C5): BIP-39 as the worker pins it; BIP-32 on the k256, HMAC and SHA-512
+# the core already locks.
+bip0039 = { version = "=0.14.2", default-features = false }
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa"] }
+hmac = { version = "=0.12.1", default-features = false }
+sha2 = { version = "=0.10.9", default-features = false }
+# PQ4: claim kits sealed to the house's hybrid X25519 + ML-KEM-768 key before they leave the tab
+# (`sealFor`). Local crate, no_std; every crate it adds is locked in crates/p00r-worker at the same
+# version and checksum.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+# Roadmap B3: the code-gated faucet's client (`faucet`): its wire protocol, proof of work, sealed
+# address and request signatures, from the faucet crate itself (client only: no server, no Zcash,
+# and on wasm32 no HTTP client). Adds argon2, blake2 and base64ct, locked in crates/p00r-faucet and
+# crates/p00r-worker at the same version and checksum.
+p00r-faucet = { path = "../p00r-faucet", default-features = false }
+# The faucet crate's random numbers (keys, request ids, the seal) from crypto.getRandomValues.
+getrandom = { version = "=0.2.17", default-features = false, features = ["js"] }
+
+[dev-dependencies]
+# The faucet's own service with mock payout backends checks the bodies `faucet` builds.
+p00r-faucet = { path = "../p00r-faucet", default-features = false, features = ["server"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"

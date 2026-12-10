@@ -1,0 +1,40 @@
+[package]
+name = "p00r-pool-circuit"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal private EVM pool v0.1 (local testing): 2-in/2-out join-split, Groth16/BN254, Poseidon2 LeanIMT"
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists.
+[workspace]
+
+[features]
+default = ["parallel"]
+# Off for single-thread / phone-class builds.
+parallel = ["ark-groth16/parallel", "ark-ec/parallel", "ark-ff/parallel", "ark-std/parallel"]
+
+[dependencies]
+ark-bn254 = { version = "=0.5.0", default-features = false, features = ["curve"] }
+ark-ff = { version = "=0.5.0", default-features = false, features = ["asm"] }
+ark-ec = { version = "=0.5.0", default-features = false }
+ark-std = { version = "=0.5.0", default-features = false, features = ["std", "getrandom"] }
+ark-relations = { version = "=0.5.1", default-features = false }
+ark-groth16 = { version = "=0.5.0", default-features = false }
+ark-snark = { version = "=0.5.1", default-features = false }
+ark-serialize = { version = "=0.5.0", default-features = false }
+# circom-compatible Poseidon (t = 3) constants, only for the Poseidon vs Poseidon2 comparison.
+light-poseidon = { version = "=0.4.0" }
+tiny-keccak = { version = "=2.0.2", features = ["keccak"] }
+
+[dev-dependencies]
+# Cross-check of our Poseidon2 (HorizenLabs instance, BN254, t = 3; constants copied from it).
+taceo-poseidon2 = { version = "=0.2.1", default-features = false, features = ["bn254", "t3"] }
+
+[profile.release]
+debug = false
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 3

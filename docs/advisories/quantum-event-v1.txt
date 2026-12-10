@@ -1,0 +1,25 @@
+p00rtal advisory: quantum-event-v1
+
+A credible break of elliptic-curve discrete log has been announced, under the
+rule in an internal record section 1. The Safe has paused new
+entries with EntrySwitch.trigger, posting the keccak256 of this text as the
+advisory hash.
+
+What stops: new entries. The escrow takes no new offer, reservation or front.
+The pause lasts at most what is left of the scope's 24-hour budget, unless the
+voters ratify it.
+
+What does not stop: exits. Cancelling offers, claims, disputes, settlement,
+expiry and withdrawals all keep working. Fills reserved before the pause keep
+their full time: their deadlines run late by the paused time.
+
+What workers do in quantum mode (QUANTUM_MODE=1): watchers stop trusting Lane P
+proofs and challenge every shielded claim its receiver has not confirmed;
+fronters stop fronting shielded fills; LPs stop reserving.
+
+What to do if you are owed ZEC on a shielded fill: check your wallet. If the
+payment arrived, confirm it to your watcher. If it did not, your watcher
+challenges the claim.
+
+This advisory makes no part of p00rtal post-quantum. p00rtal, like Zcash and
+Ethereum today, is not post-quantum.

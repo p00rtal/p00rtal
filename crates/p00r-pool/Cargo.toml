@@ -1,0 +1,79 @@
+[package]
+name = "p00r-pool"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal pre-beta mining pool for the private Zcash chain: getblocktemplate jobs with a per-key nonce prefix, signed shares, vardiff, a capped concave payout per epoch, shielded (Ironwood) payouts from the pool's coinbase notes. Also the client protocol the worker's `mine` role links."
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "p00r-pool"
+path = "src/main.rs"
+required-features = ["server"]
+
+[features]
+default = ["server"]
+# The pool service: HTTP server, template poller, accounting and the shielded payout wallet.
+# Without it the crate is the wire protocol and client only (what the worker links).
+server = [
+    "dep:tiny_http",
+    "p00r-faucet/zec",
+    "dep:zcash_primitives",
+    "dep:zcash_transparent",
+    "dep:zcash_protocol",
+    "dep:zcash_address",
+    "dep:zcash_keys",
+    "dep:zcash_note_encryption",
+    "dep:incrementalmerkletree",
+    "dep:orchard",
+    "dep:bip39",
+    "dep:zip32",
+]
+
+[dependencies]
+# Signatures (EIP-191), hex, invite store, Rpc, Ironwood payout helpers: the faucet's code.
+# Client builds take only its wire/signature modules (no server, no Zcash code).
+p00r-faucet = { path = "../p00r-faucet", default-features = false }
+# Shared with the faucet's and the worker's lockfiles (same exact versions).
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+sha2 = { version = "=0.10.9", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"] }
+ureq = { version = "=3.5.2", default-features = false, features = ["rustls", "socks-proxy"] }
+anyhow = "=1.0.104"
+# Share verification. Same crate and version as zebrad's internal miner and infra/zcash-private/zminer
+# (tromp's solver); the verifier needs no C code (the worker enables `solver` for mining).
+equihash = { version = "=0.3.0", default-features = false }
+# Server only.
+tiny_http = { version = "=0.12.0", default-features = false, optional = true }
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std", "circuits", "multicore"], optional = true }
+zcash_transparent = { version = "=0.11.1", default-features = false, features = ["std", "transparent-inputs"], optional = true }
+zcash_protocol = { version = "=0.11.0", default-features = false, features = ["std", "local-consensus"], optional = true }
+zcash_address = { version = "=0.14.0", default-features = false, features = ["std"], optional = true }
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"], optional = true }
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"], optional = true }
+orchard = { version = "=0.16.0", default-features = false, features = ["std", "circuit", "multicore"], optional = true }
+# The pool key: a BIP39 mnemonic -> ZIP 32 account 0 -> UA with Orchard + Sapling receivers,
+# exactly as `p00r-zminer keygen` (same pins as infra/zcash-private/zminer/Cargo.lock).
+bip39 = { version = "=2.2.2", default-features = false, features = ["std"], optional = true }
+zcash_keys = { version = "=0.17.0", default-features = false, features = ["std", "orchard", "sapling"], optional = true }
+zip32 = { version = "=0.3.0", default-features = false, optional = true }
+
+[dev-dependencies]
+# Tests mine real shares with the same solver the worker uses.
+equihash = { version = "=0.3.0", default-features = false, features = ["solver"] }
+
+# The C solver and Halo2 are unbearably slow unoptimized.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

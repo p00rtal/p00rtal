@@ -1,0 +1,243 @@
+{
+ "about": "p00rnames: how a name as typed reads, the same in the SDK (p00r_sdk::resolve::parse_name), the CLI (crates/p00r-cli/src/name.rs label_of, claimable), the web app (web/app/names.js labelOf, nameIn, claimable) and the house's gate (crates/p00r-worker/src/names.rs vouchable). label: what every reader hashes; claimable: what the gate vouches in the proof of concept (3 to 63 of [a-z0-9-], no hyphen first or last); ending: the listed ending typed, or null for a bare label (a wallet pays only a name typed with one: nameIn, is_p00r_name); refused: bad (the registry's filter, empty, a dot inside), unknown_ending, needs_normalizer (not ASCII: this build has no ENSIP-15 normalizer). Stage: local testing; hand-written by gen_vectors_labels.py.",
+ "endings": [
+  "p00r",
+  "poor",
+  "pobre",
+  "pauvre"
+ ],
+ "cases": [
+  {
+   "in": "alice",
+   "label": "alice",
+   "ending": null,
+   "claimable": true,
+   "why": "a bare label"
+  },
+  {
+   "in": "Alice",
+   "label": "alice",
+   "ending": null,
+   "claimable": true,
+   "why": "ASCII upper case is lower-cased"
+  },
+  {
+   "in": "Alice.P00R",
+   "label": "alice",
+   "ending": "p00r",
+   "claimable": true,
+   "why": "any case, any listed ending"
+  },
+  {
+   "in": " bob.poor ",
+   "label": "bob",
+   "ending": "poor",
+   "claimable": true,
+   "why": "spaces around are trimmed"
+  },
+  {
+   "in": "CAROL.Pobre",
+   "label": "carol",
+   "ending": "pobre",
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "dave.pauvre",
+   "label": "dave",
+   "ending": "pauvre",
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "alice.POOR",
+   "label": "alice",
+   "ending": "poor",
+   "claimable": true,
+   "why": ".poor with letters is a listed ending, one namespace with .p00r"
+  },
+  {
+   "in": "b0b.p00r",
+   "label": "b0b",
+   "ending": "p00r",
+   "claimable": true,
+   "why": "a zero is a digit: b0b and bob are two names (look-alikes)"
+  },
+  {
+   "in": "bob.p00r",
+   "label": "bob",
+   "ending": "p00r",
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "al1ce",
+   "label": "al1ce",
+   "ending": null,
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "\talice\n",
+   "label": "alice",
+   "ending": null,
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "\u00a0alice.p00r",
+   "label": "alice",
+   "ending": "p00r",
+   "claimable": true,
+   "why": "NBSP is White_Space: Rust's trim and names.js trimName take it off"
+  },
+  {
+   "in": "alice.p00r\u0085",
+   "label": "alice",
+   "ending": "p00r",
+   "claimable": true,
+   "why": "NEL is White_Space for Rust; names.js trims it too"
+  },
+  {
+   "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ending": null,
+   "claimable": true,
+   "why": "63 bytes: the registry's longest"
+  },
+  {
+   "in": "ab",
+   "label": "ab",
+   "ending": null,
+   "claimable": false,
+   "why": "the registry takes it; the gate vouches 3 or more"
+  },
+  {
+   "in": "a_b",
+   "label": "a_b",
+   "ending": null,
+   "claimable": false,
+   "why": "the filter takes _, the gate does not"
+  },
+  {
+   "in": "-alice",
+   "label": "-alice",
+   "ending": null,
+   "claimable": false,
+   "why": "no hyphen first for the gate"
+  },
+  {
+   "in": "alice-",
+   "label": "alice-",
+   "ending": null,
+   "claimable": false,
+   "why": "no hyphen last for the gate"
+  },
+  {
+   "in": "al!ce",
+   "label": "al!ce",
+   "ending": null,
+   "claimable": false,
+   "why": "the filter refuses only what ENSIP-15 surely never outputs"
+  },
+  {
+   "in": "al-ice",
+   "label": "al-ice",
+   "ending": null,
+   "claimable": true,
+   "why": ""
+  },
+  {
+   "in": "0x1234",
+   "label": "0x1234",
+   "ending": null,
+   "claimable": true,
+   "why": "a short hex-looking label is a label"
+  },
+  {
+   "in": "",
+   "refused": "bad",
+   "why": "empty"
+  },
+  {
+   "in": "   ",
+   "refused": "bad",
+   "why": "only spaces"
+  },
+  {
+   "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "refused": "bad",
+   "why": "64 bytes"
+  },
+  {
+   "in": "ab--cd",
+   "refused": "bad",
+   "why": "-- at bytes 3-4"
+  },
+  {
+   "in": "xn--abc",
+   "refused": "bad",
+   "why": "punycode's xn-- falls under the same rule"
+  },
+  {
+   "in": "a.b.p00r",
+   "refused": "bad",
+   "why": "a dot inside the label"
+  },
+  {
+   "in": ".p00r",
+   "refused": "bad",
+   "why": "no label"
+  },
+  {
+   "in": "alice .p00r",
+   "refused": "bad",
+   "why": "a space inside"
+  },
+  {
+   "in": "ali ce",
+   "refused": "bad",
+   "why": "a space inside"
+  },
+  {
+   "in": "alice.eth",
+   "refused": "unknown_ending",
+   "why": ""
+  },
+  {
+   "in": "alice.p0or",
+   "refused": "unknown_ending",
+   "why": "o and 0 mixed: not a listed ending"
+  },
+  {
+   "in": "alice.",
+   "refused": "unknown_ending",
+   "why": "an empty ending"
+  },
+  {
+   "in": "\u00f1and\u00fa.p00r",
+   "refused": "needs_normalizer",
+   "why": ""
+  },
+  {
+   "in": "\u0430lice.p00r",
+   "refused": "needs_normalizer",
+   "why": "a Cyrillic a: a confusable of alice"
+  },
+  {
+   "in": "alice\u200b.p00r",
+   "refused": "needs_normalizer",
+   "why": "a zero-width space"
+  },
+  {
+   "in": "\ufeffalice.p00r",
+   "refused": "needs_normalizer",
+   "why": "a byte-order mark is not White_Space: Rust keeps it, so names.js refuses it too"
+  },
+  {
+   "in": "\uff41\uff4c\uff49\uff43\uff45.p00r",
+   "refused": "needs_normalizer",
+   "why": "full-width letters"
+  }
+ ]
+}

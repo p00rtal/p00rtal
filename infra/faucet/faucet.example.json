@@ -1,0 +1,53 @@
+{
+  "faucet_id": "p00rtal-prebeta-1",
+  "listen": "127.0.0.1:8610",
+  "state_dir": "/data/state",
+  "invites": "/data/state/invites.json",
+  "tree_cap": 50,
+  "roles": {
+    "lp":    {"zec": 10, "evm": 2},
+    "light": {"zec": 1,  "evm": 1}
+  },
+  "pow": {"m_kib": 16384, "t": 2, "p": 1, "difficulty": 10},
+  "challenge_ttl_secs": 900,
+  "limits": {"http_threads": 8, "verify_threads": 2, "verify_queue": 16, "max_pending": 32, "burst": 3, "per_hour": 4},
+  "evm": {
+    "backend": "rpc",
+    "rpc": "http://127.0.0.1:28545",
+    "chain_id": 1882206322,
+    "eth_wei": "100000000000000000",
+    "eth_daily_cap_wei": "5000000000000000000",
+    "fee_reserve_wei": "1000000000000000",
+    "per_key_per_day": 1,
+    "max_fee_gwei": 100,
+    "confirm_secs": 60,
+    "tokens": [
+      {"symbol": "tzZEC", "address": "0x0000000000000000000000000000000000000001", "amount": "100000000", "daily_cap": "5000000000"},
+      {"symbol": "tUSDC", "address": "0x0000000000000000000000000000000000000002", "amount": "100000000", "daily_cap": "5000000000"}
+    ]
+  },
+  "p00l": {
+    "pool": "0x0000000000000000000000000000000000000003",
+    "roles": ["light"],
+    "assets": [
+      {"id": 1, "symbol": "tzZEC", "token": "0x0000000000000000000000000000000000000001", "decimals": 8, "notes": ["1000000", "90000", "90000"], "daily_cap": "118000000"},
+      {"id": 2, "symbol": "pUSD", "token": "0x0000000000000000000000000000000000000004", "decimals": 6, "notes": ["25000000"], "daily_cap": "2500000000"},
+      {"id": 3, "symbol": "pBTC", "token": "0x0000000000000000000000000000000000000005", "decimals": 8, "notes": ["50000"], "daily_cap": "5000000"},
+      {"id": 4, "symbol": "pETH", "token": "0x0000000000000000000000000000000000000006", "decimals": 18, "notes": ["15000000000000000"], "daily_cap": "1500000000000000000"}
+    ]
+  },
+  "zec": {
+    "backend": "rpc",
+    "rpc": "http://127.0.0.1:28232",
+    "network": "test",
+    "expect_chain": "test",
+    "activation_heights": {"canopy": 1, "nu5": 2, "nu6": 2, "nu6_1": 2, "nu6_2": 2, "nu6_3": 2, "nu7": 2},
+    "amount_zat": 10000000,
+    "daily_cap_zat": 1000000000,
+    "fee_reserve_zat": 50000,
+    "per_key_per_day": 1,
+    "min_conf": 1,
+    "expiry_delta": 40,
+    "change_split": 4
+  }
+}

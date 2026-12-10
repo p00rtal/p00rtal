@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>p00rtal pre-beta sign-up</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #111; background: #fff; }
+  textarea { width: 100%; height: 9rem; font: 13px/1.4 monospace; box-sizing: border-box; }
+  code, pre { font: 13px/1.4 monospace; background: #f2f2f2; padding: 0 .2rem; word-break: break-all; white-space: pre-wrap; }
+  button { font-size: 1rem; padding: .4rem 1.2rem; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>p00rtal pre-beta sign-up</h1>
+<p>This is the fallback for people who can't send the sign-up as a Zcash testnet memo. Both
+channels take a signed application, and you only need one of them.</p>
+
+<h2>1. Make your application (on your own machine)</h2>
+<pre>p00r-signup apply --signup-id {{SIGNUP_ID}} --network {{NETWORK}} \
+  --seal-pk {{SEAL_PK}} \
+  --seal-pk-v2 {{SEAL_PK_V2}} \
+  --key-file worker.key --role light --reply &lt;your testnet UA&gt; \
+  --contact "optional: Session ID, Signal or email"</pre>
+<p><small>It signs with your worker key and takes about 30 seconds of proof of work. Your
+contact, reply address and any invite code are encrypted to our review key. The output is one
+line starting with <code>p00r2</code>: sealed with a hybrid box (X25519 and ML-KEM-768), for this
+page. Add <code>--classical</code> for a shorter <code>p00r1</code> line that fits a memo; it is
+sealed with a classical box only.</small></p>
+
+<h2>2a. Paste it here</h2>
+<form method="post" action="/v1/apply" enctype="application/x-www-form-urlencoded">
+  <textarea name="application" required maxlength="6000" placeholder="p00r2… or p00r1…" spellcheck="false" autocomplete="off"></textarea>
+  <p><button type="submit">Submit</button></p>
+</form>
+
+<h2>2b. Or send it as a memo</h2>
+<p>Send any small amount of TAZ with a <code>p00r1…</code> line (made with
+<code>--classical</code>) as the memo to:</p>
+<p><code>{{INTAKE_UA}}</code></p>
+<p><small>The memo channel stays classical: a hybrid box does not fit a memo's 511 bytes.</small></p>
+
+<h2>3. The result</h2>
+<p>If you are approved, a memo arrives at the reply address in your application. It names your
+role and gives you an invite code with a few slots. We never learn your IP: this page is an
+onion service and keeps no logs, and the reply reaches you on chain.</p>
+<p><small>Applications and contacts are deleted after a decision, or after 30 days.</small></p>
+</body>
+</html>

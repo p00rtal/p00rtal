@@ -1,0 +1,908 @@
+{
+ "about": "Made by gen_vectors_b.py from contracts/src and the watcher's Lane T rules (no Rust). Local testing; inputs are fixed fixtures.",
+ "eventTopics": {
+  "BondsForfeited": "0x9e949c5898c78de5fdc33e0d6e4eeaaefe40d0fcd26289aa63b297eacd51094c",
+  "ClaimChallenged": "0x829b4d84d4743d197a9b0fad05abef9f517535e06d50e0b85b1e77089b8afa9d",
+  "ClaimDropped": "0x90cbcf57762bf09cc1b52032dd6b475e2ecc4e0cbe83647fd4bfd3bb710eb84c",
+  "ClaimPosted": "0x3ec1568f2e82995278ad9cbba3995378b3ca78e0ad239379033885b2bbca59d9",
+  "ClaimProven": "0xdc907d08890d3a70424898a0004702093969cf1dc94f3dbec25cc8ccdd93c663",
+  "ClaimQueued": "0xb8bbf054c124d5b4d4258b67cb8434d9476acfc000d66a97631f14fb26b11993",
+  "ClaimSlashed": "0x4f792d26b66370e3e1f683a9bf133b00927efc44744cbcf0cf73bb067afafbd7",
+  "ClaimVoided": "0x03c7e649ae123b229708dae03fbbf9086ca22780c7ed3dc9880c08793ccca858",
+  "FallbackClaimed": "0x6be24ffc2b18cba1e2c4815b4140ffbc5b1232c05af73cf2f98fd55c316ab131",
+  "FillCapCancelled": "0x2fd3dad164211cca8379cf94ef937ddce7d2b4b483404372ef535224b80a236d",
+  "FillCapQueued": "0xc7e4618bf1d273c5faa6778342c2c0339f58c3cf82edebaac0a7c63d7e8cc2d2",
+  "FillCapRaised": "0xf7b6c0da996b095e677be064f4f12a8ec63858f1c1e10e9ea37d06f623b09a9a",
+  "FillFronted": "0x565039cc77762d52da28825bf638b2208e1e591519d1bbd5551d8aa09212e4e1",
+  "FillReleased": "0xda1e4e025ee71586deddc0ece608c2d8e9875c3511e5a051bcb069c87f5c121f",
+  "FillReserved": "0xe14f5f32689504d27907785696b20b6eb71d579f0557a926efbd00dd9a8bac23",
+  "FillSettled": "0x9bd6dca6ee61a22c80f8a6aa6b683064d44221191f40c6aa1cfa2592b6500299",
+  "FrontSpreadShared": "0xd04cae941e47f3e00a75bd56e83e00213fe777afedae170c9cb004efee3c9396",
+  "IntegratorPaid": "0x7b55110575c3808d4efaa9589ae2e1e81b0b2f19278afa4e002f5c80865066b9",
+  "IntentExecuted": "0x120402b192ecedb2523d2ac718a59f6fd25e6f24502c51bc66bfc747311dcf21",
+  "IntentFeeShared": "0x2da77a47dbc95ca0048faa181c63473069a91aca6f1178f4d2df963c994f552f",
+  "LeafSent": "0xa48c6d79e8c700143b5138f579add33369829ad618bb193b13d3c54b0b36ef05",
+  "NoncesInvalidated": "0x41a696ce0dbffb78931eef7ecfa24d3ab6270c8a321cc6564df24b38f16c4e4f",
+  "OrderCancelled": "0x3e1003227205ab9eb9b1652e25b2f6fc548ff55e94bf76a42aca90501c6c4e35",
+  "OrderOpened": "0xb52738aa5da91a92d6440d522217c019642fb80bdfa005466984e162aa620446",
+  "OrderPremium": "0xe5df0da353244f83d1cc5072f86cd2cc7738c1a0a6f8004d179919137991069e",
+  "PoolFlushed": "0xa4626f9ec3225ea8088a0106bc84aca70deec6f080da110ed875ed11d29eb7c2",
+  "PremiumSettled": "0xfe6320db99115cd62cbbf450476a8c3d850fa90d0234e5db1b65ea8c279f11b6",
+  "ReleasedUnserved": "0x6f22d07ddcb794c5b5affc01f35c9bf5fddffb07681dd938ae8ce2d81edda84d",
+  "RewardsHookFailed": "0x4e0639729fee0eeb1be1a395d21cab3bce2bda33c985e2f6fa3931a7418361e0",
+  "TreasuryOverflow": "0x06b3ca73cd43b9494ade32332e348c6e949e3910aa27fa76df8f929df2af8997",
+  "Withdrawn": "0x91fb9d98b786c57d74c099ccd2beca1739e9f6a81fb49001ca465c4b7591bbe2"
+ },
+ "fees": {
+  "feeCap": [
+   [
+    100000,
+    1000000000,
+    100,
+    0,
+    "1300000"
+   ],
+   [
+    300000,
+    7000000000,
+    101,
+    1500,
+    "40147059"
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    "1"
+   ],
+   [
+    25000,
+    123456789,
+    255,
+    9999,
+    "1263888877387500000000000"
+   ]
+  ],
+  "m0Bps": 13000,
+  "mantissas": [
+   100,
+   125,
+   160,
+   200,
+   250,
+   315,
+   400,
+   500,
+   630,
+   800
+  ],
+  "rungFor": [
+   [
+    1,
+    0
+   ],
+   [
+    10000000000,
+    100
+   ],
+   [
+    10000000001,
+    101
+   ],
+   [
+    3700000000,
+    96
+   ],
+   [
+    2500000000000,
+    124
+   ]
+  ],
+  "suggest": [
+   [
+    300000,
+    1000000000,
+    1500,
+    "340282366920938463463374607431768211455",
+    "5294117"
+   ],
+   [
+    300000,
+    1000000000,
+    1500,
+    "5000000",
+    "5000000"
+   ],
+   [
+    120000,
+    10000000,
+    1500,
+    "340282366920938463463374607431768211455",
+    "21177"
+   ],
+   [
+    120000,
+    10000000,
+    1500,
+    "5000000",
+    "21177"
+   ],
+   [
+    840000,
+    3000000000,
+    3000,
+    "340282366920938463463374607431768211455",
+    "53999999"
+   ],
+   [
+    840000,
+    3000000000,
+    3000,
+    "5000000",
+    null
+   ],
+   [
+    1,
+    1,
+    0,
+    "340282366920938463463374607431768211455",
+    "3"
+   ],
+   [
+    1,
+    1,
+    0,
+    "5000000",
+    "3"
+   ]
+  ],
+  "want": [
+   [
+    300000,
+    1000000000,
+    1500,
+    "4235293"
+   ],
+   [
+    120000,
+    10000000,
+    1500,
+    "16941"
+   ],
+   [
+    840000,
+    3000000000,
+    3000,
+    "43199999"
+   ],
+   [
+    1,
+    1,
+    0,
+    "2"
+   ]
+  ]
+ },
+ "laneT": {
+  "claimData": {
+   "data": "0x0000000000000000000000000000000000000000000000000000000000000180000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000001e06e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af693eb800fd69f2559a2f46b4581cb9a774e6c23567c81f9acc1420fd2121d1ea1bad43234af181d41959ed497f4bbf09deac8e69dc4c772faf2db65d501cc6534488b17a267c8f7cd9d1acda4b7007eaad8729341c1e9514fd90de4db13c14c0f1ac10d71b1e29b2c7b434eb7224f15eaf1e0c8c34f4519b283182e98a34f8b86cd73fa071951ddec08578a69ccfc0b6dda74a303dffc1a71152c4f9f1e27f2f8f92fa4984973151e67e65932b44bda3267f0e617412889138322ac3cb0e630d0544054b4e16cd0722a3cdab122be4184916f586532d14e041659756ca6f5e90351645e4cf50975ebe2c06b9ffcda57bc7ec29ca3c575546def681782534ef010000000000000000000000000000000000000000000000000000000000000040616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261620000000000000000000000000000000000000000000000000000000000000007746d4c6561663900000000000000000000000000000000000000000000000000",
+   "leaf": 9,
+   "tag": "0x00495147d256ff0d01d665192d636dec247d4464af306659b76b2253837ac092",
+   "txid": "abababababababababababababababababababababababababababababababab",
+   "vout": 3
+  },
+  "fillBinding": {
+   "beneficiary": "0xbebebebebebebebebebebebebebebebebebebebe",
+   "binding": "0x47d50f27f27f93a7e279e3aa07f4366cfb2ec546d8615b7d1682e01b43db9ba2",
+   "chainId": 84532,
+   "escrow": "0xe5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+   "fillId": 7,
+   "filler": "0xf1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"
+  },
+  "fixedTree": {
+   "leaves": "tmLeaf{j}, keccak256(uint256 j)",
+   "paths": {
+    "0": [
+     "0x85a439af6b26d69b2b9ab2489dc0ca3e91d83e9f1b963471258a08d904b07b20",
+     "0xd47aeae1ca527d03d736cc1d36cdb0e14b9a208bfe8ec21fb5f83596a33f28aa",
+     "0x35ad3ed2e1aad32d41bbd10dbff94107bd9520c9eb0ff0e12452e75f79d24ed8",
+     "0x874c3c80bd1990304e3561dbed05530b69f1d75bf0d1447b41104396955f9f50",
+     "0x6cd73fa071951ddec08578a69ccfc0b6dda74a303dffc1a71152c4f9f1e27f2f",
+     "0x8f92fa4984973151e67e65932b44bda3267f0e617412889138322ac3cb0e630d",
+     "0x0544054b4e16cd0722a3cdab122be4184916f586532d14e041659756ca6f5e90",
+     "0x351645e4cf50975ebe2c06b9ffcda57bc7ec29ca3c575546def681782534ef01"
+    ],
+    "255": [
+     "0x8021ee806e44689ba95470c3162ce5e5c3f8427fa530e2f75b27469733a9e551",
+     "0x15a116fb31a2c6fc251c6c519ebe583bf5a02696974058cbf37f62876066ef7b",
+     "0x0043e0e40a0b43a0e41fa0c3f36acab33b29cd0a1657d7beace7478e8d66b372",
+     "0xd3f8351db12707852913a0baae33f238859c1f170026daca0ac63403a4b8eec2",
+     "0xdc85a3b972dec9f99d2cc47f60b40344261c50164605cf1466723f6ddd1d7b78",
+     "0x1af59553639ddda84e050d9b9c0ba66590abeae87d178d9bf56cae5c28c581d0",
+     "0x8e141e466c9e334dee6e2629fa4d0cf3525a97635da31410411ee8a51dfa4293",
+     "0x7d39d1c114243bfc42f7a1729b644bba7058146907c874a291c19b7ce2fceb74"
+    ],
+    "9": [
+     "0x693eb800fd69f2559a2f46b4581cb9a774e6c23567c81f9acc1420fd2121d1ea",
+     "0x1bad43234af181d41959ed497f4bbf09deac8e69dc4c772faf2db65d501cc653",
+     "0x4488b17a267c8f7cd9d1acda4b7007eaad8729341c1e9514fd90de4db13c14c0",
+     "0xf1ac10d71b1e29b2c7b434eb7224f15eaf1e0c8c34f4519b283182e98a34f8b8",
+     "0x6cd73fa071951ddec08578a69ccfc0b6dda74a303dffc1a71152c4f9f1e27f2f",
+     "0x8f92fa4984973151e67e65932b44bda3267f0e617412889138322ac3cb0e630d",
+     "0x0544054b4e16cd0722a3cdab122be4184916f586532d14e041659756ca6f5e90",
+     "0x351645e4cf50975ebe2c06b9ffcda57bc7ec29ca3c575546def681782534ef01"
+    ]
+   },
+   "root": "0x4e83aa9d68321aeab5cb3619beed260b784ade09b91e1c9ea4cf85f8e3ce51cc"
+  },
+  "oneAddress": {
+   "orderSalt": "0x0101010101010101010101010101010101010101010101010101010101010101",
+   "root": "0x82204f171ba09f11883946e4b610936bd95a7d6972607718f52885c710cf8c93",
+   "salt7": "0x3f5bec14ce23ba6ec9432dc16b6cc9b8e6481ea4d349b5da95c06c14c6af8913",
+   "taddr": "tmAbc"
+  }
+ },
+ "ticket": {
+  "claim": "0x00000000000000000000000000000000000000AA",
+  "line": "p00r-ticket-v1:0x00000000000000000000000000000000000000AA:1111111111111111111111111111111111111111111111111111111111111111:ef5cb546",
+  "salt": "0x1111111111111111111111111111111111111111111111111111111111111111"
+ },
+ "typedData": {
+  "claim": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "checkpointId": "2",
+    "dataHash": "0xf1885eda54b7a053318cd41e2093220dab15d65381b1157a3633a83bfd5c9239",
+    "deadline": "2000000000",
+    "ethZatRung": 99,
+    "executor": "0xEceCecECEcecEceceCECEcEcECeCeCeCeCECECEc",
+    "fillId": "4",
+    "integrator": "0x1B1b1B1B1B1B1B1B1b1b1B1B1b1b1B1B1b1b1B1b",
+    "integratorBps": 25,
+    "lane": 1,
+    "maxFee": "5000",
+    "nonce": "259",
+    "openAfter": "1899999000",
+    "paymentTag": "0x0505050505050505050505050505050505050505050505050505050505050505"
+   },
+   "primaryType": "ClaimIntent",
+   "types": {
+    "ClaimIntent": [
+     {
+      "name": "fillId",
+      "type": "uint256"
+     },
+     {
+      "name": "checkpointId",
+      "type": "uint64"
+     },
+     {
+      "name": "lane",
+      "type": "uint8"
+     },
+     {
+      "name": "paymentTag",
+      "type": "bytes32"
+     },
+     {
+      "name": "dataHash",
+      "type": "bytes32"
+     },
+     {
+      "name": "maxFee",
+      "type": "uint256"
+     },
+     {
+      "name": "executor",
+      "type": "address"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     },
+     {
+      "name": "openAfter",
+      "type": "uint64"
+     },
+     {
+      "name": "integrator",
+      "type": "address"
+     },
+     {
+      "name": "integratorBps",
+      "type": "uint16"
+     },
+     {
+      "name": "ethZatRung",
+      "type": "uint8"
+     }
+    ],
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ]
+   }
+  },
+  "front": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "asset": "0x7070707070707070707070707070707070707070",
+    "deadline": "2000000000",
+    "fillId": "5",
+    "fronter": "0xF0F0F0f0f0F0F0f0f0F0f0f0f0f0F0F0f0f0f0F0",
+    "holder": "0xBEbeBeBEbeBebeBeBEBEbebEBeBeBebeBeBebebe",
+    "minOut": "99",
+    "nonce": "3"
+   },
+   "primaryType": "Front",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "Front": [
+     {
+      "name": "fillId",
+      "type": "uint256"
+     },
+     {
+      "name": "holder",
+      "type": "address"
+     },
+     {
+      "name": "fronter",
+      "type": "address"
+     },
+     {
+      "name": "asset",
+      "type": "address"
+     },
+     {
+      "name": "minOut",
+      "type": "uint256"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     }
+    ]
+   }
+  },
+  "open": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "deadline": "2000000000",
+    "ethZatRung": 99,
+    "executor": "0xEceCecECEcecEceceCECEcEcECeCeCeCeCECECEc",
+    "integrator": "0x1B1b1B1B1B1B1B1B1b1b1B1B1b1b1B1B1b1b1B1b",
+    "integratorBps": 25,
+    "maxFee": "5000",
+    "nonce": "259",
+    "openAfter": "1899999000",
+    "order": {
+     "agent": "0xa9A9A9A9A9a9a9a9a9a9a9A9a9A9a9A9A9a9A9A9",
+     "amount": "10000000",
+     "direction": 0,
+     "expiry": "1900000000",
+     "locker": "0x1111111111111111111111111111111111111111",
+     "minFill": "2500000",
+     "nonce": "9",
+     "recvRoot": "0x0404040404040404040404040404040404040404040404040404040404040404",
+     "taker": "0x7A7a7A7a7a7a7a7A7a7a7a7A7a7A7A7A7A7A7a7A"
+    },
+    "premium": {
+     "duration": 600,
+     "endBps": 90,
+     "startBps": 150
+    }
+   },
+   "primaryType": "OpenIntent",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "OpenIntent": [
+     {
+      "name": "order",
+      "type": "Order"
+     },
+     {
+      "name": "premium",
+      "type": "PremiumSchedule"
+     },
+     {
+      "name": "maxFee",
+      "type": "uint256"
+     },
+     {
+      "name": "executor",
+      "type": "address"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     },
+     {
+      "name": "openAfter",
+      "type": "uint64"
+     },
+     {
+      "name": "integrator",
+      "type": "address"
+     },
+     {
+      "name": "integratorBps",
+      "type": "uint16"
+     },
+     {
+      "name": "ethZatRung",
+      "type": "uint8"
+     }
+    ],
+    "Order": [
+     {
+      "name": "direction",
+      "type": "uint8"
+     },
+     {
+      "name": "locker",
+      "type": "address"
+     },
+     {
+      "name": "taker",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "name": "minFill",
+      "type": "uint256"
+     },
+     {
+      "name": "recvRoot",
+      "type": "bytes32"
+     },
+     {
+      "name": "expiry",
+      "type": "uint64"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "agent",
+      "type": "address"
+     }
+    ],
+    "PremiumSchedule": [
+     {
+      "name": "startBps",
+      "type": "uint16"
+     },
+     {
+      "name": "endBps",
+      "type": "uint16"
+     },
+     {
+      "name": "duration",
+      "type": "uint32"
+     }
+    ]
+   }
+  },
+  "permitTestToken": {
+   "domain": {
+    "chainId": 84532,
+    "name": "Test zZEC (unbacked testnet)",
+    "verifyingContract": "0x7070707070707070707070707070707070707070",
+    "version": "1"
+   },
+   "message": {
+    "deadline": "2000000000",
+    "nonce": "0",
+    "owner": "0x1111111111111111111111111111111111111111",
+    "spender": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "value": "10000000"
+   },
+   "primaryType": "Permit",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "Permit": [
+     {
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "spender",
+      "type": "address"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     }
+    ]
+   }
+  },
+  "register": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-tester-registry",
+    "verifyingContract": "0x7e7e7e7E7e7E7e7e7e7E7e7e7e7E7e7e7e7e7e7E",
+    "version": "1"
+   },
+   "message": {
+    "claimCommitment": "0x2763a5b92a0d8a435532d0978f8b08483865e94bfd5d0cbb21316c5c7194ac5a",
+    "deadline": "1900000000",
+    "nonce": "1",
+    "workerKey": "0x2222222222222222222222222222222222222222"
+   },
+   "primaryType": "Register",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "Register": [
+     {
+      "name": "workerKey",
+      "type": "address"
+     },
+     {
+      "name": "claimCommitment",
+      "type": "bytes32"
+     },
+     {
+      "name": "nonce",
+      "type": "uint64"
+     },
+     {
+      "name": "deadline",
+      "type": "uint64"
+     }
+    ]
+   }
+  },
+  "releaseUnserved": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "deadline": "2000000000",
+    "fillId": "6",
+    "nonce": "7"
+   },
+   "primaryType": "ReleaseUnserved",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "ReleaseUnserved": [
+     {
+      "name": "fillId",
+      "type": "uint256"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     }
+    ]
+   }
+  },
+  "reserve": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "amount": "1000000",
+    "beneficiary": "0xBEbeBeBEbeBebeBeBEBEbebEBeBeBebeBeBebebe",
+    "deadline": "2000000000",
+    "ethZatRung": 99,
+    "executor": "0xEceCecECEcecEceceCECEcEcECeCeCeCeCECECEc",
+    "integrator": "0x1B1b1B1B1B1B1B1B1b1b1B1B1b1b1B1B1b1b1B1b",
+    "integratorBps": 25,
+    "maxFee": "5000",
+    "nonce": "259",
+    "openAfter": "1899999000",
+    "orderId": "0x0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+    "premiumBps": 120
+   },
+   "primaryType": "ReserveIntent",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "ReserveIntent": [
+     {
+      "name": "orderId",
+      "type": "bytes32"
+     },
+     {
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "name": "beneficiary",
+      "type": "address"
+     },
+     {
+      "name": "premiumBps",
+      "type": "uint16"
+     },
+     {
+      "name": "maxFee",
+      "type": "uint256"
+     },
+     {
+      "name": "executor",
+      "type": "address"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     },
+     {
+      "name": "openAfter",
+      "type": "uint64"
+     },
+     {
+      "name": "integrator",
+      "type": "address"
+     },
+     {
+      "name": "integratorBps",
+      "type": "uint16"
+     },
+     {
+      "name": "ethZatRung",
+      "type": "uint8"
+     }
+    ]
+   }
+  },
+  "withdraw": {
+   "domain": {
+    "chainId": 84532,
+    "name": "p00rtal-escrow",
+    "verifyingContract": "0xE5e5E5E5e5e5E5E5E5E5e5E5e5e5e5E5e5e5e5e5",
+    "version": "0.0.11"
+   },
+   "message": {
+    "amount": "77",
+    "deadline": "2000000000",
+    "ethZatRung": 99,
+    "executor": "0xEceCecECEcecEceceCECEcEcECeCeCeCeCECECEc",
+    "integrator": "0x1B1b1B1B1B1B1B1B1b1b1B1B1b1b1B1B1b1b1B1b",
+    "integratorBps": 25,
+    "maxFee": "5000",
+    "nonce": "259",
+    "openAfter": "1899999000",
+    "owner": "0x1111111111111111111111111111111111111111",
+    "to": "0x9999999999999999999999999999999999999999"
+   },
+   "primaryType": "WithdrawIntent",
+   "types": {
+    "EIP712Domain": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "version",
+      "type": "string"
+     },
+     {
+      "name": "chainId",
+      "type": "uint256"
+     },
+     {
+      "name": "verifyingContract",
+      "type": "address"
+     }
+    ],
+    "WithdrawIntent": [
+     {
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "name": "maxFee",
+      "type": "uint256"
+     },
+     {
+      "name": "executor",
+      "type": "address"
+     },
+     {
+      "name": "nonce",
+      "type": "uint256"
+     },
+     {
+      "name": "deadline",
+      "type": "uint256"
+     },
+     {
+      "name": "openAfter",
+      "type": "uint64"
+     },
+     {
+      "name": "integrator",
+      "type": "address"
+     },
+     {
+      "name": "integratorBps",
+      "type": "uint16"
+     },
+     {
+      "name": "ethZatRung",
+      "type": "uint8"
+     }
+    ]
+   }
+  }
+ }
+}

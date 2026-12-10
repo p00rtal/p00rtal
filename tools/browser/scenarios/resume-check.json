@@ -1,0 +1,28 @@
+{
+  "name": "resume check, guided: the words restored in a new tab, the bridge back followed to received",
+  "about": "URL: the site's app page. P00R_WORDS: the 24 words of the fresh-visitor run (a secret: typed, never logged); P00R_BIRTHDAY (optional): their birthday height. The tab finds the paid fill again, proves it (Lane P) and waits for the payout: on the test network the proof waits for a final checkpoint, about 20 to 60 minutes.",
+  "steps": [
+    { "do": "goto", "url": "${URL}" },
+    { "do": "waitFor", "css": "#boot", "state": "hidden", "timeout": 300, "failOn": "#fatal" },
+    { "do": "click", "css": "#g-wallet" },
+    { "do": "click", "css": "#g-restore-open" },
+    { "do": "type", "css": "#i-restore", "value": { "env": "P00R_WORDS" } },
+    { "do": "type", "css": "#i-birthday", "value": { "env": "P00R_BIRTHDAY", "optional": true } },
+    { "do": "click", "css": "#b-restore" },
+    { "do": "waitFor", "css": "#g-card", "timeout": 60, "failOn": "#restore-out" },
+    { "do": "screenshot", "name": "restored" },
+    { "do": "waitText", "css": "#g-why", "re": "Fill \\d+", "timeout": 1800, "poll": 2, "failOn": "#run.err", "note": "the tab finds the fill again" },
+    { "do": "readText", "css": "#g-why" },
+    { "do": "click", "text": "pay the LP from this tab", "ifVisible": true, "note": "only when the fill was reserved and not paid" },
+    { "do": "screenshot", "name": "resumed" },
+    { "do": "waitFor", "css": "#g-track li:nth-child(3)[data-s=\"done\"]", "state": "exists", "timeout": 5400, "poll": 5, "failOn": "#run.err", "note": "proven (or the early front's blocks)" },
+    { "do": "readText", "css": "#g-track" },
+    { "do": "screenshot", "name": "proven" },
+    { "do": "waitFor", "css": "#trip-entry[data-done]", "state": "exists", "timeout": 3600, "poll": 5, "failOn": "#run.err", "note": "received" },
+    { "do": "readText", "css": "#g-said" },
+    { "do": "readText", "css": "#g-acts" },
+    { "do": "screenshot", "name": "received" },
+    { "do": "copyReport" },
+    { "do": "screenshot", "name": "end", "full": true }
+  ]
+}

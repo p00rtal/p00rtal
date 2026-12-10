@@ -1,0 +1,818 @@
+{
+ "about": "Made by gen_vectors_names.py from contracts/src/names (no Rust, no JavaScript). TEST VECTORS ONLY: the secrets are public fixtures; never fund their addresses.",
+ "chainId": 84532,
+ "code": "p00r-000102030405060708090a0b0c0d0e0f",
+ "domainSeparator": "0x5bb65b3b76a38dc56efa66db1fd319384b706402d29a87f11eafde26be77c103",
+ "ensHolder": "0x5975c152fE58cDcB7E25586A3c9b994A16dbB615",
+ "ensSecret": "0x4343434343434343434343434343434343434343434343434343434343434343",
+ "extHashes": [
+  {
+   "extHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "resolverRef": "0x",
+   "zcashShielded": "0x"
+  },
+  {
+   "extHash": "0x8f9324764cf8f58118fce2c0ae17d8178a159d52915e98f398e5bbe8f3b6614a",
+   "resolverRef": "0x",
+   "zcashShielded": "0x7574657374316578616d706c65"
+  },
+  {
+   "extHash": "0x87842dd7fb9c29e4e422cab95c12c8149e6509765592899bc611457495f1947e",
+   "resolverRef": "0x726566",
+   "zcashShielded": "0x"
+  },
+  {
+   "extHash": "0x6d7d4c0f9d2a2d4331f3559bf5998b742357e5f6778d6d8ede035169d1f74334",
+   "resolverRef": "0x7231",
+   "zcashShielded": "0x7531"
+  }
+ ],
+ "items": [
+  {
+   "body": {
+    "code": "p00r-000102030405060708090a0b0c0d0e0f",
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "alice",
+     "nonce": "1",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x"
+    },
+    "op": "claim",
+    "sig": "0x8c347649fa936dbe1aaea9138d9e11b1c80bcf04514f09aea3de33425d3164797100b1d3ae35d6efc1a5d8dc9bd339a5bef41c51aeaee361ed88fe1f96ec279c1c",
+    "v": 1
+   },
+   "case": "claim",
+   "digest": "0x5c092c46312be6880f4c7b4cf732396f02b75839e75e304ebef7c77f61d548d1",
+   "primaryType": "Claim",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "alice",
+     "nonce": "1",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x"
+    }
+   },
+   "sig": "0x8c347649fa936dbe1aaea9138d9e11b1c80bcf04514f09aea3de33425d3164797100b1d3ae35d6efc1a5d8dc9bd339a5bef41c51aeaee361ed88fe1f96ec279c1c",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "extHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "label": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+     "nonce": 1,
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    "primaryType": "Claim",
+    "types": {
+     "Claim": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "p00lAddrHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "extHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "evmOptIn",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ],
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "code": "p00r-000102030405060708090a0b0c0d0e0f",
+    "kind": "name",
+    "message": {
+     "deadline": "1900000600",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "hello",
+     "nonce": "3",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x7574657374316578616d706c65"
+    },
+    "op": "claim",
+    "sig": "0xa5899f9687e2c7be524f03f4cc633d4551af917cd2161893e6abf555523080c5267fb9808d2a7fd2d14f68c06178f9e83f1002c51c5a731ce0322c549147c33c1b",
+    "v": 1
+   },
+   "case": "claim-zcash",
+   "digest": "0x2e393e23bb01dd469b791732bd9d63a00e86c25242502338ec26691f429a5497",
+   "primaryType": "Claim",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000600",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "hello",
+     "nonce": "3",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x7574657374316578616d706c65"
+    }
+   },
+   "sig": "0xa5899f9687e2c7be524f03f4cc633d4551af917cd2161893e6abf555523080c5267fb9808d2a7fd2d14f68c06178f9e83f1002c51c5a731ce0322c549147c33c1b",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000600",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "extHash": "0x8f9324764cf8f58118fce2c0ae17d8178a159d52915e98f398e5bbe8f3b6614a",
+     "label": "0x1c8aff950685c2ed4bc3174f3472287b56d9517b9c948127319a09a7a36deac8",
+     "nonce": 3,
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    "primaryType": "Claim",
+    "types": {
+     "Claim": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "p00lAddrHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "extHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "evmOptIn",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ],
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0xe0E0e0e0e0E0E0e0E0e0e0e0e0e0E0e0e0e0e0e0",
+     "generation": "1",
+     "label": "alice",
+     "nonce": "2",
+     "p00lAddrHash": "0x7878787878787878787878787878787878787878787878787878787878787878",
+     "resolverRef": "0x",
+     "zcashShielded": "0x7574657374316e6577"
+    },
+    "op": "update",
+    "sig": "0x54028656d9477d427bce2c36b3bce7718498e33610b92f551bb184b476b73b6411ee066f00c81017e150d68750fbf1e0ededa8ddfe53a5df1e1e06fe1df439381b",
+    "v": 1
+   },
+   "case": "update",
+   "digest": "0x6af667ce47c6b24d22639d9748f0752c7e93e795032df77e81f77638b59a5bae",
+   "primaryType": "Update",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0xe0E0e0e0e0E0E0e0E0e0e0e0e0e0E0e0e0e0e0e0",
+     "generation": "1",
+     "label": "alice",
+     "nonce": "2",
+     "p00lAddrHash": "0x7878787878787878787878787878787878787878787878787878787878787878",
+     "resolverRef": "0x",
+     "zcashShielded": "0x7574657374316e6577"
+    }
+   },
+   "sig": "0x54028656d9477d427bce2c36b3bce7718498e33610b92f551bb184b476b73b6411ee066f00c81017e150d68750fbf1e0ededa8ddfe53a5df1e1e06fe1df439381b",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0xe0E0e0e0e0E0E0e0E0e0e0e0e0e0E0e0e0e0e0e0",
+     "extHash": "0x912192869fd88534ef08577278e6307cc21d40f8548ffa7b9dedbb8e49a0957d",
+     "generation": 1,
+     "label": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+     "nonce": 2,
+     "p00lAddrHash": "0x7878787878787878787878787878787878787878787878787878787878787878"
+    },
+    "primaryType": "Update",
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Update": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "p00lAddrHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "extHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "evmOptIn",
+       "type": "address"
+      },
+      {
+       "name": "generation",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "generation": "1",
+     "label": "alice",
+     "nonce": "3"
+    },
+    "op": "renew",
+    "sig": "0xbf233e1813a456e0d16da9c878198477bdf33d06f6a3d15efd37b9321ae0416a3af2e1bf275598da3f3484c5cd15a0a1bdae30e44983d84f26611bfd3a5a89031c",
+    "v": 1
+   },
+   "case": "renew",
+   "digest": "0x107fe5b3a0d2365b230b99e2ed0bec1aedcaad5187306bbe932e5933b4cc5670",
+   "primaryType": "Renew",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": "1",
+     "label": "alice",
+     "nonce": "3"
+    }
+   },
+   "sig": "0xbf233e1813a456e0d16da9c878198477bdf33d06f6a3d15efd37b9321ae0416a3af2e1bf275598da3f3484c5cd15a0a1bdae30e44983d84f26611bfd3a5a89031c",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": 1,
+     "label": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+     "nonce": 3
+    },
+    "primaryType": "Renew",
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Renew": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "generation",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "generation": "1",
+     "label": "alice",
+     "newOwner": "0x9999999999999999999999999999999999999999",
+     "nonce": "4"
+    },
+    "op": "transfer",
+    "sig": "0x600fd67c34b8312c20ef06168e0ab975be2e8f10c485193855e17cb8a68332bf1f8fc7bdeac633af9e65c2e23ab35e2e98091e658d4e8b8d33d9b43d975c5b1c1b",
+    "v": 1
+   },
+   "case": "transfer",
+   "digest": "0x0527656aeb63ae8e67bed5a92aab42a30bf771fd6a2bd46ad88d71423d3cd54c",
+   "primaryType": "Transfer",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": "1",
+     "label": "alice",
+     "newOwner": "0x9999999999999999999999999999999999999999",
+     "nonce": "4"
+    }
+   },
+   "sig": "0x600fd67c34b8312c20ef06168e0ab975be2e8f10c485193855e17cb8a68332bf1f8fc7bdeac633af9e65c2e23ab35e2e98091e658d4e8b8d33d9b43d975c5b1c1b",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": 1,
+     "label": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+     "newOwner": "0x9999999999999999999999999999999999999999",
+     "nonce": 4
+    },
+    "primaryType": "Transfer",
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Transfer": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "newOwner",
+       "type": "address"
+      },
+      {
+       "name": "generation",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "generation": "2",
+     "label": "alice",
+     "nonce": "7"
+    },
+    "op": "release",
+    "sig": "0x031136e151337247860d81ddc2b6c06d9bab07587a5fde89956c9b75becd1a3c1fa4b96641f7dd4ff852f0c4b1a87dd230d42cf78feda5387a9b303c380629231b",
+    "v": 1
+   },
+   "case": "release",
+   "digest": "0xa67a7b95f6dc08885403c19718df905729a7b990e8772fa071b6130dc4a7a915",
+   "primaryType": "Release",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": "2",
+     "label": "alice",
+     "nonce": "7"
+    }
+   },
+   "sig": "0x031136e151337247860d81ddc2b6c06d9bab07587a5fde89956c9b75becd1a3c1fa4b96641f7dd4ff852f0c4b1a87dd230d42cf78feda5387a9b303c380629231b",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "generation": 2,
+     "label": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+     "nonce": 7
+    },
+    "primaryType": "Release",
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Release": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "generation",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "sunrise-ens",
+   "digest": "0xdde21a2ca57ecdace807679df85a4f696b7ce95cd07c3963a341636ea1c5a51b",
+   "primaryType": "Sunrise",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900003600",
+     "label": "demo",
+     "nonce": "1",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025"
+    }
+   },
+   "sig": "0xdd1bd284870f73d8306efce2a81db95f2d0f18218a04402e70253f4a4ef8a3b319e1ed956b2e636a62693162cfa6643dc9d04fb4fdd128c05154f392cf1cc9001c",
+   "signer": "0x5975c152fE58cDcB7E25586A3c9b994A16dbB615",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900003600",
+     "label": "0x3a784687a2b2ff9a2c72e22b001d33d9f2e2155a7858ff663b0990d35f14745d",
+     "nonce": 1,
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025"
+    },
+    "primaryType": "Sunrise",
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Sunrise": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body": {
+    "code": "p00r-000102030405060708090a0b0c0d0e0f",
+    "ensDeadline": "1900003600",
+    "ensSig": "0xdd1bd284870f73d8306efce2a81db95f2d0f18218a04402e70253f4a4ef8a3b319e1ed956b2e636a62693162cfa6643dc9d04fb4fdd128c05154f392cf1cc9001c",
+    "kind": "name",
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "demo",
+     "nonce": "1",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x"
+    },
+    "op": "sunrise",
+    "sig": "0xd101c08eba7e0b6c399826d46fb6450dcbf4f1a84f2014c469194d3007a285631f924cc07a0598b48cf67982570c342be13ec87e613085c101fda81d5b8636851c",
+    "v": 1
+   },
+   "case": "sunrise",
+   "digest": "0x9b47addeac3530f1e7be6beb30b9b3f1e577cf257890c192f1c4af1e3f268253",
+   "primaryType": "Claim",
+   "request": {
+    "domain": {
+     "chainId": 84532,
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "label": "demo",
+     "nonce": "1",
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+     "resolverRef": "0x",
+     "zcashShielded": "0x"
+    }
+   },
+   "sig": "0xd101c08eba7e0b6c399826d46fb6450dcbf4f1a84f2014c469194d3007a285631f924cc07a0598b48cf67982570c342be13ec87e613085c101fda81d5b8636851c",
+   "signer": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+   "typedData": {
+    "domain": {
+     "chainId": 84532,
+     "name": "p00rtal-p00rnames",
+     "verifyingContract": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e",
+     "version": "1"
+    },
+    "message": {
+     "deadline": "1900000000",
+     "evmOptIn": "0x0000000000000000000000000000000000000000",
+     "extHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "label": "0x3a784687a2b2ff9a2c72e22b001d33d9f2e2155a7858ff663b0990d35f14745d",
+     "nonce": 1,
+     "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+     "p00lAddrHash": "0x7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    "primaryType": "Claim",
+    "types": {
+     "Claim": [
+      {
+       "name": "label",
+       "type": "bytes32"
+      },
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "p00lAddrHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "extHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "evmOptIn",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint32"
+      },
+      {
+       "name": "deadline",
+       "type": "uint64"
+      }
+     ],
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "labels": {
+  "ok": {
+   "a--b": "0xba82d239dddfc8c117c1a1d76520afaab4df1b7d1e8232f377a0721d9d7faf55",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "0x665d33bbec07cf132a7ac9b1724f4027d12fcba1e506332fa68b247329ed6de4",
+   "ab-": "0x50b5a975b51c869e208f5446d0eb58f9f03067d6e6d1216ea9a3e21ebb36afe2",
+   "alice": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+   "demo": "0x3a784687a2b2ff9a2c72e22b001d33d9f2e2155a7858ff663b0990d35f14745d",
+   "ñandú": "0x8d071135124721d530bdc7fc021ba88af498273128af1689236035ec02f827e3"
+  },
+  "refused": [
+   "",
+   "Alice",
+   "al ice",
+   "al.ice",
+   "ab--c",
+   "ab",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ]
+ },
+ "owner": "0x17c5185167401eD00cF5F5b2fc97D9BBfDb7D025",
+ "ownerSecret": "0x4242424242424242424242424242424242424242424242424242424242424242",
+ "registry": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e"
+}

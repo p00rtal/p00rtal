@@ -1,0 +1,171 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.33"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+fs_permissions = [
+  { access = "write", path = "./out/inv-stats.txt" },
+  # PQ13 verifier differential: one line a case (PoolVerifierDifferential.t.sol).
+  { access = "write", path = "./out/verdiff-sol.tsv" },
+  # The same for configuration P2 (PoolVerifierDifferentialP2.t.sol).
+  { access = "write", path = "./out/verdiff-p2-sol.tsv" },
+  # The P2 split against the one-transaction verifier (test/p2split/P2SplitDifferential.t.sol).
+  { access = "write", path = "./out/verdiff-p2-split-sol.tsv" },
+  # Its pool test deploys the hasher from its artifact (forge test compiles only what a test imports).
+  { access = "read", path = "./out/p2split-build/Poseidon2BB24Hasher.sol" },
+  # sim/state: the sim (write) and the local-fast run directories (scripts/local-fast.sh: the
+  # harness actor reads its inputs there).
+  { access = "read-write", path = "../sim/state" },
+  # Deploy.s.sol OUT (addresses JSON): ./deployments for real deploys, ./out/deploy for tests.
+  { access = "write", path = "./deployments" },
+  { access = "read-write", path = "./out/deploy" },
+  # Golden vectors from tools/econ/emission.py export (EmissionGolden.t.sol).
+  { access = "read", path = "./test/golden" },
+  # PQ9: STARK proofs made by crates/p00r-stark (StarkVerifier.t.sol, DeployStarkVerifier.s.sol).
+  { access = "read", path = "./test/fixtures/stark" },
+  # PQv0.3 item A: real p00rpriv headers (read) and the one-header check's differential corpus
+  # and verdicts (ZcashHeaderCheck.t.sol).
+  { access = "read", path = "./test/fixtures/pqv03" },
+  { access = "read-write", path = "./out/pqv03" },
+  # The demo's params files (ParamsFile.sol): the deploy tests read them as basetest.sh does.
+  { access = "read", path = "../infra/evm-private/params" },
+  # The R3 registry's source scans (I-R4, I-R10: ZZecRegistryL1.t.sol).
+  { access = "read", path = "./src/registry" },
+  # The R3 pilot's messenger proxies, read from Sepolia (R3PilotPins.t.sol).
+  { access = "read", path = "./test/fixtures/r3pilot" },
+  # The short p00l address's golden vectors (P00lKeyRegistry.t.sol checks its hashes against them).
+  { access = "read", path = "../crates/p00r-pool-wasm/vectors" },
+  # Multichain p00ls (test/multichain): the hasher's artifact, and the I-M7 source scan.
+  { access = "read", path = "./out/multichain-build/Poseidon2BB24Hasher.sol" },
+  { access = "read", path = "./src/multichain" },
+  # The multichain pilot's deploy script (script/DeployMultichainPilot.s.sol): addresses-<id>.json
+  # and mocks-<id>.json per chain; infra/multichain-pilot/mc-pilot.sh copies them to its state.
+  { access = "read-write", path = "./out/mcpilot" },
+  # The p00rnames deploy (script/DeployNames.s.sol): addresses-<id>.json per run; infra/names-84532/
+  # names-84532.sh copies them to its gitignored state.
+  { access = "read-write", path = "./out/names84532" },
+  # p00rnames (test/names): the hasher's artifact for the p00l the one-time receivers sweep into.
+  { access = "read", path = "./out/names-build/Poseidon2BB24Hasher.sol" },
+  # The template-note vector the p00l wallet code writes (crates/p00r-pool-wasm/src/tests_template.rs).
+  { access = "read", path = "./test/names/vectors" },
+]
+# PQ13: the generated Poseidon2 hasher is 4,000 lines of unrolled Yul; it is compiled without the
+# IR pipeline (slow on it, and no gain on hand-scheduled Yul). Nothing imports it: the pool takes
+# its address, tests and scripts deploy it with `deployCode`.
+additional_compiler_profiles = [{ name = "legacy", via_ir = false }]
+compilation_restrictions = [{ paths = "src/private/v2/Poseidon2BB24Hasher.sol", via_ir = false }]
+remappings = [
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "forge-std/=lib/forge-std/src/",
+]
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 128
+depth = 64
+fail_on_revert = false
+
+# v0.11 §6.1: new invariant handlers are built with fail_on_revert on
+# (`FOUNDRY_PROFILE=handlers forge test --match-contract <Suite>`); the suites then run with it off.
+[profile.handlers.invariant]
+runs = 128
+depth = 64
+fail_on_revert = true
+
+# Long runs (fuzz 50,000; invariants 1,000 x 200): only on a throwaway VM, never on the shared PC.
+# `FOUNDRY_PROFILE=vm forge test`.
+[profile.vm.fuzz]
+runs = 50000
+
+[profile.vm.invariant]
+runs = 1000
+depth = 200
+fail_on_revert = false
+
+# The mirror, A+ and the R3 registry (local testing): compiles only their sources and tests (and
+# what they import), so a build never touches the STARK verifiers or the escrow.
+# `FOUNDRY_PROFILE=r3 forge test`. Invariants at 256 runs x 64 calls; value-path fuzz tests set
+# 10,000 runs inline.
+[profile.r3]
+src = "src/registry"
+test = "test/registry"
+script = "test/registry"
+out = "out/r3"
+cache_path = "cache/r3"
+
+[profile.r3.fuzz]
+runs = 512
+
+[profile.r3.invariant]
+runs = 256
+depth = 64
+fail_on_revert = false
+
+# The P2 two-transaction split (an internal record): compiles only
+# test/p2split and what it imports (PoolStarkVerifierP2, PrivatePoolV2Split, the hasher), never
+# the degree-4 verifiers. `FOUNDRY_PROFILE=p2split forge test`.
+[profile.p2split]
+src = "test/p2split"
+test = "test/p2split"
+script = "test/p2split"
+out = "out/p2split-build"
+cache_path = "cache/p2split"
+additional_compiler_profiles = [{ name = "legacy", via_ir = false }]
+compilation_restrictions = [{ paths = "src/private/v2/Poseidon2BB24Hasher.sol", via_ir = false }]
+
+# The p00l key registry (short p00l address v5, DECISIONS 2026-12-07): compiles only test/keyreg and
+# what it imports (P00lKeyRegistry, its deploy script). `FOUNDRY_PROFILE=keyreg forge test`.
+[profile.keyreg]
+src = "test/keyreg"
+test = "test/keyreg"
+script = "test/keyreg"
+out = "out/keyreg-build"
+cache_path = "cache/keyreg"
+
+# Multichain p00ls (an internal record §4.2; local testing): compiles only
+# test/multichain and what it imports (PrivatePoolV2X, the outbox, inbox, hub, the multichain test
+# asset, the R3 rails, the hasher), never a STARK verifier: the p00l runs against a mock split
+# verifier. `FOUNDRY_PROFILE=multichain forge build && FOUNDRY_PROFILE=multichain forge test`.
+[profile.multichain]
+src = "test/multichain"
+test = "test/multichain"
+script = "test/multichain"
+out = "out/multichain-build"
+cache_path = "cache/multichain"
+additional_compiler_profiles = [{ name = "legacy", via_ir = false }]
+compilation_restrictions = [{ paths = "src/private/v2/Poseidon2BB24Hasher.sol", via_ir = false }]
+
+[profile.multichain.fuzz]
+runs = 1000
+
+[profile.multichain.invariant]
+runs = 128
+depth = 64
+fail_on_revert = false
+
+# p00rnames (an internal record; local testing): compiles only test/names and what it
+# imports (P00rNameRegistry, the ENS owner sources, the one-time receivers, P00lKeyRegistry,
+# PrivatePoolV2Split, the hasher), never a STARK verifier: sweeps deposit into a p00l built on a
+# mock verifier. `FOUNDRY_PROFILE=names forge build && FOUNDRY_PROFILE=names forge test`.
+[profile.names]
+src = "test/names"
+test = "test/names"
+script = "test/names"
+out = "out/names-build"
+cache_path = "cache/names"
+additional_compiler_profiles = [{ name = "legacy", via_ir = false }]
+compilation_restrictions = [{ paths = "src/private/v2/Poseidon2BB24Hasher.sol", via_ir = false }]
+
+[profile.names.fuzz]
+runs = 1000
+
+[profile.names.invariant]
+runs = 128
+depth = 64
+fail_on_revert = false

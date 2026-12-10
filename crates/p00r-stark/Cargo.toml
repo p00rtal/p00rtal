@@ -1,0 +1,57 @@
+[package]
+name = "p00r-stark"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "PQ9 (local testing, unaudited): Plonky3 uni-STARK proofs in an EVM-verifiable configuration (BabyBear, degree-4 extension, Keccak-256 Merkle trees and transcript, FRI) and the serializer to the calldata format of contracts/src/stark. A prototype with numbers, not wired to disputes."
+publish = false
+
+# Standalone, its own workspace. Cargo.lock was seeded from scripts/pq3/probe/Cargo.lock: every
+# p3-* crate is the 0.4.3-succinct version and checksum already locked there (and in
+# crates/p00r-lanez/host/Cargo.lock). The only crates not in that lockfile are tiny-keccak 2.0.2
+# and crunchy 0.2.4, both at the versions and checksums locked in crates/p00r-lanez/host/Cargo.lock.
+# No p3-keccak: the Keccak hasher, compression and challenger are ours (src/hash.rs,
+# src/challenger.rs), so the byte layout is the one the Solidity verifier hashes.
+[workspace]
+
+[features]
+default = []
+# Challenges in BabyBear's degree-5 extension (x^5 - 2) instead of degree 4: configuration P2 of
+# an internal record §4. Changes every proof and calldata (20-byte extension
+# elements); read on-chain by `contracts/src/stark/StarkVerifier5.sol` (local testing, not deployed).
+ext5 = []
+
+[dependencies]
+p3-air = "=0.4.3-succinct"
+p3-baby-bear = "=0.4.3-succinct"
+p3-challenger = "=0.4.3-succinct"
+p3-commit = "=0.4.3-succinct"
+p3-dft = "=0.4.3-succinct"
+p3-field = "=0.4.3-succinct"
+p3-fri = "=0.4.3-succinct"
+p3-interpolation = "=0.4.3-succinct"
+p3-matrix = "=0.4.3-succinct"
+p3-merkle-tree = "=0.4.3-succinct"
+p3-symmetric = "=0.4.3-succinct"
+p3-uni-stark = "=0.4.3-succinct"
+p3-util = "=0.4.3-succinct"
+tiny-keccak = { version = "=2.0.2", features = ["keccak"] }
+# Only to read the uni-stark proof's crate-private fields (src/calldata.rs) and to compare sizes.
+bincode = "=1.3.3"
+serde = { version = "=1.0.229", features = ["derive"] }
+itertools = "=0.12.1"
+# The zero-knowledge prover's randomness comes from the caller (`RngCore`); no generator here.
+rand = { version = "=0.8.5", default-features = false }
+
+[dev-dependencies]
+rand = { version = "=0.8.5", default-features = false, features = ["std_rng"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+
+# The tests prove and verify small proofs: the dependencies optimized, so they stay short.
+[profile.dev.package."*"]
+opt-level = 3

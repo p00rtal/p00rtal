@@ -1,0 +1,244 @@
+{
+ "format": "p00rtal-pool-notes-gas/1",
+ "stage": "local testing",
+ "chain_id": 31337,
+ "anvil": "anvil Version: 1.4.4-stable, hardfork prague",
+ "note": "receipt gasUsed (intrinsic + calldata + execution); INSECURE dev-setup verifier; a fresh lazy-root pool (0-21 leaves); real note-encryption v2 ciphertexts (X25519 + ML-KEM-768)",
+ "ops": [
+  {
+   "label": "deploy PoolTestToken",
+   "gas": 489044,
+   "calldata_bytes": 2916,
+   "calldata_zero_bytes": 270,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "deploy PoolTestToken",
+   "gas": 489044,
+   "calldata_bytes": 2916,
+   "calldata_zero_bytes": 270,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "deploy PoolTransactVerifier",
+   "gas": 453786,
+   "calldata_bytes": 1878,
+   "calldata_zero_bytes": 16,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "deploy PrivatePoolLazyRoot",
+   "gas": 3399387,
+   "calldata_bytes": 18884,
+   "calldata_zero_bytes": 1814,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 68061,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 41,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 68097,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 38,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.approve",
+   "gas": 46269,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 12,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.approve",
+   "gas": 46269,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 12,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "D0 deposit",
+   "gas": 179948,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 155,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "D1 deposit",
+   "gas": 139559,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 159,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "D2 deposit",
+   "gas": 111396,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 155,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 67999,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "T0 transact",
+   "gas": 478670,
+   "calldata_bytes": 3428,
+   "calldata_zero_bytes": 629,
+   "ciphertext_bytes": [
+    1185,
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 68098,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "D3 deposit",
+   "gas": 122623,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 158,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "D4 deposit",
+   "gas": 111372,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 157,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "D5 deposit",
+   "gas": 196109,
+   "calldata_bytes": 1380,
+   "calldata_zero_bytes": 152,
+   "ciphertext_bytes": [
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 54627,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "T1 transact",
+   "gas": 427994,
+   "calldata_bytes": 3428,
+   "calldata_zero_bytes": 636,
+   "ciphertext_bytes": [
+    1185,
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 68197,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "T2 transact",
+   "gas": 451759,
+   "calldata_bytes": 3940,
+   "calldata_zero_bytes": 634,
+   "ciphertext_bytes": [
+    1697,
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 68197,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "T3 transact",
+   "gas": 444762,
+   "calldata_bytes": 3428,
+   "calldata_zero_bytes": 631,
+   "ciphertext_bytes": [
+    1185,
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 79264,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  },
+  {
+   "label": "T4 transact",
+   "gas": 457211,
+   "calldata_bytes": 3428,
+   "calldata_zero_bytes": 636,
+   "ciphertext_bytes": [
+    1185,
+    1185
+   ],
+   "status": 1
+  },
+  {
+   "label": "fold",
+   "gas": 54726,
+   "calldata_bytes": 4,
+   "calldata_zero_bytes": 0,
+   "ciphertext_bytes": [],
+   "status": 1
+  }
+ ]
+}

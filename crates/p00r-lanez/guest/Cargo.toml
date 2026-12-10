@@ -1,0 +1,19 @@
+[package]
+name = "p00r-lanez-guest"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal Lane Z SP1 payment guest (riscv64im-succinct-zkvm-elf)"
+publish = false
+
+# Its own workspace and lockfile: built only for the SP1 target, by host/build.rs (sp1-build) with
+# the `succinct` toolchain (succinct-1.96.0-64bit-v3).
+[workspace]
+
+[dependencies]
+sp1-zkvm = { version = "=6.10.0" }
+p00r-lanez = { path = ".." }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

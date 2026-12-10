@@ -1,0 +1,135 @@
+{
+ "format": "p00rtal-pool-gas/1",
+ "stage": "local testing",
+ "chain_id": 31337,
+ "anvil": "anvil Version: 1.4.4-stable, hardfork prague",
+ "note": "receipt gasUsed (intrinsic + calldata + execution); INSECURE dev-setup verifier; tree size 300-311 leaves during the scenario",
+ "warmup_deposit_gas": {
+  "first": 172399,
+  "last": 143126,
+  "min": 98770,
+  "max": 210779,
+  "p50": 148861
+ },
+ "ops": [
+  {
+   "label": "deploy PoolTestToken",
+   "gas": 489044,
+   "calldata_bytes": 2916,
+   "calldata_zero_bytes": 270,
+   "status": 1
+  },
+  {
+   "label": "deploy PoolTestToken",
+   "gas": 489044,
+   "calldata_bytes": 2916,
+   "calldata_zero_bytes": 270,
+   "status": 1
+  },
+  {
+   "label": "deploy PoolTransactVerifier",
+   "gas": 453786,
+   "calldata_bytes": 1878,
+   "calldata_zero_bytes": 16,
+   "status": 1
+  },
+  {
+   "label": "deploy PrivatePool",
+   "gas": 2476229,
+   "calldata_bytes": 13752,
+   "calldata_zero_bytes": 1113,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 68061,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 41,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 68097,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 38,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 50937,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 43,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.mint",
+   "gas": 50937,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 43,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.approve",
+   "gas": 46269,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 12,
+   "status": 1
+  },
+  {
+   "label": "PoolTestToken.approve",
+   "gas": 46269,
+   "calldata_bytes": 68,
+   "calldata_zero_bytes": 12,
+   "status": 1
+  },
+  {
+   "label": "D1 deposit",
+   "gas": 133921,
+   "calldata_bytes": 292,
+   "calldata_zero_bytes": 250,
+   "status": 1
+  },
+  {
+   "label": "D2 deposit",
+   "gas": 145032,
+   "calldata_bytes": 292,
+   "calldata_zero_bytes": 250,
+   "status": 1
+  },
+  {
+   "label": "D3 deposit",
+   "gas": 179258,
+   "calldata_bytes": 292,
+   "calldata_zero_bytes": 246,
+   "status": 1
+  },
+  {
+   "label": "T1 transfer (named relayer, zZEC fee)",
+   "gas": 450061,
+   "calldata_bytes": 1220,
+   "calldata_zero_bytes": 512,
+   "status": 1
+  },
+  {
+   "label": "T2 withdraw-with-gas (open relayer)",
+   "gas": 487101,
+   "calldata_bytes": 1220,
+   "calldata_zero_bytes": 520,
+   "status": 1
+  },
+  {
+   "label": "T3 two-asset transfer (second-asset fee)",
+   "gas": 438968,
+   "calldata_bytes": 1220,
+   "calldata_zero_bytes": 509,
+   "status": 1
+  },
+  {
+   "label": "T4 withdraw (no fee, self-submitted)",
+   "gas": 438108,
+   "calldata_bytes": 1220,
+   "calldata_zero_bytes": 529,
+   "status": 1
+  }
+ ]
+}

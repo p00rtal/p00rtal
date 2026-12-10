@@ -1,0 +1,228 @@
+{
+ "about": "Made by gen_vectors_skeleton.py. A label's look-alike skeleton and whether a digit stands next to a letter.",
+ "chars": {
+  "0": "o",
+  "1": "l",
+  "3": "e",
+  "5": "s",
+  "8": "b",
+  "i": "l",
+  "а": "a",
+  "в": "b",
+  "е": "e",
+  "к": "k",
+  "м": "m",
+  "н": "h",
+  "о": "o",
+  "р": "p",
+  "с": "c",
+  "т": "t",
+  "у": "y",
+  "х": "x",
+  "і": "i",
+  "ј": "j",
+  "ѕ": "s",
+  "һ": "h",
+  "ԁ": "d",
+  "ԛ": "q",
+  "ԝ": "w",
+  "α": "a",
+  "β": "b",
+  "ε": "e",
+  "ι": "i",
+  "κ": "k",
+  "ν": "v",
+  "ο": "o",
+  "ρ": "p",
+  "τ": "t",
+  "υ": "u",
+  "χ": "x",
+  "γ": "y"
+ },
+ "pairs": [
+  [
+   "rn",
+   "m"
+  ],
+  [
+   "vv",
+   "w"
+  ]
+ ],
+ "cases": [
+  {
+   "in": "alice",
+   "skeleton": "allce",
+   "digits": false,
+   "why": "a plain label is its own skeleton"
+  },
+  {
+   "in": "al1ce",
+   "skeleton": "allce",
+   "digits": true,
+   "why": "1 reads as l, and i reads as l: al1ce and alice are one skeleton"
+  },
+  {
+   "in": "a1ice",
+   "skeleton": "allce",
+   "digits": true,
+   "why": ""
+  },
+  {
+   "in": "b0b",
+   "skeleton": "bob",
+   "digits": true,
+   "why": "0 reads as o"
+  },
+  {
+   "in": "bob",
+   "skeleton": "bob",
+   "digits": false,
+   "why": ""
+  },
+  {
+   "in": "8ob",
+   "skeleton": "bob",
+   "digits": true,
+   "why": "8 reads as b"
+  },
+  {
+   "in": "charlie",
+   "skeleton": "charlle",
+   "digits": false,
+   "why": ""
+  },
+  {
+   "in": "char1ie",
+   "skeleton": "charlle",
+   "digits": true,
+   "why": ""
+  },
+  {
+   "in": "ch4rlie",
+   "skeleton": "ch4rlle",
+   "digits": true,
+   "why": "4 is not in the map: a different skeleton"
+  },
+  {
+   "in": "5am",
+   "skeleton": "sam",
+   "digits": true,
+   "why": "5 reads as s"
+  },
+  {
+   "in": "j3ss",
+   "skeleton": "jess",
+   "digits": true,
+   "why": "3 reads as e"
+  },
+  {
+   "in": "rnike",
+   "skeleton": "mlke",
+   "digits": false,
+   "why": "rn reads as m"
+  },
+  {
+   "in": "mike",
+   "skeleton": "mlke",
+   "digits": false,
+   "why": ""
+  },
+  {
+   "in": "vvalter",
+   "skeleton": "walter",
+   "digits": false,
+   "why": "vv reads as w"
+  },
+  {
+   "in": "walter",
+   "skeleton": "walter",
+   "digits": false,
+   "why": ""
+  },
+  {
+   "in": "rnrn",
+   "skeleton": "mm",
+   "digits": false,
+   "why": "pairs left to right"
+  },
+  {
+   "in": "rnn",
+   "skeleton": "mn",
+   "digits": false,
+   "why": "rnn: m then n"
+  },
+  {
+   "in": "vvv",
+   "skeleton": "wv",
+   "digits": false,
+   "why": "vvv: w then v"
+  },
+  {
+   "in": "alice2026",
+   "skeleton": "allce2o26",
+   "digits": true,
+   "why": "digits after the name: 0 still maps"
+  },
+  {
+   "in": "bob-99",
+   "skeleton": "bob-99",
+   "digits": false,
+   "why": "a hyphen is kept"
+  },
+  {
+   "in": "1337",
+   "skeleton": "lee7",
+   "digits": false,
+   "why": "digits alone"
+  },
+  {
+   "in": "ALICE",
+   "skeleton": "allce",
+   "digits": false,
+   "why": "ASCII upper case is lower-cased"
+  },
+  {
+   "in": "аlice",
+   "skeleton": "allce",
+   "digits": false,
+   "why": "Cyrillic a (refused by the label rules; mapped anyway)"
+  },
+  {
+   "in": "bοb",
+   "skeleton": "bob",
+   "digits": false,
+   "why": "Greek omicron"
+  },
+  {
+   "in": "p00r",
+   "skeleton": "poor",
+   "digits": true,
+   "why": ""
+  },
+  {
+   "in": "poor",
+   "skeleton": "poor",
+   "digits": false,
+   "why": ""
+  },
+  {
+   "in": "m0rn",
+   "skeleton": "mom",
+   "digits": true,
+   "why": "0 then rn"
+  },
+  {
+   "in": "corn",
+   "skeleton": "com",
+   "digits": false,
+   "why": "a real word that folds into com"
+  },
+  {
+   "in": "com",
+   "skeleton": "com",
+   "digits": false,
+   "why": ""
+  }
+ ]
+}

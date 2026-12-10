@@ -1,0 +1,62 @@
+[package]
+name = "p00r-zweb"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Spike W1 (local testing, unaudited): the browser wallet's Ironwood-to-Ironwood payment builder, built for wasm32-unknown-unknown. Not a dependency of the worker."
+publish = false
+
+# Standalone, like the other crates. Every crate below is at the version already in
+# crates/p00r-worker/Cargo.lock (the Zcash side) or crates/p00r-payment-wasm/Cargo.lock (the
+# browser glue); this crate's lockfile is a subset of their union. No new third-party crate.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# No `transparent-inputs`: the tab spends shielded notes only. `secp256k1` (a C library) is
+# still built, because `zcash_transparent` always enables `zcash_script`'s `descriptor`; for
+# wasm32 its C needs a wasm32 clang (CC_/AR_wasm32_unknown_unknown, see the spike doc).
+# No `multicore`: no rayon threads in a tab without cross-origin isolation (W4 adds the
+# threaded build).
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std"] }
+zcash_protocol = { version = "=0.11.0", default-features = false, features = ["std", "local-consensus"] }
+# Only to name the transaction's authorization types (the worker's versions, same features off).
+zcash_transparent = { version = "=0.11.1", default-features = false, features = ["std"] }
+sapling-crypto = { version = "=0.9.0", default-features = false }
+orchard = { version = "=0.16.0", default-features = false, features = ["circuit"] }
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"] }
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"] }
+zip32 = { version = "=0.3.0", default-features = false }
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+# W3: the visitor's unified address (ZIP 316) and parsing the house's. The worker's version.
+zcash_address = { version = "=0.14.0", default-features = false, features = ["std"] }
+# The fill memo and the opening the LP and the dispute path check (local crate).
+p00r-memo = { path = "../p00r-memo" }
+# W5: the payer's Lane P proof for the entry's claim (local crate; single thread, as
+# p00r-payment-wasm builds it). Its third-party crates are those p00r-payment-wasm locks.
+p00r-payment-circuit = { path = "../p00r-payment-circuit", default-features = false }
+pasta_curves = { version = "=0.6.3", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# Browser entropy via crypto.getRandomValues and the JS glue: the versions p00r-payment-wasm
+# already locks.
+getrandom = { version = "0.4", features = ["wasm_js"] }
+wasm-bindgen = "=0.2.129"
+js-sys = "0.3"
+
+[dev-dependencies]
+ff = "=0.14.0"
+# examples/house.rs (native only): the local test's house wallet reads a BIP 39 mnemonic. The
+# worker's version.
+bip0039 = { version = "=0.14.2", default-features = false, features = ["std"] }
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

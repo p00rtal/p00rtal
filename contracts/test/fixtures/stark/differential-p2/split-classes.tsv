@@ -1,0 +1,12 @@
+100	part 2 of another proof (another statement)
+101	part 1 of another proof (its own public values) with this proof's part 2
+102	the two parts swapped
+103	cut elsewhere: one distinct index more or fewer in part 1
+104	part 1 truncated or extended
+105	part 2 truncated, extended or empty
+106	part 1: random bit flips
+107	part 2: random bit flips
+108	part 2 multi-proof: a node dropped or an extra node
+109	part 2: a row pair duplicated, or part 1's first row pair inserted
+110	part 2: a FRI sibling value or a row word made non-canonical (+p)
+111	the one-transaction calldata given as part 1 or as part 2

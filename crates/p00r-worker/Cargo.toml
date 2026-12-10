@@ -1,0 +1,198 @@
+[package]
+name = "p00r-worker"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal worker: checkpoint poster, watcher, prover, sim bots. Runs on phones (Termux/adb), laptops, containers."
+
+[workspace]
+
+[features]
+default = ["privacy", "miner"]
+# Pool mining (src/mine.rs, the `mine` role): tromp's Equihash (200,9) solver, as in zebrad's
+# internal miner, plus the pool's wire protocol. Adds ~0.1 MB (crates/p00r-pool/README.md,
+# "Binary size"); `--no-default-features --features privacy` builds without it.
+miner = ["equihash/solver", "dep:p00r-pool"]
+# Network privacy (src/privacy.rs): sends over an on-demand Nym mixnet client (the `p00r-nym`
+# sidecar, built from ./p00r-nym), everything else, and sends when the mixnet is unreachable,
+# over embedded Tor (Arti). Fails closed: no direct connection to a public host unless
+# ALLOW_CLEARNET=1.
+privacy = ["dep:arti-client", "dep:tor-rtcompat", "dep:tokio"]
+# Zcash wallet for the `lp` role: Lane T (transparent) and Lane P (Ironwood output with the fill
+# memo, plus the payer's Halo2 proof); regtest fixture keys in the sim, a key file on testnet.
+# Off for phone builds (they still verify Lane P proofs as watchers).
+zwallet = [
+    "dep:zcash_primitives",
+    "dep:zcash_transparent",
+    "dep:zcash_protocol",
+    "dep:zcash_address",
+    "dep:secp256k1",
+    "dep:sapling-crypto",
+    "dep:orchard",
+    "dep:p00r-memo",
+    "dep:p00r-lanez",
+    "dep:incrementalmerkletree",
+    "dep:zcash_note_encryption",
+    "dep:pasta_curves",
+    "dep:ff",
+    "dep:bip0039",
+    "dep:zip32",
+    "orchard/circuit",
+    "p00r-payment-circuit/multicore",
+]
+# The GPU broker (src/gpubroker.rs, the `gpu-broker` role; an internal record): rents
+# GPUs on demand at a provider (Clore.ai first) for jobs whose inputs are public, verifies the
+# results locally, and serves a loopback status for pairing. No new dependency; off by default.
+gpu-broker = []
+# The sim's name for the same wallet (sim/run.sh builds with it).
+simwallet = ["zwallet"]
+# Split spend authority (src/cosign.rs, an internal record): the float's Ironwood
+# spend authorization as 2-of-3 FROST (ZIP 312), so a root thief on the box holds one share that
+# can't sign. A prototype at local testing; off in every default build.
+cosign = ["zwallet", "dep:reddsa05", "dep:frost-rerandomized", "dep:rand_core06"]
+# Receive scanning and note spends (src/zsync.rs) for LPs and lockers: zcash_client_backend +
+# zcash_client_sqlite (an internal record §5.1), so `zsweep` also
+# moves the key's Ironwood (and Orchard) notes. Light servers go over the worker's own route
+# (src/net.rs: the embedded Arti 0.48 bridge, or SOCKS_PROXY), never zcb's `tor` feature (a
+# second Arti). Off by default; needs a zseed-v1 key file. Its SQLite (rusqlite 0.37, bundled)
+# is the one Arti's `static-sqlite` already links.
+zsync = [
+    "zwallet",
+    "dep:zcash_client_backend",
+    "dep:zcash_client_sqlite",
+    "dep:zcash_keys",
+    "dep:secrecy",
+    "dep:tonic",
+    "dep:tower-service",
+    "dep:hyper-util",
+    "dep:async-trait",
+    "dep:tokio",
+    "dep:rusqlite",
+    "dep:jubjub",
+    "dep:bls12_381",
+]
+
+[dependencies]
+alloy-sol-types = "1.7"
+alloy-primitives = { version = "1.7", features = ["rand", "serde"] }
+ureq = { version = "3.5", features = ["json", "socks-proxy"] }
+serde_json = "1"
+anyhow = "1"
+# EVM hot key: Web3 Secret Storage v3 keystores and EIP-1559 signing. Pure Rust, so phone
+# builds need no C toolchain. scrypt is built on pbkdf2 + Salsa20/8 in src/evmkey.rs.
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa", "std"] }
+sha2 = { version = "=0.10.9", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+pbkdf2 = { version = "=0.12.2", default-features = false, features = ["hmac"] }
+aes = { version = "=0.8.4", default-features = false }
+ctr = { version = "=0.9.2", default-features = false }
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"] }
+# The key agent (src/keyd.rs): mlockall and PR_SET_DUMPABLE. Already in this lockfile.
+libc = "=0.2.191"
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std", "transparent-inputs"], optional = true }
+zcash_transparent = { version = "=0.11.1", default-features = false, features = ["std", "transparent-inputs"], optional = true }
+zcash_protocol = { version = "=0.11.0", default-features = false, features = ["std", "local-consensus"], optional = true }
+zcash_address = { version = "=0.14.0", default-features = false, features = ["std"], optional = true }
+secp256k1 = { version = "=0.33.1", default-features = false, features = ["std"], optional = true }
+# Only to name the (absent) shielded bundles' authorization types of a transparent-only tx.
+sapling-crypto = { version = "=0.9.0", default-features = false, optional = true }
+orchard = { version = "=0.16.0", default-features = false, optional = true }
+# The memo rule: LPs write the fill binding into shielded payments' memos and keep the opening;
+# the sim's trusted dispute verifier checks it (src/dispute.rs). Local crate; every crate it
+# uses is already in this lockfile.
+p00r-memo = { path = "../p00r-memo", optional = true }
+# PQ15: the trusted dispute verifier runs the Lane Z statement's receiver rule natively on a Lane P
+# dispute response (`p00r_lanez::check_receiver`, the guest's own code), so it decides the claim
+# without the Halo2 proof. Local crate; every crate it uses is already in this lockfile.
+p00r-lanez = { path = "../p00r-lanez", optional = true }
+# Lane P: watchers verify the payer's Halo2 proof in every build (phones included); LPs (zwallet)
+# also prove. Local crate; every crate it adds was already in its lockfile (same versions).
+p00r-payment-circuit = { path = "../p00r-payment-circuit", default-features = false }
+# Lane P payer side (zwallet): the Ironwood note-commitment witness from zebrad's tree state, and
+# trial decryption (the sim adversary's malicious locker). Already in this lockfile.
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"], optional = true }
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"], optional = true }
+pasta_curves = { version = "=0.6.3", default-features = false, optional = true }
+ff = { version = "=0.14.0", default-features = false, optional = true }
+# OS randomness for Ironwood outputs and proofs (already in this lockfile, via the circuit); in
+# every build since `bench` makes a seeded Lane P fixture proof to time verification on phones.
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+# zseed-v1 key files (zwallet): the 32 bytes are BIP39 entropy, so a worker's Zcash key is 24
+# words that restore in Zingo or Zashi. The same parser as the zcb stack and evm-probe's BIP44.
+bip0039 = { version = "=0.14.2", default-features = false, optional = true }
+# ZIP 32 account and child indices for that derivation (already in this lockfile, via orchard).
+zip32 = { version = "=0.3.0", default-features = false, optional = true }
+# cosign: FROST(Pallas, BLAKE2b-512) of ZIP 312. The Zcash Foundation's re-randomized RedPallas
+# ciphersuite ships only as reddsa 0.5.2's `frost` feature (2026-05-22; 0.6.0 removed it to move it
+# to the frost repository), on frost-rerandomized and frost-core 3.0.0 (2026-04-23). Its curve
+# crates are the older cohort (pasta_curves 0.5, group 0.13); signatures and keys cross to
+# orchard's reddsa 0.6.1 as bytes. rand_core 0.6 is that cohort's RNG trait (already in this lockfile).
+reddsa05 = { package = "reddsa", version = "=0.5.2", default-features = false, features = ["std", "frost"], optional = true }
+rand_core06 = { package = "rand_core", version = "=0.6.4", default-features = false, features = ["getrandom"], optional = true }
+# Only for re-randomized signing with the PCZT's alpha (src/cosign.rs); the version reddsa 0.5.2 uses.
+frost-rerandomized = { version = "=3.0.0", default-features = false, features = ["serialization"], optional = true }
+# zsync: the versions tools/bench/wallets measured (results/worker-zcb.Cargo.lock), on the
+# worker's librustzcash cohort (zcash_primitives 0.31.1, orchard 0.16.0).
+zcash_client_backend = { version = "=0.25.0", features = ["sync", "lightwalletd-tonic-transport", "orchard"], optional = true }
+zcash_client_sqlite = { version = "=0.23.0", features = ["orchard"], optional = true }
+zcash_keys = { version = "=0.17.0", features = ["orchard"], optional = true }
+secrecy = { version = "=0.8.0", optional = true }
+# The light-server channel: tonic's transport with our own connector (src/zsync.rs).
+tonic = { version = "=0.14.9", default-features = false, features = ["transport"], optional = true }
+tower-service = { version = "=0.3.3", optional = true }
+hyper-util = { version = "=0.1.21", default-features = false, features = ["tokio"], optional = true }
+async-trait = { version = "=0.1.92", optional = true }
+# Only to name types in zcash_client_sqlite's and sapling-crypto's signatures (the wallet's
+# connection; the never-called Sapling prover's scalars). All three are already in this lockfile.
+rusqlite = { version = "=0.37.0", default-features = false, optional = true }
+jubjub = { version = "=0.11.1", default-features = false, optional = true }
+bls12_381 = { version = "=0.9.2", default-features = false, optional = true }
+
+# Network privacy (feature `privacy`). Arti is async; it runs on one small tokio runtime behind
+# a local SOCKS5 bridge, so every blocking ureq client keeps working unchanged. nym-sdk can't
+# be linked into this binary (its sqlx pins libsqlite3-sys 0.30, Arti's rusqlite needs >= 0.35,
+# both `links = "sqlite3"`), so the mixnet client is the separate `p00r-nym` sidecar.
+tokio = { version = "=1.54.1", default-features = false, features = ["rt-multi-thread", "net", "io-util", "time", "sync", "process"], optional = true }
+# Exact pin: Arti's API is unstable.
+arti-client = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls", "onion-service-client", "static-sqlite", "compression"], optional = true }
+# Only to name Arti's runtime type (same version and features as arti-client's).
+tor-rtcompat = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls"], optional = true }
+
+# Pool mining (feature `miner`): the same `equihash` version and C solver as zebrad 7's internal
+# miner and infra/zcash-private/zminer; the pool's client protocol (local crate, client only:
+# everything it uses is already in this lockfile).
+# Watchers verify every header's Equihash (200,9) solution with it in every build (pure Rust,
+# an internal record H4); the `miner` feature adds its C solver.
+equihash = { version = "=0.3.0", default-features = false }
+p00r-pool = { path = "../p00r-pool", default-features = false, optional = true }
+
+# The pre-beta faucet client (src/faucet.rs): redeem an invite code, claim ETH/test tokens/ZEC
+# with a bounded Argon2id proof of work. Client only (no server, no Zcash code).
+p00r-faucet = { path = "../p00r-faucet", default-features = false }
+
+# The intent endpoint (src/intentapi.rs, roadmap F23): the SDK's strict envelope reader, its
+# stateless checks and digests, so the worker accepts exactly what the SDK-WASM signs. Local crate,
+# no_std; every crate it uses is already in this lockfile (its lockfile is a subset of ours).
+p00r-sdk = { path = "../p00r-sdk" }
+
+# PQ4 (an internal record): claim kits and dispute openings sealed in transit to the
+# receiver's hybrid X25519 + ML-KEM-768 key (src/pqseal.rs). Local crate, no_std: the KEM and
+# combiner of the pool's note encryption v2 (PQ1). It adds libcrux-ml-kem 0.0.10 and its libcrux
+# and hax crates to this lockfile at the versions and checksums crates/p00r-pool-notes locks.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+
+[dev-dependencies]
+# Randomness for building test Ironwood outputs (already in this lockfile).
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+
+# Optimized dependencies keep the Halo2 tests (a real Lane P proof, an Ironwood action proof)
+# fast in debug builds.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

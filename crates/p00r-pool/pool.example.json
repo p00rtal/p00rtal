@@ -1,0 +1,21 @@
+{
+  "pool_id": "p00rpriv-pool-1",
+  "listen": "127.0.0.1:8620",
+  "state_dir": "/data",
+  "zebra_rpc": "http://127.0.0.1:28232",
+  "network": "test",
+  "expect_chain": "test",
+  "heights": {"overwinter": 1, "sapling": 1, "blossom": 1, "heartwood": 1, "canopy": 1,
+              "nu5": 2, "nu6": 2, "nu6_1": 2, "nu6_2": 2, "nu6_3": 2, "nu7": 2},
+  "invites": {"file": "/data/invites.json", "pepper": "/data/pepper"},
+  "roles": [],
+  "jobs": {"poll_ms": 1000, "refresh_secs": 45, "grace_ms": 2000, "longpoll_secs": 25, "keep": 32},
+  "vardiff": {"start": 1000, "min": 1000, "max": 1000000000, "target_secs": 45, "retarget_shares": 6},
+  "limits": {"http_threads": 64, "job_burst": 30, "jobs_per_hour": 3600, "share_burst": 60, "shares_per_hour": 7200},
+  "accounting": {"epoch_secs": 86400, "exponent": 0.5, "weight_cap": 150, "payout_fraction": 1.0,
+                 "epoch_budget_cap_zat": 5000000000, "max_per_key_zat": 500000000, "min_payout_zat": 100000,
+                 "identity": "invite_tree", "max_per_identity_zat": 500000000},
+  "payouts": {"enabled": true, "delay_secs": 259200, "min_conf": 10, "anchor_depth": 3, "expiry_delta": 40,
+              "max_inputs": 40, "consolidate_above": 100, "birthday": 1,
+              "coinbase_maturity": 100}
+}

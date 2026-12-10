@@ -1,0 +1,27 @@
+[package]
+name = "p00r-memo"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal memo rule: the Zcash memo of a Lane P/Z payment carries its fillBinding; reference checker for the dispute path (trusted verifier now, SP1 payment guest later)"
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists. Used by p00r-payment-circuit (re-exported
+# as `memo`) and by p00r-worker (feature `zwallet`). Every crate here is already in both of their
+# lockfiles at the same version, so this crate adds no new third-party code.
+[workspace]
+
+[dependencies]
+# `unstable-voting-circuits` adds no crates; it makes `RandomSeed::psi` public, because the payment
+# tag is computed from the note's ψ. p00r-payment-circuit already enables it.
+orchard = { version = "=0.16.0", default-features = false, features = ["std", "unstable-voting-circuits"] }
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"] }
+halo2_poseidon = { version = "=0.2.0", default-features = false }
+pasta_curves = { version = "=0.6.3", default-features = false }
+ff = { version = "=0.14.0", default-features = false }
+
+[dev-dependencies]
+rand = { version = "=0.10.4", features = ["std", "std_rng"] }
+
+[profile.dev.package."*"]
+opt-level = 3

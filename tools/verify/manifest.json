@@ -1,0 +1,106 @@
+{
+  "about": "The contracts live on the private testnet and the multichain pilot, with the commit and build each was deployed from. Every address and commit is copied from the named record or deploy-state file; none is typed from memory. Read by live_bytecode.py and fetch_code.py.",
+  "stage": "private testnet",
+  "units": {
+    "basetest-d14d6017": {
+      "commit": "d14d601769a4261db8910eeb2bea58824ab6406e",
+      "layout": "basetest",
+      "profile": "default",
+      "build": "infra/evm-private/basetest.sh build(): git archive of contracts/{foundry.toml,src,script,test/mocks} and infra/evm-private/contracts/*.sol into infra/, lib symlinked, forge build (default profile)",
+      "source": "infra/evm-private/contracts-84532.pin and contracts-84532-pq.pin (first line); RECORD-84532-deploy-2026-12-06 (pins d14d6017; TesterRegistry addendum: pin d14d6017)"
+    },
+    "basetest-a8ece1d6": {
+      "commit": "a8ece1d665a7cbc560491c9ec7df1b836c8bfefb",
+      "layout": "basetest",
+      "profile": "default",
+      "build": "as basetest-d14d6017 (step badge)",
+      "source": "infra/evm-private/contracts-84532-badge.pin; RECORD-84532-deploy-2026-12-06, TesterBadge addendum (pin a8ece1d6)"
+    },
+    "basetest-308f9baa": {
+      "commit": "308f9baa162cada4540360d4018a071fab49092b",
+      "layout": "basetest",
+      "profile": "default",
+      "build": "as basetest-d14d6017 (step poolp2)",
+      "source": "infra/evm-private/contracts-84532-poolp2.pin; RECORD-84532-deploy-2026-12-06, P2 split pool addendum (pin 308f9baa)"
+    },
+    "basetest-924431d9": {
+      "commit": "924431d90a23c6eff2a2eb294214f8cfd4f43194",
+      "layout": "basetest",
+      "profile": "default",
+      "build": "as basetest-d14d6017 (step keyreg)",
+      "source": "infra/evm-private/contracts-84532-keyreg.pin; RECORD-84532-deploy-2026-12-06, P00lKeyRegistry addendum (pin 924431d9)"
+    },
+    "mcpilot-61aba654": {
+      "commit": "61aba654c45cca9ad54d4495d0b528e6a42bcca7",
+      "layout": "contracts",
+      "profile": "multichain",
+      "build": "infra/multichain-pilot/mc-pilot.sh build(): git archive of contracts/, lib symlinked, FOUNDRY_PROFILE=multichain forge build",
+      "source": "RECORD-multichain-pilot-deploy-2026-12-08 (\"Contracts at commit 61aba654...\", and \"commit\" in each chain's JSON)"
+    },
+    "names-4e779805": {
+      "commit": "4e779805f5a604818a3567aeaed147ee3d24cd2e",
+      "layout": "contracts",
+      "profile": "names",
+      "build": "infra/names-84532/names-84532.sh build(): git archive of contracts/, lib symlinked, FOUNDRY_PROFILE=names forge build",
+      "source": "infra/names-84532/state/addresses-84532.json \"commit\" (gitignored deploy state; RECORD-p00rnames-84532-deploy-2026-12-08 does not name the commit)"
+    }
+  },
+  "deferred": {
+    "PoolStarkVerifier": "its via-IR compile needs about 9.5 GB: run when MemAvailable >= 12 GB and no other build",
+    "PoolStarkVerifierP2": "its via-IR compile needs about 9.5 GB: run when MemAvailable >= 12 GB and no other build"
+  },
+  "contracts": [
+    {"chain": 84532, "address": "0x33fde0e5cca61171d6c84a02f7b9990a51900604", "contract": "P00rtalEscrow", "sourceFile": "src/P00rtalEscrow.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xcf7f3c291de88e287634804e3296d682f2911ac3", "contract": "P00rtalEscrowExt", "sourceFile": "src/P00rtalEscrowExt.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xb7d852a9262e771bd7e31ba411858022811ffed8", "contract": "ZcashLightClient", "sourceFile": "src/ZcashLightClient.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xbb897b3830a4ad3f268cf5c195c774b07bb74d67", "contract": "PreBetaAttestedVerifier", "sourceFile": "src/PreBetaAttestedVerifier.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x989aeffef2b7a1c76c5166f841bc02d13d6b1f74", "contract": "EntrySwitch", "sourceFile": "src/EntrySwitch.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x66bcd55f280816baf07f7ecfd3c6002fa2b271b1", "contract": "WatchRegistry", "sourceFile": "src/WatchRegistry.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xa56240d5c0e0dd3fdd274c8551f3df9ff7e33110", "contract": "WorkerGate", "sourceFile": "src/WorkerGate.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x6e05aab481f17bbbec004a15bd34c72f36016695", "contract": "DisputeWindowRoot", "sourceFile": "src/DisputeWindowRoot.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x7ed9c96cf8875b3262fcd0d5b618ce6d5c40a450", "contract": "OperatorAccount", "sourceFile": "infra/OperatorAccount.sol", "unit": "basetest-d14d6017", "from": "infra/evm-private/state/basetest/addresses-84532.json core.contracts.OperatorAccount[0] (gitignored; the record shows 0x7ed9c96c…a450)"},
+    {"chain": 84532, "address": "0xf3ffb07902d15404b42fa3159b1137a11d58c66d", "contract": "OperatorAccount", "sourceFile": "infra/OperatorAccount.sol", "unit": "basetest-d14d6017", "from": "infra/evm-private/state/basetest/addresses-84532.json core.contracts.OperatorAccount[1] (gitignored; the record shows 0xf3ffb079…c66d)"},
+    {"chain": 84532, "address": "0x5382bce858ccfca8591847595a9f3b68d9b425c0", "contract": "OperatorAccount", "sourceFile": "infra/OperatorAccount.sol", "unit": "basetest-d14d6017", "from": "infra/evm-private/state/basetest/addresses-84532.json core.contracts.OperatorAccount[2] (gitignored; the record shows 0x5382bce8…95c0)"},
+    {"chain": 84532, "address": "0x6965e34ec9dcb5773213c99c280f7a7c36879315", "contract": "TestZZECClosed", "sourceFile": "src/TestZZEC.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06; infra/private-testnet/web-c-84532/config.json zzec"},
+    {"chain": 84532, "address": "0xd30b58dfe983e65bedabd45ccd4471990200e1a5", "contract": "TestAsset", "label": "pUSD", "sourceFile": "src/TestAsset.sol", "unit": "basetest-d14d6017", "from": "infra/private-testnet/web-c-84532/config.json pool.assets pUSD (the record shows 0xd30b58df…00e1a5)"},
+    {"chain": 84532, "address": "0xa73babd56aeb014326eb77cdf667d1c7a0ed4c95", "contract": "TestAsset", "label": "pBTC", "sourceFile": "src/TestAsset.sol", "unit": "basetest-d14d6017", "from": "infra/private-testnet/web-c-84532/config.json pool.assets pBTC (the record shows 0xa73babd5…7c4c95)"},
+    {"chain": 84532, "address": "0x56a5fb172403de08c986bd719e366462585aa24a", "contract": "TestAsset", "label": "pETH", "sourceFile": "src/TestAsset.sol", "unit": "basetest-d14d6017", "from": "infra/private-testnet/web-c-84532/config.json pool.assets pETH (the record shows 0x56a5fb17…85aa24a)"},
+    {"chain": 84532, "address": "0x9636aef6790db18d1ec3f875ceddbad70f21bb75", "contract": "FibStarkVerifier", "sourceFile": "src/stark/FibStarkVerifier.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xdef6418b3cd63b1cd529c55c6e0ce3890b8d5bef", "contract": "PrivatePoolV2", "sourceFile": "src/private/v2/PrivatePoolV2.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x4fa16a4a38fb00bffc5e38affcb273e605b4a69d", "contract": "PoolStarkVerifier", "sourceFile": "src/stark/PoolStarkVerifier.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06", "deferred": true},
+    {"chain": 84532, "address": "0x6fae6db2aea2e93c87f3885181b68d5f7c9c6bb7", "contract": "Poseidon2BB24Hasher", "sourceFile": "src/private/v2/Poseidon2BB24Hasher.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0x2fda96f5b27dd3ec006b61050fc0ba0d4c16bfbb", "contract": "DepositRelay", "sourceFile": "src/private/DepositRelay.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06"},
+    {"chain": 84532, "address": "0xaaca780b2e3090d3df3babd18aba28216b41f4e4", "contract": "TesterRegistry", "sourceFile": "src/TesterRegistry.sol", "unit": "basetest-d14d6017", "from": "RECORD-84532-deploy-2026-12-06, addendum TesterRegistry"},
+    {"chain": 84532, "address": "0x32327ab49a7f7223de1bbb8d22e1ee85935a9834", "contract": "TesterBadge", "sourceFile": "src/TesterBadge.sol", "unit": "basetest-a8ece1d6", "from": "RECORD-84532-deploy-2026-12-06, addendum TesterBadge"},
+    {"chain": 84532, "address": "0x6a591040dfaa2b8367e0aac3d4265be79129c87c", "contract": "PoolStarkVerifierP2", "sourceFile": "src/stark/PoolStarkVerifierP2.sol", "unit": "basetest-308f9baa", "from": "RECORD-84532-deploy-2026-12-06, addendum P2 split pool", "deferred": true},
+    {"chain": 84532, "address": "0x5d06e3a30af895aba41fafd7bd851cc726a22bb8", "contract": "Poseidon2BB24Hasher", "sourceFile": "src/private/v2/Poseidon2BB24Hasher.sol", "unit": "basetest-308f9baa", "from": "RECORD-84532-deploy-2026-12-06, addendum P2 split pool"},
+    {"chain": 84532, "address": "0x801df9e68aba0eae1c4d1ce432961aa209d73096", "contract": "PrivatePoolV2Split", "sourceFile": "src/private/v2/PrivatePoolV2Split.sol", "unit": "basetest-308f9baa", "from": "RECORD-84532-deploy-2026-12-06, addendum P2 split pool"},
+    {"chain": 84532, "address": "0x1dd49b70773e4e2cfb338832b0e659cc59880ba8", "contract": "P00lKeyRegistry", "sourceFile": "src/P00lKeyRegistry.sol", "unit": "basetest-924431d9", "from": "RECORD-84532-deploy-2026-12-06, addendum P00lKeyRegistry"},
+
+    {"chain": 11155111, "address": "0x296c2943374f7deBc905d1BCcC8569cB43c376F7", "contract": "EntrySwitch", "sourceFile": "src/EntrySwitch.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 11155111"},
+    {"chain": 11155111, "address": "0x56CB99c87F4E3912a75494EAAF8EF38425AF5Bcc", "contract": "P00lHubL1", "sourceFile": "src/multichain/P00lHubL1.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 11155111"},
+    {"chain": 11155111, "address": "0x5f975Adcaa7e2c69E25f83c1D0F5BA3CDD0507EF", "contract": "PilotWorkRoot", "sourceFile": "script/r3pilot/PilotStandIns.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 11155111"},
+
+    {"chain": 84532, "address": "0x08C56F7D17385c87Af12BDb964673F9d8720FB3A", "contract": "P00lOutbox", "sourceFile": "src/multichain/P00lOutbox.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0x0b57D82eEbC71B7D48218a357bAEC8ad8Fb4351c", "contract": "P00lInbox", "sourceFile": "src/multichain/P00lInbox.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0x4f29E9667C8d5638794aA100f25F0561F4B7122d", "contract": "PilotSplitVerifier", "sourceFile": "script/mcpilot/PilotSplitVerifier.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0xD2CAB4490eE838e6Bc17f851CdB2C17b02912AAc", "contract": "Poseidon2BB24Hasher", "sourceFile": "src/private/v2/Poseidon2BB24Hasher.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0x2cfD95F4EA4C4b2d46Ad7CA19C8A0dc1cBE9a347", "contract": "PrivatePoolV2X", "sourceFile": "src/multichain/PrivatePoolV2X.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0xF4fEbf9F473e3807C437548B0e75fdb21F0698BB", "contract": "MultichainTestAsset", "label": "mUSD", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0x153912DE1f4706aEdCb46281c43917Cfd9CEe434", "contract": "MultichainTestAsset", "label": "mBTC", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+    {"chain": 84532, "address": "0xc0D6629f4180c01fC02F659342029C77A981E0F1", "contract": "MultichainTestAsset", "label": "mETH", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 84532"},
+
+    {"chain": 421614, "address": "0x08C56F7D17385c87Af12BDb964673F9d8720FB3A", "contract": "P00lOutbox", "sourceFile": "src/multichain/P00lOutbox.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0x0b57D82eEbC71B7D48218a357bAEC8ad8Fb4351c", "contract": "P00lInbox", "sourceFile": "src/multichain/P00lInbox.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0x4f29E9667C8d5638794aA100f25F0561F4B7122d", "contract": "PilotSplitVerifier", "sourceFile": "script/mcpilot/PilotSplitVerifier.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0xD2CAB4490eE838e6Bc17f851CdB2C17b02912AAc", "contract": "Poseidon2BB24Hasher", "sourceFile": "src/private/v2/Poseidon2BB24Hasher.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0x2cfD95F4EA4C4b2d46Ad7CA19C8A0dc1cBE9a347", "contract": "PrivatePoolV2X", "sourceFile": "src/multichain/PrivatePoolV2X.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0xF4fEbf9F473e3807C437548B0e75fdb21F0698BB", "contract": "MultichainTestAsset", "label": "mUSD", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0x153912DE1f4706aEdCb46281c43917Cfd9CEe434", "contract": "MultichainTestAsset", "label": "mBTC", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+    {"chain": 421614, "address": "0xc0D6629f4180c01fC02F659342029C77A981E0F1", "contract": "MultichainTestAsset", "label": "mETH", "sourceFile": "src/multichain/MultichainTestAsset.sol", "unit": "mcpilot-61aba654", "from": "RECORD-multichain-pilot-deploy-2026-12-08, 421614"},
+
+    {"chain": 84532, "address": "0xdB22d2ef26A563b209B810350F1250E80b31924f", "contract": "EnsOwnerStandIn", "sourceFile": "src/names/EnsOwnerSource.sol", "unit": "names-4e779805", "from": "RECORD-p00rnames-84532-deploy-2026-12-08"},
+    {"chain": 84532, "address": "0x1DBCE6262C5FAaf81b769D83E9e05b16775e466e", "contract": "P00rNameRegistry", "sourceFile": "src/names/P00rNameRegistry.sol", "unit": "names-4e779805", "from": "RECORD-p00rnames-84532-deploy-2026-12-08"},
+    {"chain": 84532, "address": "0xCcC6e116053190535Fd7930DCdECe9Da76C3593E", "contract": "OneTimeReceiverFactory", "sourceFile": "src/names/OneTimeReceiverFactory.sol", "unit": "names-4e779805", "from": "RECORD-p00rnames-84532-deploy-2026-12-08"}
+  ]
+}

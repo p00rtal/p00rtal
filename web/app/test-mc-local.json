@@ -1,0 +1,57 @@
+{
+ "what": "the three addresses files of a local run of infra/multichain-pilot/mc-pilot.sh cli-local-p2 (anvils; the visitor profile, P2 verifiers), the keys the web app's multichain card reads. Local testing only: anvil addresses from the default dev mnemonic, nothing on a public chain.",
+ "run": "cli-local-p2-20261208T192911Z",
+ "chains": {
+  "31337": {
+   "chainId": 31337,
+   "P00lHubL1": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+   "EntrySwitch": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+   "PilotWorkRoot": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+   "operator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "assetIds": [],
+   "stage": "local testing (anvil)"
+  },
+  "31338": {
+   "chainId": 31338,
+   "P00lHubL1": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+   "EntrySwitch": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+   "operator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "PrivatePoolV2X": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+   "P00lOutbox": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+   "P00lInbox": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+   "PoolStarkVerifierP2": "0x6a591040DfaA2B8367e0aac3d4265bE79129C87C",
+   "mUSD": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+   "mBTC": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+   "mETH": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+   "assetIds": [
+    776486103,
+    190552798,
+    1342177221
+   ],
+   "proofs": "p2",
+   "fromBlock": 2,
+   "stage": "local testing (anvil)"
+  },
+  "3133731": {
+   "chainId": 3133731,
+   "P00lHubL1": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+   "EntrySwitch": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+   "operator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "PrivatePoolV2X": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+   "P00lOutbox": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+   "P00lInbox": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+   "PoolStarkVerifierP2": "0x95bD8D42f30351685e96C62EDdc0d0613bf9a87A",
+   "mUSD": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+   "mBTC": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+   "mETH": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+   "assetIds": [
+    1166049407,
+    1296098958,
+    2012681253
+   ],
+   "proofs": "p2",
+   "fromBlock": 2,
+   "stage": "local testing (anvil)"
+  }
+ }
+}

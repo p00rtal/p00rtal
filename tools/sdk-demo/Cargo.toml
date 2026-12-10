@@ -1,0 +1,35 @@
+[package]
+name = "p00r-sdk-demo"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00r-sdk-demo (private testnet; unaudited): an integrator's program on the Rust SDK. Every flow of the proof of concept, one subcommand per step (the bridge to shielded ZEC both ways, the p00l, the swap desk, p00rnames, a send between EVM chains), called as library functions with no `p00r` command in between, each step timed. Test coins have no value."
+publish = false
+
+# Standalone, like the crates under crates/. Its lockfile is p00r-cli's: no new third-party crate.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "p00r-sdk-demo"
+path = "src/main.rs"
+
+[dependencies]
+# The core (signing, encoding, decoding; pure) and, with `net`, the transport: SOCKS5h only, or
+# this machine's loopback for local testing, the site's config and its chain relay.
+p00r-sdk = { path = "../../crates/p00r-sdk", features = ["net"] }
+# The words' keys (BIP-39, the EVM keys at m/44'/60'/0'/0/i), as the web app derives them.
+p00r-sdk-wasm = { path = "../../crates/p00r-sdk-wasm" }
+# The flows' client layer (the p00l wallet and its STARK proofs, the Zcash light wallet, the
+# bridge, the swap desk, p00rnames, the multichain journey): the library the `p00r` binary is a
+# shell over. Used as a library only; no `p00r` command runs. Without p00r-cli's default `tor`
+# feature (the embedded Tor is the binary's): this program passes a SOCKS5h proxy.
+p00r-cli = { path = "../../crates/p00r-cli", default-features = false }
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+# Wipes the copy of an mc-send key read from --key-env (the version p00r-cli locks).
+zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
+
+[profile.dev.package."*"]
+opt-level = 3

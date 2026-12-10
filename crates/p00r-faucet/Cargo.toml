@@ -1,0 +1,82 @@
+[package]
+name = "p00r-faucet"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00rtal pre-beta faucet: invite-gated, Argon2id proof-of-work, capped payouts of private-chain ZEC (shielded) and EVM ETH/test tokens. Also the client the worker calls."
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "p00r-faucet"
+path = "src/main.rs"
+required-features = ["server"]
+
+[features]
+default = ["server", "zec"]
+# The HTTP service, caps ledger and EVM payout backend. Without it the crate is the client only
+# (what the worker links: no Zcash code, no HTTP server).
+server = ["dep:tiny_http"]
+# Shielded ZEC payouts: transparent float -> Ironwood output to the worker's UA, built and
+# proven in-process with librustzcash (the worker's zwallet code path plus an Ironwood output).
+zec = [
+    "server",
+    "dep:zcash_primitives",
+    "dep:zcash_transparent",
+    "dep:zcash_protocol",
+    "dep:zcash_address",
+    "dep:secp256k1",
+    "dep:orchard",
+    "dep:sapling-crypto",
+    "dep:jubjub",
+    "dep:bls12_381",
+    "dep:rand_core",
+]
+
+[dependencies]
+# Shared with the worker's lockfile (same exact versions).
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa", "std"] }
+sha2 = { version = "=0.10.9", default-features = false }
+sha3 = { version = "=0.11.0", default-features = false }
+hmac = { version = "=0.12.1", default-features = false }
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+anyhow = "=1.0.104"
+# New: the proof of work (RustCrypto, pure Rust).
+argon2 = { version = "=0.5.3", default-features = false }
+# PQ-G14a (W9, W10): payout addresses sealed to the service's hybrid key (PQ4's box).
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+# New, server only: a small synchronous HTTP/1.1 server (no TLS; terminate TLS in front).
+tiny_http = { version = "=0.12.0", default-features = false, optional = true }
+# Zcash (feature `zec`): the worker's exact pins, plus the circuits for the Ironwood proof.
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std", "circuits", "multicore", "transparent-inputs"], optional = true }
+zcash_transparent = { version = "=0.11.1", default-features = false, features = ["std", "transparent-inputs"], optional = true }
+zcash_protocol = { version = "=0.11.0", default-features = false, features = ["std", "local-consensus"], optional = true }
+zcash_address = { version = "=0.14.0", default-features = false, features = ["std"], optional = true }
+secp256k1 = { version = "=0.33.1", default-features = false, features = ["std"], optional = true }
+orchard = { version = "=0.16.0", default-features = false, features = ["std", "circuit", "multicore"], optional = true }
+# Only to name the types of a never-called Sapling prover (no Sapling bundle is ever built).
+sapling-crypto = { version = "=0.9.0", default-features = false, features = ["circuit"], optional = true }
+jubjub = { version = "=0.11.1", default-features = false, optional = true }
+bls12_381 = { version = "=0.9.2", default-features = false, optional = true }
+rand_core = { version = "=0.10.1", default-features = false, optional = true }
+
+# The blocking HTTP client (`client`) and the payout backends: native only. The web app's faucet
+# client (crates/p00r-sdk-wasm, `faucet`) links proto, pow, seal and sig on wasm32, and the page
+# does the transport.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq = { version = "=3.5.2", default-features = false, features = ["rustls", "socks-proxy"] }
+
+[dev-dependencies]
+# Test-only: trial-decrypt the Ironwood output with the recipient's key (already in this lockfile).
+zcash_note_encryption = { version = "=0.5.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,25 @@
+[package]
+name = "p00r-payment-wasm"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Browser/WASM build of the p00r-payment prover + benchmark (single-threaded)"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+p00r-payment-circuit = { path = "../p00r-payment-circuit", default-features = false }
+wasm-bindgen = "=0.2.129"
+js-sys = "0.3"
+rand = { version = "0.10", features = ["std", "std_rng", "sys_rng"] }
+# Browser entropy via crypto.getRandomValues (only enabled in this leaf crate).
+getrandom = { version = "0.4", features = ["wasm_js"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

@@ -1,0 +1,23 @@
+{
+  "note": "PQ7 quantum mode, the same rule in both watcher clients (crates/p00r-worker/src/quantum.rs, watchers/p00r-watch-py/p00r_watch/quantum.py). Hand-written; each client's tests read it.",
+  "chainId": 84532,
+  "escrow": "0x00000000000000000000000000000000000e5c40",
+  "confirmations": [
+    "{\"chainId\": 84532, \"escrow\": \"0x00000000000000000000000000000000000e5c40\", \"fillId\": \"7\", \"paymentTag\": \"0x7777777777777777777777777777777777777777777777777777777777777777\"}",
+    "{\"chainId\": 84532, \"escrow\": \"0x00000000000000000000000000000000000E5C40\", \"fillId\": 9, \"paymentTag\": \"0x9999999999999999999999999999999999999999999999999999999999999999\"}",
+    "{\"chainId\": 11155111, \"escrow\": \"0x00000000000000000000000000000000000e5c40\", \"fillId\": \"8\", \"paymentTag\": \"0x8888888888888888888888888888888888888888888888888888888888888888\"}",
+    "{\"chainId\": 84532, \"escrow\": \"0x00000000000000000000000000000000000e5c40\", \"fillId\": \"10\", \"paymentTag\": \"0x1010101010101010101010101010101010101010101010101010101010101010\"}",
+    "not json: a malformed line confirms nothing"
+  ],
+  "cases": [
+    {"name": "mode off, unconfirmed Lane P near the deadline", "quantumMode": false, "lane": 1, "fillId": "5", "paymentTag": "0x5555555555555555555555555555555555555555555555555555555555555555", "near": true, "expect": "judge"},
+    {"name": "Lane T is unchanged", "quantumMode": true, "lane": 0, "fillId": "5", "paymentTag": "0x5555555555555555555555555555555555555555555555555555555555555555", "near": true, "expect": "judge"},
+    {"name": "Lane Z is unchanged", "quantumMode": true, "lane": 2, "fillId": "5", "paymentTag": "0x5555555555555555555555555555555555555555555555555555555555555555", "near": true, "expect": "judge"},
+    {"name": "unconfirmed Lane P, the receiver still has time", "quantumMode": true, "lane": 1, "fillId": "5", "paymentTag": "0x5555555555555555555555555555555555555555555555555555555555555555", "near": false, "expect": "wait"},
+    {"name": "unconfirmed Lane P inside the margin: challenge", "quantumMode": true, "lane": 1, "fillId": "5", "paymentTag": "0x5555555555555555555555555555555555555555555555555555555555555555", "near": true, "expect": "challenge"},
+    {"name": "confirmed Lane P is judged as before", "quantumMode": true, "lane": 1, "fillId": "7", "paymentTag": "0x7777777777777777777777777777777777777777777777777777777777777777", "near": true, "expect": "judge"},
+    {"name": "confirmation with a numeric fill id and a checksum-case escrow", "quantumMode": true, "lane": 1, "fillId": "9", "paymentTag": "0x9999999999999999999999999999999999999999999999999999999999999999", "near": true, "expect": "judge"},
+    {"name": "a confirmation for another chain does not count", "quantumMode": true, "lane": 1, "fillId": "8", "paymentTag": "0x8888888888888888888888888888888888888888888888888888888888888888", "near": true, "expect": "challenge"},
+    {"name": "a confirmation of another payment tag does not count", "quantumMode": true, "lane": 1, "fillId": "10", "paymentTag": "0x1111111111111111111111111111111111111111111111111111111111111111", "near": true, "expect": "challenge"}
+  ]
+}

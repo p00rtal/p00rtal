@@ -1,0 +1,409 @@
+/* The demo's web app (roadmap C5; an internal record §7, an internal record). build.py
+   puts the brand kit's tokens and @font-face rules above this file. Courier Prime reads, JetBrains
+   Mono measures; one filled primary button per screen; states in words and a mark, not colour. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.6 var(--type);font-synthesis:none;
+font-variant-ligatures:none;overflow-wrap:break-word}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px dashed var(--amber-ink);outline-offset:3px}
+::selection{background:var(--amber);color:#1c1a17}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:9;background:var(--paper);padding:.4rem .6rem}
+.mono,code,.addr,.amt,table,button,input,select,label.k,h1,h2,h3,nav,.status,.top{font-family:var(--mono)}
+code{font-size:max(.86em,.875rem);background:color-mix(in srgb,var(--rule) 55%,transparent);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;max-width:calc(66ch + 32px);
+margin:0 auto;padding:1rem 16px .4rem;font-size:.875rem;color:var(--muted)}
+.top .home{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem}
+.top img{width:28px;height:28px}
+.top nav a{display:inline-block;min-height:44px;line-height:44px;padding:0 .35rem;text-decoration:none}
+.top nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.status{max-width:calc(66ch + 32px);margin:0 auto;padding:0 16px .6rem;font-size:.875rem;color:var(--muted);border-bottom:1px dotted var(--rule)}
+.status b{color:var(--amber-ink);font-weight:400}
+main{max-width:calc(66ch + 32px);margin:0 auto;padding:0 16px 4rem}
+main.wide{max-width:calc(72rem + 32px)}
+h1{font-size:1.5rem;line-height:1.25;font-weight:700;margin:1.6rem 0 .4rem;text-transform:lowercase}
+h2{font-size:1.1rem;line-height:1.3;font-weight:700;margin:2rem 0 .3rem;text-transform:lowercase}
+h3{font-size:.95rem;font-weight:700;margin:1.2rem 0 .2rem}
+p{margin:.6rem 0}
+.lead{font-family:var(--mono);font-weight:700;font-size:.9em}
+.note,.muted{color:var(--muted)}
+.note{font-size:1rem}
+.dinkus{text-align:center;color:var(--muted);margin:2.2rem 0;letter-spacing:.5em}
+section[hidden]{display:none}
+/* Steps: words and a mark. */
+ol.steps{list-style:none;padding:0;margin:1rem 0}
+ol.steps>li{border-top:1px dotted var(--rule);padding:.8rem 0 1rem}
+.st{font:.875rem var(--mono);display:inline-block;min-width:11ch;margin-right:.6rem;color:var(--muted)}
+.st::before{content:"[ ] "}
+.st[data-s=done]::before{content:"[x] "}
+.st[data-s=done]{color:var(--ink)}
+.st[data-s=now]::before{content:"[>] "}
+.st[data-s=now]{color:var(--amber-ink)}
+.st[data-s=wait]::before{content:"[~] "}
+.st[data-s=next]::before{content:"[-] "}
+.st[data-s=bad]::before{content:"[!] "}
+.st[data-s=bad]{color:var(--ink);text-decoration:underline wavy var(--amber-ink)}
+.step-title{font:700 .95rem var(--mono)}
+/* Buttons (BRAND v0.3 §2): text-like by default, one quiet primary per screen (app.js marks it:
+   a thin ink frame, no fill), at least 44 px tall, focus always visible. */
+button{font:400 .9rem var(--mono);min-height:44px;min-width:44px;padding:.5rem .2rem;margin:.3rem 1.2rem .3rem 0;border:0;
+border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:underline dotted var(--muted);
+text-decoration-thickness:1px;text-underline-offset:.3em}
+button:hover{text-decoration:underline solid var(--amber);text-decoration-thickness:2px}
+button.primary{padding:.5rem 1.1rem;border:1px solid var(--ink);text-decoration:none}
+button.primary::after{content:" \203a"}
+button.primary:hover{box-shadow:inset 0 -2px 0 var(--amber)}
+button:disabled{color:var(--muted);text-decoration:none;cursor:not-allowed}
+button:focus-visible{outline:2px dashed var(--amber-ink);outline-offset:3px}
+button.quiet{font-size:.875rem;color:var(--muted);margin:0;padding:0 .35rem}
+.top nav{display:flex;align-items:center;flex-wrap:wrap}
+/* The round trip shows what the visitor does now: a step not reached yet stays visible but
+   greyed, its buttons disabled with the reason under them (the founder could not find "withdraw"
+   while its step hid it); a finished one keeps its title and its results. The pools' steps all
+   stay open. */
+#v-keys ol.steps>li:has(>.st[data-s=todo])>:not(.st,.step-title),
+#v-bridge ol.steps>li:has(>.st[data-s=todo])>:not(.st,.step-title){color:var(--muted)}
+#v-keys ol.steps>li:has(>.st[data-s=done])>p:not(.out,.wait,.err,.addr,.note,#save-done),
+#v-bridge ol.steps>li:has(>.st[data-s=done])>p:not(.out,.wait,.err),
+ol.steps>li:has(>.st[data-s=done]) button:disabled,#k-evm:has(>.st[data-s=done])>:not(.st,.step-title,#who){display:none}
+#v-keys ol.steps>li:has(>.st[data-s=todo]) .step-title,#v-bridge ol.steps>li:has(>.st[data-s=todo]) .step-title{color:var(--muted);font-weight:400}
+/* The first-visit walkthrough: open on a fresh tab, closed once the words are made. */
+details#tour{border:1px dotted var(--rule);border-radius:2px;padding:.2rem .9rem;margin:1rem 0 1.4rem}
+details summary{font:.875rem var(--mono);color:var(--muted);cursor:pointer;min-height:44px;display:flex;align-items:center}
+details[open] summary{color:var(--ink)}
+details summary::before{content:"+";width:1.4ch;color:var(--amber-ink)}
+details[open] summary::before{content:"-"}
+.tour ol{padding-left:1.6rem;margin:.4rem 0}
+.tour li{margin:.2rem 0}
+.tour li::marker{font-family:var(--mono);font-size:.85em;color:var(--amber-ink)}
+.tour .art{display:flex;justify-content:center;margin:.4rem 0 .6rem;overflow:hidden}
+details.more{margin:1.4rem 0}
+.next{margin-top:2rem;font-size:1rem;color:var(--muted)}
+/* Waiting for the chain: a small portal breathes instead of "[~]" (frames by steps(), 2 a second). */
+.st[data-s=wait]::before{content:"(\b7)(:)(\b7)( )";display:inline-block;width:3ch;overflow:hidden;white-space:pre;
+vertical-align:bottom;text-indent:0;margin-right:1ch;color:var(--amber-ink)}
+@media (prefers-reduced-motion:no-preference){.st[data-s=wait]::before{animation:breathe 2s steps(4) infinite}}
+@keyframes breathe{to{text-indent:-12ch}}
+/* W6b, progress you can see: the amber coin in letters moves through the portal one real stage at
+   a time. Every hop is 7 cells, steps(7) in .875 s (8 frames a second), then it is still; the
+   portal breathes (as above) while a stage waits; sparkles twinkle once, 5 frames in 1 s, when it
+   is done. app.js only sets data-at, data-wait, data-done, data-swap and data-cross; the moving is
+   CSS. Paused while the tab is hidden (.away), still under reduced motion (the rule at the end). */
+.trip{--x:0;--y:14;margin:.5rem 0;font-family:var(--mono)}
+.trip p{margin:.15rem 0}
+.trip-art{font-size:.875rem;line-height:1.5;white-space:pre;color:var(--muted);overflow:hidden}
+.trip-track{position:relative;display:inline-block}
+.trip-portal::before{content:"(\b7)(:)(\b7)( )";display:inline-block;width:3ch;overflow:hidden;white-space:pre;vertical-align:bottom;color:var(--amber-ink)}
+.coin{position:absolute;left:0;top:0;width:1ch;background:var(--paper);color:var(--amber-ink);font-weight:700;
+transform:translateX(calc(var(--x) * 1ch));transition:transform .875s steps(7)}
+.coin.b{display:none;transform:translateX(calc(var(--y) * 1ch))}
+.trip[data-swap] .coin.b{display:block}
+.trip[data-at="1"]{--x:7}.trip[data-at="2"]{--x:14}.trip[data-at="3"]{--x:21}.trip[data-at="4"]{--x:28}
+.trip[data-cross]{--y:7}
+.trip[data-done] .coin::after{content:"\b7+*+\b7 ";position:absolute;left:1ch;top:0;width:1ch;overflow:hidden;white-space:pre;text-indent:-6ch;color:var(--amber-ink)}
+.trip-words{font-size:.875rem;color:var(--ink)}
+.trip-time{font-size:.875rem;color:var(--muted);min-height:1.2em}
+@media (prefers-reduced-motion:no-preference){
+  .trip[data-wait] .trip-portal::before{animation:breathe 2s steps(4) infinite}
+  .trip[data-done] .coin::after{text-indent:0;animation:twinkle 1s steps(6) forwards}
+}
+@keyframes twinkle{to{text-indent:-6ch}}
+@media (prefers-reduced-motion:reduce){.trip[data-done] .coin::after{content:"*";text-indent:0}}
+.away .trip *,.away .trip *::before,.away .trip *::after,.away .st::before{animation-play-state:paused!important}
+.why{font-size:.95rem;color:var(--muted);margin:.1rem 0 .4rem}
+input,select,textarea{font:1rem var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:4px;
+padding:.5rem .6rem;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:6rem}
+label.k{display:inline-block;font-size:.875rem;margin:.4rem .6rem .2rem 0}
+/* The words: four columns on a desktop, two on a phone. */
+ol.words{font:1rem/1.9 var(--mono);columns:4;column-gap:1.5rem;padding-left:2.6em;margin:1rem 0}
+ol.words li::marker{color:var(--muted)}
+@media (max-width:40rem){body{font-size:1rem;line-height:1.55}ol.words{columns:2}h1{font-size:1.25rem}.top nav a{padding:0 .25rem}.top nav button.quiet{padding:0 .25rem}}
+.addr{font-size:.9rem;overflow-wrap:anywhere}
+.addr b{font-weight:700}
+/* The viewing key (X2): the key, its QR (always dark on white, as scanners need), three buttons. */
+.vk{border-left:3px solid var(--rule);padding-left:.8rem;margin:1rem 0}
+.vk-qr svg{display:block;width:min(100%,16rem);height:auto;margin:.6rem 0}
+.out{font:.875rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);margin:.4rem 0}
+#bench-out{color:inherit;font-size:.9rem}
+.tab-report{margin:2.5rem auto 1rem;max-width:30rem;border-top:1px solid var(--rule);padding-top:1rem}
+#report-text{max-height:16rem;overflow:auto}
+.err{font-family:var(--mono);font-size:.9rem;border-left:3px solid var(--amber-ink);padding-left:.6rem}
+.wait{font-size:1rem;color:var(--muted)}
+/* Tables: numbers right-aligned in mono; stacked on a phone, never a sideways scroll. */
+table{border-collapse:collapse;width:100%;font-size:.875rem;margin:.6rem 0}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px dotted var(--rule);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:400}
+td.n,th.n{text-align:right;white-space:nowrap}
+caption{text-align:left;color:var(--muted);font-size:.875rem;padding:.2rem 0}
+.sim{font:.875rem var(--mono);border:1px dashed var(--amber-ink);color:var(--amber-ink);padding:0 .3rem;border-radius:3px}
+.tot{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:.8rem 0;font-family:var(--mono)}
+.tot div span{display:block;font-size:.875rem;color:var(--muted)}
+.tot div b{font-size:1.1rem}
+/* The explorer's lookup: one input and its button on one line, wrapping on a phone. */
+.look{margin:.8rem 0}
+.look label.k{display:block}
+.look-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.look-row input{flex:1 1 20rem;min-width:0}
+.look-res{border-left:3px solid var(--rule);padding-left:.8rem;margin:.4rem 0 1.2rem}
+#ex-res-head{font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere;margin:.3rem 0}
+@media (max-width:40rem){
+  table.stack thead{display:none}
+  table.stack tr{display:block;border-bottom:1px dotted var(--rule);padding:.3rem 0}
+  table.stack td{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.1rem 0;text-align:right}
+  table.stack td::before{content:attr(data-h);color:var(--muted);text-align:left;flex:none}
+}
+/* Guided mode, the dapp card (DESIGN-web-app v0.3, the founder's choice of 2026-12-04): a header
+   with the network badge and "connect wallet", one bridge card on a card surface, a step tracker
+   under it and "your activity". The brand's tokens and fonts; --bg, --card and --field are
+   build.py's, from brandkit's colours, with the text floors checked there. States in words and a
+   mark (filled, ring, halo), not colour alone; 44 px targets; no sideways scroll at 390 px. */
+.sr-only,#v-guided .trip-words{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.g{background:var(--bg)}
+body.g .top,body.g .status{max-width:calc(64rem + 32px)}
+body.g .top{justify-content:flex-start;padding-top:.8rem}
+body.g .status{border-bottom:0;text-align:center;padding-bottom:0}
+body.g .top nav{order:3}
+.g-head{display:flex;align-items:center;gap:.5rem;margin-left:auto;flex-wrap:wrap}
+.g-head[hidden]{display:none}
+.badge{display:inline-flex;align-items:center;gap:.45rem;font:.875rem var(--mono);color:var(--ink);background:var(--card);
+border:1px solid var(--rule);border-radius:999px;padding:.3rem .8rem;min-height:36px;white-space:nowrap}
+.badge::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--ink)}
+button.pill{font:700 .875rem var(--mono);min-height:44px;padding:.45rem 1.1rem;margin:0;border:1px solid var(--ink);border-radius:999px;
+background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+button.pill:hover,.g-act button:hover:not(:disabled),#g-panel button.primary:hover,#g-panel [data-wallet]:hover{text-decoration:none;
+box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 55%,transparent)}
+#v-guided:not([hidden]){display:flex;flex-direction:column;align-items:center}
+#v-guided>*{width:100%;max-width:30rem}
+.g-lede{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.5;margin:1.4rem auto 1rem;max-width:34ch}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:1rem 1.1rem 1.2rem;margin:.8rem auto;
+box-shadow:0 1px 2px rgb(0 0 0 / .05),0 10px 30px rgb(0 0 0 / .07)}
+.card[hidden]{display:none}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .7rem}
+.card h2{margin:0;font-size:1rem;line-height:44px}
+.card h2:focus,.card h2:focus-visible{outline:none}
+.card h3{margin:.4rem 0 .1rem;font-size:.9rem}
+.card p{margin:.4rem 0}
+/* out / back: a segmented switch; the one shown is raised, bold and marked with a dot */
+.seg{display:inline-flex;background:var(--field);border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{margin:0;padding:.2rem 1rem;border-radius:999px;text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;gap:.45rem}
+.seg button::after{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid currentColor}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgb(0 0 0 / .14)}
+.seg button[aria-pressed=true]::after{background:currentColor}
+.seg button:disabled{cursor:not-allowed}
+/* the two legs: from and to */
+.leg{background:var(--field);border:1px solid var(--rule);border-radius:16px;padding:.65rem .9rem .7rem}
+.leg:has(input:focus-visible){outline:2px dashed var(--amber-ink);outline-offset:2px}
+.leg-top{display:flex;justify-content:space-between;gap:.6rem;font:.875rem var(--mono);color:var(--muted)}
+.leg-top label{font:inherit;color:inherit;margin:0}
+.leg-top label[hidden]{display:none}
+.chain{text-align:right}
+.leg-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem .6rem;flex-wrap:wrap;margin:.2rem 0}
+.leg-amt{flex:1 1 8rem;min-width:0;font:700 1.55rem/1.25 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.leg-amt input{font:inherit;color:inherit;width:100%;border:0;background:transparent;padding:0;min-height:44px;border-radius:0}
+.leg-amt input:focus-visible{outline:none}
+.leg-amt input[hidden]{display:none}
+.leg-amt input:disabled{color:var(--ink);opacity:1}
+.asset{display:inline-flex;align-items:center;gap:.45rem;flex:none;font:700 .875rem var(--mono);color:var(--ink);background:var(--card);
+border:1px solid var(--rule);border-radius:999px;padding:.25rem .75rem .25rem .3rem}
+.asset img{width:24px;height:24px;display:block}
+.leg-sub{margin:0;font:.875rem/1.4 var(--mono);color:var(--muted)}
+.card .g-arrow{width:2.75rem;height:2.75rem;margin:-.55rem auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+font:700 1rem var(--mono);color:var(--ink);background:var(--field);border:4px solid var(--card);border-radius:12px}
+button.g-arrow{padding:0;min-height:0;cursor:pointer}
+button.g-arrow:hover{color:var(--paper);background:var(--ink)}
+.g-fee{font:.875rem/1.5 var(--mono);color:var(--muted);margin:.7rem .2rem .5rem!important}
+.g-share{font-size:.9rem;line-height:1.5;margin:0 .2rem .5rem!important}
+.g-share.warn{border-left:3px solid var(--amber-ink);padding-left:.6rem}
+/* the main button: filled ink, the one primary on the screen; the others framed */
+.g-act button,#g-panel button.primary,#g-panel [data-wallet]{display:block;width:100%;margin:.3rem 0 0;min-height:56px;border-radius:16px;
+font:700 1rem var(--mono);text-decoration:none;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:.6rem 1rem}
+#g-panel [data-wallet]{min-height:48px;font-size:.9rem}
+.g-act button[hidden]{display:none}
+.g-act button.primary,#g-panel button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.g-act button.primary::after,#g-panel button.primary::after{content:" \203a"}
+.g-act button:disabled{background:var(--field);border-color:var(--rule);color:var(--muted)}
+.g-act button[aria-busy=true]::after{content:" \2026"}
+.g-why{font-size:.95rem;line-height:1.5;color:var(--muted);margin:.6rem .2rem 0!important}
+.g-fix{display:block;margin:.5rem .2rem 0;min-height:44px;max-width:100%;white-space:normal}
+.g-fix[hidden]{display:none}
+.g-status .out,.g-status .wait{margin:.5rem .2rem 0;font-size:.875rem}
+#g-run-slot .err{margin:.6rem 0 0}
+/* each step's own progress lines, only while that step is the one now */
+#v-guided:not([data-step="2"]) #coins-out,#v-guided:not([data-step="3"]) #exit-zec,#v-guided:not([data-step="4"]):not([data-step="5"]) #zweb-out{display:none}
+/* the panel: connect wallet */
+.opt{border-top:1px solid var(--rule);padding:.5rem 0 .7rem}
+.opt[hidden]{display:none}
+.opt>p{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.g-who{white-space:pre-wrap;font:.875rem/1.5 var(--mono);background:var(--field);border-radius:12px;padding:.6rem .8rem;overflow-wrap:anywhere}
+.g-who[hidden]{display:none}
+#g-panel ol.words{columns:3;column-gap:1rem;font-size:.95rem;padding-left:2.4em}
+#g-panel #save-check input{width:100%}
+#g-panel #save-check button,#g-panel #save-show button{margin-right:.6rem}
+/* the step tracker: a mark and a word for each stage */
+.g-trackbox{margin:1rem auto .4rem;text-align:center}
+ol.track{list-style:none;display:flex;align-items:flex-start;padding:0;margin:.4rem 0 .2rem;font:.875rem/1.3 var(--mono)}
+ol.track li{flex:1 1 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+ol.track li::before{content:"";position:absolute;top:calc(.55rem - 1px);right:50%;width:100%;height:2px;background:var(--rule)}
+ol.track li:first-child::before{display:none}
+ol.track li[data-s=done]::before,ol.track li[data-s=now]::before{background:var(--ink)}
+ol.track .dot{position:relative;z-index:1;width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--muted);background:var(--bg)}
+ol.track li[data-s=done],ol.track li[data-s=now]{color:var(--ink)}
+ol.track li[data-s=done] .dot{background:var(--ink);border-color:var(--ink)}
+ol.track li[data-s=now] .dot{border-color:var(--amber-ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 40%,transparent)}
+ol.track li[data-s=now] .tn{font-weight:700}
+@media (prefers-reduced-motion:no-preference){ol.track li[data-s=now] .dot{animation:halo 2s ease-in-out infinite}}
+@keyframes halo{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--amber) 20%,transparent)}}
+.away ol.track .dot{animation-play-state:paused!important}
+#v-guided .trip{margin:0}
+#v-guided .trip-art,#v-guided .trip.g-off{display:none}
+#v-guided .trip-time{text-align:center;font-size:.875rem}
+.g-said{border-left:3px solid var(--amber);padding:.2rem 0 .2rem .8rem;margin:.8rem auto;font-size:.95rem;line-height:1.5}
+/* your activity */
+ul.acts{list-style:none;padding:0;margin:0}
+ul.acts li{display:flex;flex-direction:column;gap:.15rem;padding:.6rem 0;border-top:1px solid var(--rule)}
+ul.acts li:first-child{border-top:0;padding-top:0}
+ul.acts li.empty{color:var(--muted);font-size:.95rem}
+.act-what{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem .6rem;flex-wrap:wrap;font:.875rem var(--mono)}
+.act-sub{font:.875rem var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.chip{font:.875rem var(--mono);border:1px solid var(--rule);border-radius:999px;padding:.05rem .55rem;color:var(--ink);background:var(--field);white-space:nowrap}
+.chip[data-s^=released],.chip[data-s^=lapsed]{white-space:normal;border-radius:10px}
+#g-activity details.more{margin:.6rem 0 0}
+#g-activity #zc-box h2{display:none}
+#v-guided .next{text-align:center;font-size:.875rem;margin-top:1.6rem}
+@media (max-width:40rem){
+  body.g .top{gap:.4rem 1rem}
+  .g-head{order:4;width:100%;margin-left:0;justify-content:space-between}
+  body.g .top nav{margin-left:auto}
+  .card{border-radius:18px;padding:.8rem .8rem 1rem}
+  .leg-amt{font-size:1.35rem}
+  #g-panel ol.words{columns:2}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card{box-shadow:0 1px 2px rgb(0 0 0 / .3),0 10px 30px rgb(0 0 0 / .35)}}
+:root[data-theme=dark] .card{box-shadow:0 1px 2px rgb(0 0 0 / .3),0 10px 30px rgb(0 0 0 / .35)}
+/* What these words hold: one row a place where the words hold something, its value as its read
+   finishes ("reading…" until then), and the action it leads to, greyed with the reason when not
+   available. The same element in both modes; a card on the guided page. */
+.holds{border:1px dotted var(--rule);border-radius:2px;padding:.2rem .9rem .6rem;margin:1.2rem 0}
+.holds[hidden]{display:none}
+.holds h2{margin:.6rem 0 .1rem;font-size:1rem}
+.holds .note{font-size:.875rem;margin:.2rem 0 .4rem}
+ul.holds-list{list-style:none;padding:0;margin:0}
+ul.holds-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .8rem;align-items:baseline;padding:.45rem 0;border-top:1px dotted var(--rule)}
+.h-k{font:.875rem var(--mono);color:var(--muted)}
+.h-v{grid-column:1;font:700 .9rem var(--mono);overflow-wrap:anywhere;white-space:pre-line}
+ul.holds-list li[data-s=reading] .h-v{font-weight:400;color:var(--muted)}
+ul.holds-list li[data-s=off] .h-v{font-weight:400;color:var(--muted)}
+ul.holds-list li[data-s=off] .h-v::before,ul.holds-list li[data-s=later] .h-v::before{content:"[-] "}
+ul.holds-list li[data-s=later] .h-v{font-weight:400;color:var(--muted)}
+.h-go{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0}
+.h-go[hidden]{display:none}
+ul.holds-list .why{grid-column:1 / -1;font-size:.875rem;margin:.1rem 0 0}
+ul.holds-list .why[hidden]{display:none}
+body.g .holds{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:.6rem 1.1rem 1rem;
+box-shadow:0 1px 2px rgb(0 0 0 / .05),0 10px 30px rgb(0 0 0 / .07)}
+body.g .holds h2{line-height:44px;margin:0}
+p.why[hidden]{display:none}
+.yours{font:.875rem var(--mono);border:1px solid var(--ink);padding:0 .3rem;border-radius:3px}
+tr.mine td{background:color-mix(in srgb,var(--amber) 14%,transparent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* The p00ls card (guided): the advanced p00ls view's own fields, laid out as the bridge card's
+   leg; the tab shown picks which lines show (deposit: the EVM balance; send: "send to"). */
+.g-plede{font-size:.9rem;line-height:1.5;color:var(--muted);margin:0 .2rem .6rem!important}
+#g-pcard .asset{padding:.1rem .4rem;max-width:100%}
+#g-pcard .asset select{border:0;background:transparent;color:inherit;font:inherit;min-height:44px;min-width:4.5rem;max-width:10rem;padding:0 .2rem}
+#g-pcard #pmax-line,#g-pdep{margin:.2rem 0 0;font:.875rem/1.4 var(--mono);color:var(--muted)}
+#g-pcard #pmax-line button,#g-pdmax{font-size:.875rem;margin:0 .8rem 0 0;padding:.2rem .3rem}
+#g-pdep[hidden],#g-pdmax[hidden]{display:none}
+#g-pcard[data-tab=deposit] #pmax-line{display:none}
+#g-pcard:not([data-tab=send]) #pto-box,#g-pcard:not([data-tab=send]) #b-ppublic{display:none}
+/* the swap tab: a second leg, what the house's desk quotes back, with the pair's flip arrow */
+#g-pcard:not([data-tab=swap]) #g-pget-box{display:none}
+#g-pcard #g-pquote{overflow-wrap:anywhere;margin-top:.2rem}
+#g-pcard #g-pquote .left{color:var(--ink);font-weight:700}
+#g-pswapwhy[hidden],#g-pt-swap[hidden]{display:none}
+#g-pswapwhy{margin:.1rem .2rem .5rem!important;font-size:.875rem}
+#g-pcard #pto-box,#g-pcard #pcode-box{margin:.7rem .2rem 0}
+#g-pcard #pto-box input,#g-pcard #pcode-box input{width:100%}
+#g-pcard #pcode-box[hidden]{display:none}
+.g-pline{font:.875rem/1.5 var(--mono);border-left:3px solid var(--amber);padding-left:.6rem;margin:.7rem .2rem 0!important;overflow-wrap:anywhere}
+.g-pline[hidden],#g-prun[hidden]{display:none}
+#g-prun{margin:.6rem 0 0}
+#g-pcard h3{margin:1rem 0 .1rem;border-top:1px solid var(--rule);padding-top:.6rem}
+#g-pcard h3[hidden]{display:none}
+#g-pcard #pool-short{font-size:.875rem}
+#g-pcard #pool-short-core button{margin:0 1rem 0 0}
+#g-pcard details.more{margin:.6rem 0 0}
+#g-pcard #pool-reg-box h2{font-size:.9rem;line-height:1.5;margin:.4rem 0}
+#g-pcard #pool-reg-box p{font-size:.9rem;line-height:1.5}
+#g-pcard #pool-out{font-size:.875rem}
+#g-pact{margin-top:.8rem}
+#g-pcard #pool-short-len{font-size:.875rem;line-height:1.4;color:var(--muted)}
+@media (max-width:40rem){#g-pcard .seg{display:flex;width:100%}#g-pcard .seg button{flex:1 1 0;justify-content:center;padding:.2rem .4rem}}
+/* The card grid (#g-grid): one column under 40rem and up to a laptop; two columns of cards on a
+   wide screen, each cell a card (the bridge cell holds its panel, card and tracker). A new card is
+   one more cell; the grid places it, so nothing waits empty for it. */
+#v-guided>.g-grid{max-width:30rem}
+.g-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 1.5rem;align-items:start}
+.g-cell{min-width:0}
+.g-grid>.card{margin:.8rem 0}
+@media (min-width:64rem){
+  body.g main{max-width:calc(64rem + 32px)}
+  #v-guided>.g-grid{max-width:62rem}
+  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}
+  .g-grid>[data-card=bridge]{grid-row:span 2}
+}
+/* The names card: the claim tab shows the label and the invite code, the pay tab the name to look
+   up, the mine tab the table; the advanced view's fields, moved in (SLOTS). */
+#g-ncard:not([data-tab=claim]) #i-nlabel,#g-ncard:not([data-tab=claim]) #g-ncode-slot,#g-ncard:not([data-tab=claim]) #g-nend,
+#g-ncard:not([data-tab=pay]) #i-nlook,#g-ncard[data-tab=mine] #g-nleg,#g-ncard:not([data-tab=mine]) #g-nmine-slot,
+#g-ncard:not([data-tab=claim]) #g-npub-slot{display:none}
+#g-ncard #ncode-box{margin:.7rem .2rem 0}
+#g-ncard #ncode-box input{width:100%}
+#g-ncard #b-npub:not([hidden]){display:block;width:100%;margin:.5rem 0 0;border:1px solid var(--ink);border-radius:16px;min-height:48px;text-decoration:none}
+#g-ncard #names-out{font-size:.875rem}
+#g-ncard #names-mine button{margin:0 .6rem 0 0}
+#names-edit{margin:.8rem 0 0}
+#names-edit input,#names-edit select{width:100%;max-width:100%;box-sizing:border-box}
+#names-edit .ne-act{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 0}
+#names-edit .ne-act button{min-height:44px}
+#ne-now,#ne-title{overflow-wrap:anywhere}
+#names-mine td:last-child{flex-wrap:wrap;justify-content:flex-end;row-gap:.4rem}
+#g-nrun{margin:.6rem 0 0}
+#g-npay[hidden],#g-nrun[hidden]{display:none}
+/* A phone: the card's main button stays in sight at the bottom of the screen while its card is on
+   it (sticky, inside the card), and four tabs make two rows rather than squeeze their marks. */
+@media (max-width:40rem){
+  html:has(body.g){scroll-padding-bottom:6rem}
+  .g-act{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -.8rem;padding:.4rem .8rem max(.5rem,env(safe-area-inset-bottom))}
+  .seg:has(>button:nth-child(4):not([hidden])){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}
+  .seg button{justify-content:center}
+}
+/* The multichain card: the chain and the amount as the p00ls card's leg, picked from the route's lists. */
+#g-mcard .leg{margin:.5rem 0 0}
+#g-mcard .leg-row select{font:700 1.2rem var(--mono);color:var(--ink);background:transparent;border:0;min-height:44px;padding:0 .2rem;max-width:100%}
+#g-mcard .leg-row select#i-mamount{flex:1 1 8rem;min-width:0}
+#g-mcard .asset{padding:.1rem .4rem;max-width:100%}
+#g-mcard .asset select{font-size:1rem;min-width:4.5rem}
+#g-mcard #g-meth{margin:.6rem .2rem 0;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+#g-mcard #g-mact{margin-top:.8rem}
+#g-mcard details.more{margin:.6rem 0 0}
+#g-mcard #g-mlist li{font-size:.875rem;overflow-wrap:anywhere}
+#g-mcard #g-mwaits{font-size:.875rem;line-height:1.5}
+#g-mclaim[hidden],#g-mrun[hidden],#g-mcli[hidden],#g-mform[hidden],#g-mact[hidden],#g-mmore[hidden],#g-mlede[hidden]{display:none}
+#g-mrun{margin:.6rem 0 0}
+#chains-list button{margin:0 .6rem .3rem 0}
+#chains-raw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem}
+/* Not live yet (soon.js; the founder's request of 2026-12-09): config.json's `soon` list greys a feature.
+   BRAND v0.3's disabled state: --muted text, no underline, and a line under it says why; the label
+   ("in development" or "announced") beside it in words, not colour alone. Not pressable: soon.js stops
+   the events, the cursor says so, and nothing lifts it on hover. */
+[data-soon]:not(option){color:var(--muted)}
+button[data-soon],a[data-soon],[data-soon] :is(button,a,input,select,textarea,summary){color:var(--muted)!important;
+text-decoration:none!important;cursor:not-allowed!important;box-shadow:none!important;border-color:var(--rule)!important;background:transparent!important}
+button[data-soon]::after,a[data-soon]::after{content:" · " attr(data-soon);font:400 .875rem var(--mono);white-space:nowrap}
+.soon-tag{font:400 .875rem var(--mono);color:var(--muted);margin-left:.6rem;border:1px dotted var(--muted);border-radius:999px;
+padding:0 .5rem;white-space:nowrap;vertical-align:middle}
+.soon-why{font-size:.95rem;color:var(--muted);margin:.4rem 0}

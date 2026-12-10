@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The web app's policy (DESIGN-web-app §6.1) as a meta tag: our origin only, WASM allowed. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="no-referrer">
+<title>p00rtal SDK test page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>p00rtal SDK in a tab</h1>
+<p class="note">Test page for roadmap C4. Stage: <b>local testing</b>, on a local anvil chain. Unaudited; nothing here holds value. Not the web app.</p>
+<p class="note">The page talks only to its own origin, which forwards JSON-RPC to the local anvil. It stores nothing. The executor, the LP and the faucet are anvil dev accounts (the "house").</p>
+
+<section>
+<h2>1. Connect</h2>
+<div id="wallets"></div>
+<button id="tabkey" type="button">Make a key in this tab</button>
+<p id="who" class="out"></p>
+</section>
+
+<section>
+<h2>2. Entry: sign a ReserveIntent</h2>
+<p class="note">The house LP opens an entry order; you sign a reserve for a part of it; the house sponsor submits <code>reserveWithSig</code>. The ZEC payment is not made here.</p>
+<button id="entry" type="button" disabled>Sign and submit the entry</button>
+<pre id="entry-out" class="out"></pre>
+</section>
+
+<section>
+<h2>3. Exit: sign a permit and an OpenIntent</h2>
+<p class="note">The house faucet gives you test zZEC; you sign a permit and an exit order; the house executor submits <code>permit</code> and <code>openWithSig</code>. You need no ETH.</p>
+<button id="exit" type="button" disabled>Sign and submit the exit</button>
+<pre id="exit-out" class="out"></pre>
+</section>
+
+<p id="status" class="out"></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

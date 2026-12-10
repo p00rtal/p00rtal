@@ -1,0 +1,83 @@
+[package]
+name = "p00r-cli"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "p00r, the visitor's command line (private testnet; unaudited): what the web app does for a visitor, from the SDK alone and with no front end. Slice 1: the 24 words and what they derive, the code-gated faucet, balances. Slice 2: the p00l wallet (balance, deposit, send, withdraw; the STARK proof made here) and the house's swap desk. Slice 3: the Zcash light wallet and the bridge to shielded ZEC (out, back with the Lane P proof made here, cancel, withdraw). Every request goes through Tor to the site's onion (a given SOCKS5h proxy, a local Tor, or, with the default feature `tor`, its own embedded Tor); it never connects directly."
+publish = false
+
+# Standalone, like the other crates. Every crate it links is a local crate the web app's WASM
+# modules are built from (so the command line and the tab derive and sign the same bytes), and
+# every third-party crate in the lockfile is at a version already locked elsewhere in the repo
+# (crates/p00r-sdk-wasm, crates/p00r-zweb, crates/p00r-pool-wasm, crates/p00r-faucet; with the
+# default feature `tor`, Arti and tokio as crates/p00r-worker locks them). No new third-party
+# crate (check-lock.py).
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "p00r"
+path = "src/main.rs"
+
+[features]
+# The embedded Tor (the SDK's `tor`: Arti 0.48, the worker's pinned versions): with no --proxy,
+# no P00R_PROXY and no Tor answering on 127.0.0.1:9050 or 9150, p00r starts its own Tor, so a
+# tester installs nothing else. `--no-default-features` builds the small proxy-only p00r.
+default = ["tor"]
+tor = ["p00r-sdk/tor"]
+
+[dependencies]
+# The tab's seed words, EVM key and faucet client (seed.rs, faucet.rs), linked natively.
+p00r-sdk-wasm = { path = "../p00r-sdk-wasm" }
+# With `net`: the transport and the site's config and relay (src/transport.rs and src/site.rs
+# re-export them; moved into the SDK 2026-12-09 so an integrator's program shares them).
+p00r-sdk = { path = "../p00r-sdk", features = ["net"] }
+# The faucet's wire protocol (proto, client bounds); client only, no server, no Zcash payout code.
+p00r-faucet = { path = "../p00r-faucet", default-features = false }
+# The tab's Zcash wallet keys: ZIP 32 account 0 of the seed, its unified address and viewing keys.
+p00r-zweb = { path = "../p00r-zweb" }
+# The tab's p00l wallet: keys, the full (version 4) and short (version 5) p00l address, the scan,
+# note encryption and the STARK proof of a transfer or a withdrawal, linked natively.
+p00r-pool-wasm = { path = "../p00r-pool-wasm" }
+# Proofs for configuration P2 (the split p00l's verifier, PoolStarkVerifierP2): the same feature
+# the house's `pool-house` and the tab's P2 module are built with. No new crate.
+p00r-pool-stark = { path = "../p00r-pool-stark", features = ["params-p2"] }
+# The transport: ureq's blocking client through a SOCKS5h proxy (as p00r-faucet locks it).
+ureq = { version = "=3.5.2", default-features = false, features = ["socks-proxy"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+# Entropy for new words (the OS's), as the faucet crate locks it.
+getrandom = { version = "=0.2.17", default-features = false, features = ["std"] }
+# Wipes the words, the seed and the replies that carry them (already in the lockfile, via k256).
+zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
+# Echo off while the words are typed; the owner of the words file.
+libc = "=0.2.191"
+# The checksum of the saved read point (cache.rs), as p00r-sdk locks it.
+sha2 = { version = "=0.10.9", default-features = false }
+# Slice 3: the intents sealed to the executor's published hybrid key (X25519 + ML-KEM-768), as
+# the tab's `sdk.sealFor` seals them, and the bridge back's record sealed to a key from the
+# words. Local crate; already linked through p00r-sdk-wasm.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+# Slice 3: the RNG the Zcash builder and the Lane P prover take (rand 0.10 with the OS's
+# entropy), the version and features p00r-zweb already locks.
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng", "sys_rng"] }
+
+[dev-dependencies]
+# The faucet's own service with mock payout backends: the end-to-end test claims against it,
+# through a SOCKS5 stand-in, with no network.
+p00r-faucet = { path = "../p00r-faucet", default-features = false, features = ["server"] }
+tiny_http = { version = "=0.12.0", default-features = false }
+# tests/bridge.rs: the stand-in light server's tree states (the zcashd serialization the scan
+# reads) and the watchers' Lane P verifier. The versions p00r-zweb locks: no new crate.
+zcash_primitives = { version = "=0.31.1", default-features = false, features = ["std"] }
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"] }
+p00r-payment-circuit = { path = "../p00r-payment-circuit", default-features = false }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

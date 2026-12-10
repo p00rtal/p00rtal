@@ -1,0 +1,42 @@
+[package]
+name = "p00r-lanez"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal Lane Z: the SP1 payment guest's statement (Ironwood note in the checkpointed tree, rseed-derived binding, memo, receiver, payment tag) and its ABI public values"
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists. The same code runs natively (tests,
+# watchers) and inside the SP1 guest (`guest/`, riscv64im-succinct-zkvm-elf); the host that runs
+# the guest in SP1 execute mode is `host/`. Every crate below is already in p00r-memo's lockfile
+# at the same version, so the statement adds no new third-party code to the guest.
+[workspace]
+
+[features]
+default = []
+# Test vectors: real Ironwood outputs from orchard's own bundle builder (the sim wallet's code
+# path), with the payer-chosen rseed spliced in, plus a note-commitment tree around them.
+vectors = ["dep:rand", "dep:incrementalmerkletree"]
+
+[dependencies]
+# `unstable-voting-circuits` adds no crates; it makes `RandomSeed::psi`, `Address::g_d` and
+# `pk_d` public (the tag hashes ψ; the receiver leaf hashes g_d and pk_d), as in p00r-memo.
+orchard = { version = "=0.16.0", default-features = false, features = ["std", "unstable-voting-circuits"] }
+p00r-memo = { path = "../p00r-memo" }
+halo2_poseidon = { version = "=0.2.0", default-features = false }
+pasta_curves = { version = "=0.6.3", default-features = false }
+ff = { version = "=0.14.0", default-features = false }
+group = { version = "=0.14.0", default-features = false }
+blake2b_simd = { version = "=1.0.5", default-features = false }
+rand = { version = "=0.10.4", default-features = false, features = ["std", "std_rng"], optional = true }
+incrementalmerkletree = { version = "=0.9.0", default-features = false, features = ["legacy-api"], optional = true }
+
+[dev-dependencies]
+# Golden cross-checks against the Lane P circuit's native helpers and the burn address (local
+# crate; every crate it adds is already in its own lockfile).
+p00r-payment-circuit = { path = "../p00r-payment-circuit", default-features = false }
+# Decrypting a burn with its public FVK in a test (already a dependency of p00r-memo).
+zcash_note_encryption = { version = "=0.5.1", default-features = false, features = ["alloc"] }
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,61 @@
+{
+ "what": "The multichain p00ls pilot as deployed: a copy of the address JSONs in an internal record (written by the deploy script into infra/multichain-pilot/state/addresses-<chain>.json); tests/mc.rs checks this copy against the record. Stage: private testnet; test assets with no value; a stand-in verifier (operator-only spends).",
+ "record": "an internal record",
+ "chains": {
+  "11155111": {
+   "EntrySwitch": "0x296c2943374f7deBc905d1BCcC8569cB43c376F7",
+   "P00lHubL1": "0x56CB99c87F4E3912a75494EAAF8EF38425AF5Bcc",
+   "PilotWorkRoot": "0x5f975Adcaa7e2c69E25f83c1D0F5BA3CDD0507EF",
+   "assetIds": [],
+   "chainId": 11155111,
+   "hasP00l": false,
+   "homeChainId": 84532,
+   "operator": "0x55B86fc4B35242d4261338fD98Bc80A9233a8153",
+   "commit": "61aba654c45cca9ad54d4495d0b528e6a42bcca7"
+  },
+  "84532": {
+   "EntrySwitch": "0x296c2943374f7deBc905d1BCcC8569cB43c376F7",
+   "P00lHubL1": "0x56CB99c87F4E3912a75494EAAF8EF38425AF5Bcc",
+   "P00lInbox": "0x0b57D82eEbC71B7D48218a357bAEC8ad8Fb4351c",
+   "P00lOutbox": "0x08C56F7D17385c87Af12BDb964673F9d8720FB3A",
+   "PilotSplitVerifier": "0x4f29E9667C8d5638794aA100f25F0561F4B7122d",
+   "Poseidon2BB24Hasher": "0xD2CAB4490eE838e6Bc17f851CdB2C17b02912AAc",
+   "PrivatePoolV2X": "0x2cfD95F4EA4C4b2d46Ad7CA19C8A0dc1cBE9a347",
+   "assetIds": [
+    409270875,
+    624253848,
+    1862900339
+   ],
+   "chainId": 84532,
+   "hasP00l": true,
+   "homeChainId": 84532,
+   "mUSD": "0xF4fEbf9F473e3807C437548B0e75fdb21F0698BB",
+   "mBTC": "0x153912DE1f4706aEdCb46281c43917Cfd9CEe434",
+   "mETH": "0xc0D6629f4180c01fC02F659342029C77A981E0F1",
+   "operator": "0x55B86fc4B35242d4261338fD98Bc80A9233a8153",
+   "commit": "61aba654c45cca9ad54d4495d0b528e6a42bcca7"
+  },
+  "421614": {
+   "EntrySwitch": "0x296c2943374f7deBc905d1BCcC8569cB43c376F7",
+   "P00lHubL1": "0x56CB99c87F4E3912a75494EAAF8EF38425AF5Bcc",
+   "P00lInbox": "0x0b57D82eEbC71B7D48218a357bAEC8ad8Fb4351c",
+   "P00lOutbox": "0x08C56F7D17385c87Af12BDb964673F9d8720FB3A",
+   "PilotSplitVerifier": "0x4f29E9667C8d5638794aA100f25F0561F4B7122d",
+   "Poseidon2BB24Hasher": "0xD2CAB4490eE838e6Bc17f851CdB2C17b02912AAc",
+   "PrivatePoolV2X": "0x2cfD95F4EA4C4b2d46Ad7CA19C8A0dc1cBE9a347",
+   "assetIds": [
+    844383,
+    1083199855,
+    1678356278
+   ],
+   "chainId": 421614,
+   "hasP00l": true,
+   "homeChainId": 84532,
+   "mUSD": "0xF4fEbf9F473e3807C437548B0e75fdb21F0698BB",
+   "mBTC": "0x153912DE1f4706aEdCb46281c43917Cfd9CEe434",
+   "mETH": "0xc0D6629f4180c01fC02F659342029C77A981E0F1",
+   "operator": "0x55B86fc4B35242d4261338fD98Bc80A9233a8153",
+   "commit": "61aba654c45cca9ad54d4495d0b528e6a42bcca7"
+  }
+ }
+}

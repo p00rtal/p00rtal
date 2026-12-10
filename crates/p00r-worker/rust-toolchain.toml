@@ -1,0 +1,7 @@
+# Pinned compiler for every p00r-worker build: the sim, phones and release artifacts
+# (an internal record). Rust 1.99.1 was released on 2026-10-15. Bump it deliberately, in one
+# commit, at least 7 days after a release (an internal record), together with the
+# builder images in scripts/release/.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"

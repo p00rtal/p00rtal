@@ -1,0 +1,13 @@
+[package]
+name = "audit-front"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+alloy-primitives = { version = "1.7", features = ["rand", "serde"] }
+serde_json = "1"
+anyhow = "1"
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa", "std"] }

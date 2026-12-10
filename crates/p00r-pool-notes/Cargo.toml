@@ -1,0 +1,61 @@
+[package]
+name = "p00r-pool-notes"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal private pool note encryption v2 (local testing): keys from the 24-word seed (ZIP 32 registered path), hybrid X25519 + ML-KEM-768 with a BLAKE2b combiner, ChaCha20-Poly1305 in-band note encryption (ZIP 212 style), trial-decryption scanning and restore"
+publish = false
+
+# Standalone until the p00rtal Cargo workspace exists.
+[workspace]
+
+[features]
+default = []
+# The scan bench's curve comparison only (k256, the EVM signer's curve; Baby Jubjub over BN254).
+compare-curves = ["dep:k256", "dep:ark-ed-on-bn254", "dep:ark-ec", "dep:ark-serialize"]
+
+[dependencies]
+p00r-pool-circuit = { path = "../p00r-pool-circuit", default-features = false }
+ark-bn254 = { version = "=0.5.0", default-features = false, features = ["curve"] }
+ark-ff = { version = "=0.5.0", default-features = false, features = ["asm"] }
+ark-std = { version = "=0.5.0", default-features = false, features = ["std", "getrandom"] }
+ark-groth16 = { version = "=0.5.0", default-features = false }
+# Key agreement: X25519 (RFC 7748). The same versions Arti (tor-llcrypto) already puts in the
+# worker's lockfile. Only the byte function `x25519` is used.
+x25519-dalek = { version = "=3.0.0", default-features = false }
+# KEM: ML-KEM-768 (FIPS 203) for note encryption v2's hybrid key (PQ1): libcrux's formally
+# verified implementation (hax), the version RESEARCH-post-quantum §1.1 measured. No `rand` and no
+# `std`: every random byte comes from the note's rseed or the wallet's seed.
+libcrux-ml-kem = { version = "=0.0.10", default-features = false, features = ["mlkem768"] }
+# The hybrid KEM's encapsulation and the X-Wing-style combiner, shared with the sealed box of
+# claim kits and dispute openings (PQ4). Local crate; its lockfile is a subset of this one.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+# AEAD: the version zcash_note_encryption 0.5.1 uses (the zcb wallet stack and p00r-signup).
+chacha20poly1305 = { version = "=0.11.0", default-features = false }
+# KDF and PRF^expand: personalised BLAKE2b, as Zcash's KDF^Orchard and ZIP 32 (zip32 uses it).
+blake2b_simd = { version = "=1.0.5", default-features = false }
+# The pool key tree: ZIP 32 registered key derivation (the zcb stack's version).
+zip32 = { version = "=0.3.0", default-features = false }
+# The 24 words: the BIP39 parser the Zcash and EVM wallet code already use (RESEARCH-wallet §2.6).
+bip0039 = { version = "=0.14.2", default-features = false, features = ["std"] }
+# The address's text form (bech32m; zip32 already depends on it).
+bech32 = { version = "=0.11.1", default-features = false, features = ["alloc"] }
+# compare-curves only.
+k256 = { version = "=0.13.4", default-features = false, features = ["arithmetic"], optional = true }
+ark-ed-on-bn254 = { version = "=0.5.0", default-features = false, optional = true }
+ark-ec = { version = "=0.5.0", default-features = false, optional = true }
+ark-serialize = { version = "=0.5.0", default-features = false, optional = true }
+
+[dev-dependencies]
+# tests/mlkem_fips203.rs only: SHA3 and SHAKE from another implementation (RustCrypto), to check
+# libcrux's key layout, shared secret and implicit rejection against FIPS 203's formulas. The
+# version p00r-pool-h2kzg already locks.
+sha3 = { version = "=0.10.9", default-features = false }
+
+[profile.release]
+debug = false
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 3

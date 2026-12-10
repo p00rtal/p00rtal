@@ -1,0 +1,37 @@
+{
+  "about": "Findings of scripts/check-no-ip-logging.py that were reviewed. status open: a real gap whose fix is outside scripts/ (roadmap BD1, BD1a note); accepted: not a record of anyone. An entry matches a finding of `rule` in `file` on a line containing `line_has`; an entry that matches nothing is itself a finding.",
+  "reviewed": [
+    {
+      "file": "tools/econ/messaging.py",
+      "rule": "join-guard",
+      "line_has": "paid_j = ",
+      "status": "accepted",
+      "why": "a message-size model: random bytes shaped like a paid-book record, measured and thrown away, never written",
+      "since": "2026-12-01"
+    },
+    {
+      "file": "crates/p00r-cli/src/escrow.rs",
+      "rule": "join-guard",
+      "line_has": "assert_eq!(d, r#\"{\"fillId\":\"7\"",
+      "status": "accepted",
+      "why": "a unit test's expected string of the payer's dispute record (app.js `dispute`), a protocol message the visitor seals to the house executor in a claim kit; test values, never written or collected",
+      "since": "2026-12-07"
+    },
+    {
+      "file": "crates/p00r-cli/src/escrow.rs",
+      "rule": "join-guard",
+      "line_has": "assert_eq!(rec, r#\"{\"fillId\":\"7\"",
+      "status": "accepted",
+      "why": "a unit test's expected string of the front offer's v2 record (app.js `frontRecord`), a protocol message sealed to the house executor; test values, never written or collected",
+      "since": "2026-12-07"
+    },
+    {
+      "file": "crates/p00r-cli/src/bridge.rs",
+      "rule": "join-guard",
+      "line_has": "let v = json!({\"fillId\": \"7\", \"pay\": {\"opening\": \"secret-opening\"}});",
+      "status": "accepted",
+      "why": "a unit test of the visitor's own bridge-back record, which p00r keeps on the visitor's machine sealed to a key from the words (0600) and removes when the bridge back ends; no project dataset, nothing collected",
+      "since": "2026-12-07"
+    }
+  ]
+}

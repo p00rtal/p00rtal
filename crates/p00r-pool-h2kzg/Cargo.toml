@@ -1,0 +1,34 @@
+[package]
+name = "p00r-pool-h2kzg"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal local-testing benchmark: private-pool join-split in Halo2-KZG (BN254, SHPLONK) with an EVM verifier"
+publish = false
+
+# Standalone benchmark crate, not part of any workspace.
+[workspace]
+
+[features]
+default = []
+# x86_64 assembly field arithmetic in halo2curves (not available on ARM phones).
+asm = ["halo2-base/asm"]
+
+[dependencies]
+# Axiom halo2-base: virtual-region builder, range chip and the Poseidon spec (T=3, RATE=2, R_F=8, R_P=57).
+# `display` is off so the bench's stdout stays pure JSON. jemalloc is the SDK's default allocator.
+halo2-base = { version = "=0.5.6", default-features = false, features = ["jemallocator"] }
+# EVM verifier generation (Yul/Solidity via EvmLoader) and the in-process revm executor.
+snark-verifier-sdk = { version = "=0.2.8", default-features = false, features = ["loader_evm", "loader_halo2", "revm"] }
+rand = { version = "=0.8.5" }
+rand_chacha = { version = "=0.3.1" }
+rayon = { version = "=1.12.0" }
+
+[profile.release]
+debug = false
+lto = "thin"
+codegen-units = 1
+
+# Optimized dependencies keep `cargo test` (MockProver + one real proof) fast in debug builds.
+[profile.dev.package."*"]
+opt-level = 3

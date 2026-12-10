@@ -1,0 +1,161 @@
+{
+  "about": "Aggregates behind the figures of the public black paper and the landing page. Every value cites the repository record it is copied from (file:line, or file#row for tables whose rows move, and section). Nothing here is new: tools/figures/build.py draws these numbers and nothing else. Every economic number is from fees only. Stage: local testing.",
+  "version": "2026-12-08",
+  "figures": {
+    "gates": {
+      "title": "Stage gates passed, by stage",
+      "kind": "measured (counted on main)",
+      "date": "2026-12-08",
+      "stage": "private testnet",
+      "caption": "Checks passed at each stage, counted on main's current code: a pass whose code has changed since counts again only after a re-run. A stage ends when its checks pass, not on a date",
+      "rows": [
+        {"label": "local testing", "passed": 8, "total": 38, "src": "an internal record#| local | (Count)"},
+        {"label": "LAN testing (run on the private testnet)", "passed": 2, "total": 11, "src": "an internal record#| LAN | (Count)"},
+        {"label": "private testnet", "passed": 7, "total": 21, "src": "an internal record#| private testnet | (Count)"},
+        {"label": "invite-only beta", "passed": 1, "total": 13, "src": "an internal record#| invite-only beta | (Count)"},
+        {"label": "public testnet", "passed": 2, "total": 23, "src": "an internal record#| public testnet | (Count)"},
+        {"label": "mainnet", "passed": 0, "total": 10, "src": "an internal record#| mainnet | (Count)"}
+      ],
+      "extra": [
+        {"label": "proof of concept", "passed": 13, "total": 53, "src": "an internal record#| the demo (gates marked demo) | (Count, the demo)"},
+        {"label": "post-quantum", "passed": 7, "total": 15, "src": "an internal record#| post-quantum: all | (section 7, post-quantum: all)"}
+      ]
+    },
+    "notes": {
+      "title": "What the post-quantum note costs",
+      "kind": "measured",
+      "date": "2026-12-03",
+      "caption": "One p00l note output before and after the hybrid key exchange: bytes on chain, and the time to check whether an output is yours (one PC core)",
+      "panels": [
+        {
+          "label": "bytes per output (no memo)",
+          "unit": "B",
+          "rows": [
+            {"label": "X25519", "value": 97, "src": "an internal record:46 (section 2, output ciphertext, no memo, v1)"},
+            {"label": "X25519 + ML-KEM-768", "value": 1185, "src": "an internal record:46 (section 2, output ciphertext, no memo, v2)"}
+          ]
+        },
+        {
+          "label": "microseconds to scan one output",
+          "unit": "us",
+          "rows": [
+            {"label": "X25519", "value": 94.4, "src": "an internal record:88 (section 4, scanning a log, per output, v1)"},
+            {"label": "X25519 + ML-KEM-768", "value": 147.4, "src": "an internal record:88 (section 4, scanning a log, per output, v2)"}
+          ]
+        }
+      ]
+    },
+    "kems": {
+      "title": "Bytes per note output, by post-quantum key exchange",
+      "kind": "sourced + measured",
+      "date": "2026-12-06",
+      "caption": "Each option combined with X25519, as ours is. Classic McEliece is left out of the plot: only 193 B an output, but a 261,185-byte address",
+      "rows": [
+        {"label": "X25519 only", "value": 97, "src": "an internal record@5d33a850:40,48 (kem: X25519 only (v1))"},
+        {"label": "X25519 + ML-KEM-768 (ours)", "value": 1185, "src": "an internal record@5d33a850:100,108 (kem: ML-KEM-768 (ours))"},
+        {"label": "X25519 + ML-KEM-1024", "value": 1665, "src": "an internal record@5d33a850:130,138 (kem: ML-KEM-1024)"},
+        {"label": "X25519 + HQC-128", "value": 4530, "src": "an internal record@5d33a850:160,168 (kem: HQC-128)"},
+        {"label": "X25519 + eFrodoKEM-640", "value": 9817, "src": "an internal record@5d33a850:310,318 (kem: eFrodoKEM-640)"}
+      ],
+      "left_out": [
+        {"label": "Classic McEliece (mceliece348864)", "output_bytes": 193, "address_bytes": 261185,
+         "src": "an internal record@5d33a850:400,408,418 (kem: mceliece348864)"}
+      ]
+    },
+    "soundness": {
+      "title": "Soundness of the p00l proofs, in bits",
+      "kind": "modelled (computed from the proof parameters)",
+      "date": "2026-12-05",
+      "caption": "The same parameters (blowup 16, 21 queries, 16 grinding bits) read three ways. 100 provable bits are needed before any real value",
+      "target": {"label": "needed before real value", "value": 100, "src": "an internal record:60 (section 1.2, the pool's proofs)"},
+      "rows": [
+        {"label": "usual conjecture", "value": 100, "src": "an internal record:27 (section 1, security parameters)"},
+        {"label": "proven, Johnson bound", "value": 53.3, "src": "an internal record:27 (section 1, security parameters)"},
+        {"label": "proven, unique decoding", "value": 35.2, "src": "an internal record:27 (section 1, security parameters)"}
+      ]
+    },
+    "proofcost": {
+      "title": "A private transfer's proof and price, through the gas savings",
+      "kind": "measured gas and bytes; price modelled at the gas and ETH prices of 2026-12-03 (ETH $1,615.48)",
+      "date": "2026-12-05",
+      "caption": "Each saving changes the proof's format or the verifier, not its security parameters. Mean proof over random query draws",
+      "steps": [
+        {"label": "first build", "proof_bytes": 103433, "base_usd": 0.2145, "arb_usd": 0.808,
+         "src": "an internal record:61,71 (section 2, per transfer, forge)"},
+        {"label": "packed arithmetic", "proof_bytes": 103433, "base_usd": 0.2002, "arb_usd": 0.764,
+         "src": "an internal record:87,117 (before H: proof size, and the transfer receipt after savings A and B)"},
+        {"label": "Merkle multi-proofs", "proof_bytes": 73134, "base_usd": 0.1640, "arb_usd": 0.611,
+         "src": "an internal record:88,118 (saving H, mean proof)"},
+        {"label": "fewer openings", "proof_bytes": 68686, "base_usd": 0.1530, "arb_usd": 0.571,
+         "src": "an internal record:23,201 (savings F and D, mean proof)"}
+      ]
+    },
+    "differential": {
+      "title": "On-chain verifier against an independent one",
+      "kind": "measured",
+      "date": "2026-12-05",
+      "caption": "Every case gives the same bytes to the Solidity verifier and to a Rust verifier. Each run followed a change to the proof format or the verifier",
+      "rows": [
+        {"label": "first run", "cases": 3483, "disagreements": 0, "mutations_accepted": 0,
+         "src": "an internal record:15-16 (section 1)"},
+        {"label": "after multi-proofs", "cases": 3997, "disagreements": 0, "mutations_accepted": 0,
+         "src": "an internal record:26 (section 1)"},
+        {"label": "after fewer openings", "cases": 4309, "disagreements": 0, "mutations_accepted": 0,
+         "src": "an internal record:29,235 (sections 1 and 7)"}
+      ]
+    },
+    "signatures": {
+      "title": "Signature schemes on the EVM: verify gas and size",
+      "kind": "measured (ECDSA, WOTS+, XMSS-style); sourced (ML-DSA-44)",
+      "date": "2026-12-05",
+      "caption": "Why account signatures wait: each post-quantum option here costs 31 to 139 times ECDSA's gas and 33 to 43 times its bytes. Such a signature protects only what a contract enforces with no classical path to the same value; a p00l spend already needs none, as its proof shows a hash-based key. It protects neither funds an ECDSA account controls nor consensus",
+      "panels": [
+        {
+          "label": "gas to verify one signature",
+          "unit": "gas",
+          "rows": [
+            {"label": "ECDSA (today)", "value": 8793, "src": "an internal record:470 (section 7.2)"},
+            {"label": "WOTS+, one-time", "value": 271332, "src": "an internal record:471 (section 7.2)"},
+            {"label": "XMSS-style, stateful", "value": 281824, "src": "an internal record:472 (section 7.2)"},
+            {"label": "ML-DSA-44", "value": 1226311, "src": "an internal record:473 (section 7.2)"}
+          ]
+        },
+        {
+          "label": "signature bytes",
+          "unit": "B",
+          "rows": [
+            {"label": "ECDSA (today)", "value": 65, "src": "an internal record:470 (section 7.2)"},
+            {"label": "WOTS+, one-time", "value": 2144, "src": "an internal record:471 (section 7.2)"},
+            {"label": "XMSS-style, stateful", "value": 2784, "src": "an internal record:472 (section 7.2)"},
+            {"label": "ML-DSA-44", "value": 2420, "src": "an internal record:473 (section 7.2)"}
+          ]
+        }
+      ]
+    },
+    "rehearsal": {
+      "title": "The six-hour rehearsal",
+      "kind": "measured",
+      "date": "2026-12-05",
+      "caption": "A six-hour run of the whole bridge in containers on one PC, on our Zcash test chain and a local EVM chain, closed to the network",
+      "tiles": [
+        {"label": "hours run", "value": "6.02", "src": "an internal record#| L-28 | (L-28)"},
+        {"label": "safety faults (4 counters)", "value": "0", "src": "an internal record#| L-28 | (L-28: forged checkpoints finalized, honest checkpoints slashed, false claims settled, honest fills slashed)"},
+        {"label": "honest fills settled", "value": "56", "src": "an internal record#| L-28 | (L-28: 56 honest fills settled, 72 offers)"},
+        {"label": "false claims or replays settled", "value": "0", "src": "an internal record#| L-28 | (L-28: false claims settled 0, replays settled 0)"},
+        {"label": "IP addresses in 63,571 log lines", "value": "0", "src": "an internal record#| L-28 | (L-28: log probe)"}
+      ]
+    },
+    "speedrun": {
+      "title": "The whole proof of concept in a browser tab",
+      "kind": "measured",
+      "date": "2026-12-04",
+      "caption": "Keys, faucet, bridge out, bridge back, a p00l deposit, transfer and withdrawal, and a swap, timed end to end in three fresh tabs on a local chain at our chain's block time",
+      "limit": {"label": "gate: 5 minutes", "value": 300, "src": "an internal record#| L-29 | (L-29)"},
+      "runs": [
+        {"label": "run 1", "seconds": 160.0, "src": "an internal record#| L-29 | (L-29, re-pass on the hash-based p00l)"},
+        {"label": "run 2", "seconds": 168.3, "src": "an internal record#| L-29 | (L-29, re-pass on the hash-based p00l)"},
+        {"label": "run 3", "seconds": 168.4, "src": "an internal record#| L-29 | (L-29, re-pass on the hash-based p00l)"}
+      ]
+    }
+  }
+}

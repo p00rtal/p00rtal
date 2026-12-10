@@ -1,0 +1,62 @@
+{
+  "about": "Made by gen_vectors.py from contracts/src (no Rust). Local testing; inputs are fixed fixtures.",
+  "chainId": 84532,
+  "commitment": "0x2763a5b92a0d8a435532d0978f8b08483865e94bfd5d0cbb21316c5c7194ac5a",
+  "digests": {
+    "claim": "0xa59d6a88a79a074ed4a365effc3d69efb0d50addb598dae5352843514d005b48",
+    "front": "0x0be2667c8415ac967b98c57d544752f2be18668ccb0d287ef524724f0fa2ae2d",
+    "open": "0xda83dae0413c1312b21759064b9647c3c252f11135c7b4ef799dfde293f8fd71",
+    "orderId": "0xb98ff74330ef8327850091ed1c847948b35199c291fccb939988f183cad48459",
+    "permitTestToken": "0xc2bd0fb23b141d8c6b679e713198f02d4fa618e41eef829e6c6afe17f50c88ce",
+    "permitZzec": "0xd887cd7adca9868f07338eff1c67f45ad0567acaf2dc2ed96ba053e172cc1f4f",
+    "register": "0xb7b6458cf9172705684983cf1a939108f2a736a9a189cdcb4b77b20db956d360",
+    "releaseUnserved": "0x82989ec529471f2f4b0d70badceaec0a7a06c678dc7879ebb240afae4834faf0",
+    "reserve": "0xb564794835add4803b82b0a844ff9fbd73edc0ae528a036c0681495193659eea",
+    "withdraw": "0xdd04197966f5baa53675f0bd2cadc946c433527ce693bc098eead4d3f9cfa44b"
+  },
+  "domains": {
+    "escrow": [
+      "p00rtal-escrow",
+      "0.0.11"
+    ],
+    "registry": [
+      "p00rtal-tester-registry",
+      "1"
+    ],
+    "testToken": [
+      "Test zZEC (unbacked testnet)",
+      "1"
+    ],
+    "zzec": [
+      "zZEC",
+      "1"
+    ]
+  },
+  "referral": {
+    "code": "p00r-000102030405060708090a0b0c0d0e0f",
+    "hash": "0x1b141816db966023346c62351edcaeb8d58cea34ae359baa048948a01c06abe8"
+  },
+  "separators": {
+    "escrow": "0xffbeffce3c62feb9a61c0d3b28e55bca08e88c966b6f8bbdf5a6b2121bd95012",
+    "registry": "0xe49f981693e237b792907057be84973d2d6bf4d0ea83b07daf51a2266f3caf99",
+    "testToken": "0x9150d4f550888cd58166b0a8b7fea9de7679c22a069b0152b6a0721e6ee9b9d8",
+    "zzec": "0x0f82eaf313a8a05b6dceb0a868b916f70ad8fbf4023c8bfad0ecf9619a5da4e3"
+  },
+  "signature": {
+    "address": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+    "digest": "open",
+    "keyByte": 17,
+    "sig": "0x8a29c2c5c911775b103eb1eec6a52f9fa78337847ead10cd3666cfd1654d334e5d405948715866296aba24f18ef525372390126588c85209365d3b48c19f46481c"
+  },
+  "types": {
+    "ClaimIntent": "ClaimIntent(uint256 fillId,uint64 checkpointId,uint8 lane,bytes32 paymentTag,bytes32 dataHash,uint256 maxFee,address executor,uint256 nonce,uint256 deadline,uint64 openAfter,address integrator,uint16 integratorBps,uint8 ethZatRung)",
+    "Front": "Front(uint256 fillId,address holder,address fronter,address asset,uint256 minOut,uint256 nonce,uint256 deadline)",
+    "OpenIntent": "OpenIntent(Order order,PremiumSchedule premium,uint256 maxFee,address executor,uint256 nonce,uint256 deadline,uint64 openAfter,address integrator,uint16 integratorBps,uint8 ethZatRung)Order(uint8 direction,address locker,address taker,uint256 amount,uint256 minFill,bytes32 recvRoot,uint64 expiry,uint256 nonce,address agent)PremiumSchedule(uint16 startBps,uint16 endBps,uint32 duration)",
+    "Order": "Order(uint8 direction,address locker,address taker,uint256 amount,uint256 minFill,bytes32 recvRoot,uint64 expiry,uint256 nonce,address agent)",
+    "Permit": "Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)",
+    "Register": "Register(address workerKey,bytes32 claimCommitment,uint64 nonce,uint64 deadline)",
+    "ReleaseUnserved": "ReleaseUnserved(uint256 fillId,uint256 nonce,uint256 deadline)",
+    "ReserveIntent": "ReserveIntent(bytes32 orderId,uint256 amount,address beneficiary,uint16 premiumBps,uint256 maxFee,address executor,uint256 nonce,uint256 deadline,uint64 openAfter,address integrator,uint16 integratorBps,uint8 ethZatRung)",
+    "WithdrawIntent": "WithdrawIntent(address owner,address to,uint256 amount,uint256 maxFee,address executor,uint256 nonce,uint256 deadline,uint64 openAfter,address integrator,uint16 integratorBps,uint8 ethZatRung)"
+  }
+}

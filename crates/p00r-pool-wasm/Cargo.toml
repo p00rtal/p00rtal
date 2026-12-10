@@ -1,0 +1,45 @@
+[package]
+name = "p00r-pool-wasm"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The mini SDK's private pool module (roadmap C2, PQ13; local testing, unaudited): pool keys from the visitor's seed, note encryption v2 (X25519 + ML-KEM-768) carrying the hash-based pool's notes, the scan of PrivatePoolV2's events, the Merkle path and the blinded STARK proof of a transfer or a withdrawal (p00r-pool-stark on PQ9's p00r-stark) with its calldata. Native library and wasm32 binding (loaded lazily, in a Web Worker). No I/O: the page reads the chain and sends."
+publish = false
+
+# Standalone, like the other crates. Every third-party crate in the lockfile is already locked
+# elsewhere in the repo at the same version and checksum (check-lock.py): Plonky3 and its
+# companions as p00r-pool-stark locks them, the X25519 / ML-KEM / ChaCha20-Poly1305 / BLAKE2b /
+# ZIP 32 stack as p00r-pool-notes and p00r-hybrid-kem do, serde_json and the browser glue as
+# before. No new third-party crate, and no Groth16 crate (PQ13: the web app proves with STARKs).
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The pool's AIR, notes, tree, prover and calldata, on PQ9's p00r-stark configuration (one place:
+# p00r_stark::PARAMS). Single-threaded: no rayon in a tab without cross-origin isolation.
+p00r-pool-stark = { path = "../p00r-pool-stark" }
+# Note encryption v2's hybrid KEM (PQ1), unchanged.
+p00r-hybrid-kem = { path = "../p00r-hybrid-kem" }
+p3-field = "=0.4.3-succinct"
+chacha20poly1305 = { version = "=0.11.0", default-features = false }
+zip32 = { version = "=0.3.0", default-features = false }
+bech32 = { version = "=0.11.1", default-features = false, features = ["alloc"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"
+js-sys = "0.3"
+# The prover's blinding rows come from rand's OsRng (getrandom 0.2): in a tab, its `js` backend,
+# the worker's crypto.getRandomValues.
+getrandom = { version = "=0.2.17", features = ["js"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 3

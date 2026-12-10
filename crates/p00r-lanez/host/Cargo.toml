@@ -1,0 +1,28 @@
+[package]
+name = "p00r-lanez-host"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "p00rtal Lane Z host: runs the SP1 payment guest in execute mode (cycle counts, no proof) on real Ironwood vectors"
+publish = false
+
+# Its own workspace and lockfile (sp1-sdk is large; nothing else links it).
+[workspace]
+
+[features]
+# SP1's cycle tracker (per-section counts in the execution report); instruction totals are the
+# same with or without it.
+profiling = ["sp1-sdk/profiling"]
+
+[dependencies]
+# Execute mode only (`client.execute`): no proving keys, no GPU, no network prover. Proving
+# waits for the public testnet (DECISIONS 2026-11-24).
+sp1-sdk = { version = "=6.10.0" }
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
+p00r-lanez = { path = "..", features = ["vectors"] }
+
+[build-dependencies]
+sp1-build = { version = "=6.10.0" }
+
+[profile.release]
+debug = false

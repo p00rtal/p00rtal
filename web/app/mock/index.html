@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The clearnet mirror's mock (web/app/build.py --clearnet-mock): connect-src 'none', so the page cannot reach any server, its own included. -->
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>p00rtal mirror · a mock walk-through</title>
+<link rel="icon" href="../brand/p00rtal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css" integrity="{{CSS_SRI}}">
+</head>
+<body class="g">
+<a class="skip" href="#main">skip to the walk-through</a>
+<header class="top">
+<a class="home" href="../site/index.html"><img src="../brand/p00rtal-icon.svg" alt="" width="28" height="28">p00rtal</a>
+<nav aria-label="views"><span id="nav-views" hidden><a href="#guided" data-v="guided">guided</a> · <a href="#trip" data-v="trip">round trip</a> · <a href="#pools" data-v="pools">p00ls</a> · <a href="#explorer" data-v="explorer">explorer</a> · </span><button id="b-theme" class="quiet" type="button" aria-label="switch to the night page">night</button></nav>
+</header>
+<div class="tor-banner" id="tor-banner" role="note" aria-labelledby="tb-h">
+<p><b id="tb-h">Operations run only over Tor, at the onion address</b> <code class="onion" id="tb-onion">{{ONION}}</code> <button id="tb-copy" class="quiet" type="button" hidden>copy</button></p>
+<p id="tb-where">You are on a clearnet mirror. Here the app is a mock: open the onion address in <a href="{{TOR_URL}}">Tor Browser, from the Tor Project</a>.</p>
+</div>
+<p class="mock-line" id="mock-line"><b>MOCK: nothing is sent; no chain is touched.</b> Every coin, block and hash below is made up in this tab. stage of the live app: {{STAGE}}.</p>
+<main id="main">
+
+<!-- the gate: shown first on every load, before any of the app -->
+<section id="v-gate" aria-labelledby="h-gate">
+<div class="card">
+<div class="card-head"><h1 id="h-gate" tabindex="-1">this is a mirror</h1><span class="chip">MOCK</span></div>
+<p class="lead">Operations run only over Tor, at the onion address:</p>
+<p class="addr mono onion-big" id="gate-onion">{{ONION}}</p>
+<p><button id="gate-copy" type="button" hidden>copy the onion address</button><span id="gate-copied" class="note" role="status"></span></p>
+<h2>how to get there</h2>
+<ol class="plain">
+<li>Get Tor Browser from the Tor Project's own site, and nowhere else: <a href="{{TOR_URL}}">{{TOR_URL}}</a>. It runs on Windows, macOS, Linux and Android.</li>
+<li>Open Tor Browser and paste the onion address above, with <code>/app/</code> after it. Check every character: a lookalike address is the easiest trap.</li>
+</ol>
+<h2>why only over Tor</h2>
+<p>p00rtal's site collects nothing: no cookies, no accounts, no logs of who visits. But the app has to read and write two chains. On clearnet, every one of those reads would carry your IP address to the RPC nodes, the faucet and the relayers, next to the addresses you use. Over Tor they see a Tor exit or an onion circuit, never you.</p>
+<p>A mirror like this one is served by a gateway we do not run. It sees your IP, ends the TLS, and could change these files. That is why the mirror can show you around and nothing more.</p>
+<h2>what you can do here</h2>
+<p>Walk through the app with made-up data: mock words, mock test coins, a mock bridge out and back, mock p00ls and a mock swap, and an explorer of the mock chain. Nothing leaves this tab: the page's own policy forbids it any connection at all.</p>
+<p class="err">Never type real words into a mirror. This mock makes throwaway words and takes none.</p>
+<div class="g-act"><button id="gate-go" class="primary" type="button">show me the mock walk-through</button></div>
+</div>
+</section>
+
+<!-- guided: the dapp card, one main button -->
+<section id="v-guided" hidden aria-labelledby="h-guided">
+<h1 id="h-guided" class="sr-only">a bridge to shielded ZEC, mock</h1>
+<p class="g-lede">A bridge to shielded ZEC, as a mock: made-up coins on a made-up chain, in this tab only.</p>
+<div class="card" id="g-card" role="region" aria-labelledby="h-card">
+<div class="card-head"><h2 id="h-card" tabindex="-1">bridge</h2><span class="chip">MOCK</span></div>
+<div id="g-body"></div>
+</div>
+<div class="g-trackbox"><ol class="track" id="g-track" aria-label="where your mock coins are"></ol></div>
+<div class="card" id="g-pcard" role="region" aria-labelledby="h-pcard">
+<div class="card-head"><h2 id="h-pcard" tabindex="-1">p00ls</h2><div class="seg" role="group" aria-label="p00l action" id="g-ptabs"></div></div>
+<div id="g-pbody"></div>
+</div>
+<div class="card" id="g-activity" role="region" aria-labelledby="h-act">
+<div class="card-head"><h2 id="h-act">your mock activity</h2><span class="chip">MOCK</span></div>
+<ul class="acts" id="g-acts"></ul>
+</div>
+<p class="next">Every control, with the technical lines: <a href="#trip">advanced</a>.</p>
+</section>
+
+<!-- advanced: the round trip, the p00ls, the explorer -->
+<section id="v-trip" hidden aria-labelledby="h-trip">
+<h1 id="h-trip">a round trip with mock coins</h1>
+<p class="note">The same walk-through as the guided card, step by step, with the lines the live app logs. Each step opens when the one before it is done.</p>
+<ol class="steps" id="trip-steps"></ol>
+</section>
+<section id="v-pools" hidden aria-labelledby="h-pools">
+<h1 id="h-pools">p00ls, mock</h1>
+<p class="note">Shielded pools on the EVM side, for test zZEC and three mock assets with no value. In the live app each spend is a hash-based STARK proof made in the tab; here nothing is proven, and the times shown are the ones measured on the private testnet.</p>
+<ol class="steps" id="pool-steps"></ol>
+</section>
+<section id="v-explorer" hidden aria-labelledby="h-ex">
+<h1 id="h-ex">explorer of the mock chain</h1>
+<p class="note">Every block and transaction this tab's mock made. The live explorer reads the real chains, over Tor, at the onion address.</p>
+<div id="ex-body"></div>
+</section>
+
+<details class="more" id="speed-box">
+<summary>timings of the mock</summary>
+<p class="note">Each wait is the one measured on the private testnet (records of 2026-12-07 and 2026-12-08). The mock's chain moves by those times, whatever the speed here, so the same steps always give the same blocks and hashes.</p>
+<div class="seg" role="group" aria-label="speed" id="speed-seg"></div>
+</details>
+</main>
+<footer class="foot">
+<p>This page sets no cookies, counts nobody, stores nothing and loads nothing but its own files. MIT OR Apache-2.0 · research software, unaudited.</p>
+</footer>
+<noscript><p>The mock needs script. The onion address above is all you need: open it in Tor Browser.</p></noscript>
+<script type="module" src="mock.js" integrity="{{JS_SRI}}"></script>
+</body>
+</html>
